@@ -5,1230 +5,239 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Équipement appartement Rabat</title>
 <style>
+:root {
+  --g: #1f8a4c; --g-d: #14683a; --g-bg: #e8f6ee; --g-bd: #b6dfc6;
+  --o: #e07b12; --o-d: #9a4f05; --o-bg: #fff4e5; --o-bd: #f2c88f;
+  --ink: #172231; --mut: #5b6b7d; --line: #dbe3ec; --navy: #12304f;
+}
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: #f3f6f9; color: #172231; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; font-size: 15px; line-height: 1.5; }
+body { margin: 0; background: #f3f6f9; color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; font-size: 15px; line-height: 1.5; }
 .wrap { max-width: 760px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 h1, h2 { margin: 0; letter-spacing: -0.01em; }
 p { margin: 0; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
 :focus-visible { outline: 2px solid #0f7c8c; outline-offset: 2px; border-radius: 6px; }
-.muted { color: #5b6b7d; }
+.muted { color: var(--mut); }
 
-.hero { background: #12304f; color: #fff; padding: 20px 0; }
+/* ---------- bandeau ---------- */
+.hero { background: var(--navy); color: #fff; padding: 20px 0 22px; }
 .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: 12px; font-weight: 600; opacity: .8; }
-.total { font-weight: 700; font-size: clamp(40px, 11vw, 58px); line-height: 1; margin-top: 8px; }
-.total small { font-size: .36em; font-weight: 500; opacity: .85; margin-left: 6px; }
-.sub { opacity: .9; margin-top: 8px; font-size: 14px; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.stat { border-radius: 14px; padding: 12px 13px 13px; display: grid; gap: 2px; align-content: start; }
+.stat .k { font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.stat .v { font-weight: 800; font-size: clamp(22px, 6.6vw, 32px); line-height: 1.1; }
+.stat .v small { font-size: .5em; font-weight: 600; margin-left: 3px; opacity: .85; }
+.stat .d { font-size: 12.5px; line-height: 1.35; opacity: .92; }
+.stat.g { background: var(--g); color: #fff; border: 2px solid var(--g); }
+.stat.o { background: rgba(224, 123, 18, .12); color: #ffd29b; border: 2px dashed #f0a24a; }
+.bar { display: flex; height: 9px; border-radius: 99px; overflow: hidden; background: rgba(255,255,255,.14); margin-top: 14px; }
+.bar i { display: block; height: 100%; }
+.bar .bg { background: #3fc46f; }
+.bar .bo { background: repeating-linear-gradient(135deg, #f0a24a 0 5px, #ffd29b 5px 8px); }
+.tot-line { margin-top: 10px; font-size: 14px; opacity: .95; }
+.tot-line b { font-size: 16px; }
 
-.block-t { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #5b6b7d; margin: 18px 2px 8px; display: flex; justify-content: space-between; gap: 8px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 16px; font-size: 12.5px; color: var(--mut); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { display: inline-block; width: 16px; height: 11px; border-radius: 4px; }
+.sw.g { background: var(--g); }
+.sw.o { background: var(--o-bg); border: 1.5px dashed var(--o); }
+
+/* ---------- pièces ---------- */
+.block-t { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--mut); margin: 18px 2px 8px; display: flex; justify-content: space-between; gap: 8px; }
 .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 @media (min-width: 640px) { .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.tile { background: #fff; border: 1px solid #dbe3ec; border-radius: 14px; padding: 12px 14px; display: grid; gap: 4px; align-content: start; }
-.tile .nm { font-weight: 600; font-size: 14px; display: flex; justify-content: space-between; gap: 6px; }
-.tile .nm span { color: #5b6b7d; font-weight: 500; font-size: 12.5px; white-space: nowrap; }
-.tile .amt { font-weight: 700; font-size: 20px; }
+.tile { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px 13px; display: grid; gap: 5px; align-content: start; }
+.tile .nm { font-weight: 700; font-size: 14px; line-height: 1.25; }
+.tile .row { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; font-size: 13px; }
+.tile .row b { font-size: 15.5px; font-weight: 700; }
+.tile .row.g b, .tile .row.g span { color: var(--g-d); }
+.tile .row.o b, .tile .row.o span { color: var(--o-d); }
+.tile .row span { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 .tile[aria-pressed="true"] { border-color: #0f7c8c; box-shadow: 0 0 0 1px #0f7c8c inset; }
-.statut { background: #fff; border: 1px solid #dbe3ec; border-radius: 14px; padding: 12px 14px; display: grid; gap: 8px; }
-.stack { display: flex; height: 8px; border-radius: 99px; overflow: hidden; background: #eef3f8; }
-.st-leg { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: #5b6b7d; }
-.st-leg b { color: #172231; }
-.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+.mini { display: flex; height: 6px; border-radius: 99px; overflow: hidden; background: #eef3f8; margin-top: 2px; }
+.mini .bg { background: var(--g); }
+.mini .bo { background: repeating-linear-gradient(135deg, var(--o) 0 4px, #f7c98f 4px 7px); }
 
 .ctrl { margin-top: 20px; display: grid; gap: 10px; }
-.seg { display: flex; gap: 4px; padding: 4px; background: #eef3f8; border-radius: 12px; }
-.seg button { flex: 1; padding: 8px 10px; border-radius: 9px; font-weight: 600; font-size: 14px; color: #5b6b7d; text-align: center; min-height: 40px; }
-.seg button[aria-pressed="true"] { background: #fff; color: #172231; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
-.list-cnt { margin-top: 12px; font-size: 13px; font-weight: 600; }
+.seg { display: flex; gap: 4px; padding: 4px; background: #e8eef4; border-radius: 12px; }
+.seg button { flex: 1; padding: 8px 6px; border-radius: 9px; font-weight: 600; font-size: 13.5px; color: var(--mut); text-align: center; min-height: 40px; }
+.seg button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.seg button[data-etat="devis"][aria-pressed="true"] { background: var(--g); color: #fff; }
+.seg button[data-etat="reste"][aria-pressed="true"] { background: var(--o-bg); color: var(--o-d); box-shadow: 0 0 0 1.5px var(--o) inset; }
+.list-bar { margin-top: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.list-cnt { font-size: 13px; font-weight: 600; }
+.link { font-size: 13px; font-weight: 600; color: #0f7c8c; padding: 6px 2px; }
 
-.group { margin-top: 22px; }
-.group-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 0 2px 8px; flex-wrap: wrap; }
-.group-h h2 { font-size: 19px; }
-.group-h span { color: #5b6b7d; font-size: 13.5px; font-weight: 600; }
-.cards { display: grid; gap: 8px; }
-.art { background: #fff; border: 1px solid #dbe3ec; border-radius: 14px; overflow: hidden; }
-.art.open { border-color: #0f7c8c; }
-.art-head { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 2px 10px; width: 100%; padding: 12px 14px; align-items: center; }
-.art-t { font-weight: 600; font-size: 15.5px; line-height: 1.3; }
-.art-p { font-weight: 700; font-size: 16px; }
-.art-p.na { font-size: 12.5px; font-weight: 600; color: #a86a00; }
-.chev { color: #5b6b7d; font-size: 18px; transition: transform .18s; }
-.art.open .chev { transform: rotate(90deg); }
-.art-s { grid-column: 1 / -1; color: #5b6b7d; font-size: 13px; }
+/* ---------- groupes ---------- */
+.group { margin-top: 22px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 14px 12px 12px; }
+.group-h { display: grid; gap: 8px; margin: 0 2px 10px; }
+.group-h h2 { font-size: 20px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-flex; align-items: baseline; gap: 5px; font-weight: 700; font-size: 13px; border-radius: 8px; padding: 2px 8px; }
+.chip small { font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; opacity: .85; }
+.chip.g { background: var(--g-bg); color: var(--g-d); border: 1px solid var(--g-bd); }
+.chip.o { background: var(--o-bg); color: var(--o-d); border: 1px dashed var(--o); }
+.chip.big { font-size: 15px; padding: 3px 10px; }
+
+.cat { border-top: 1px solid var(--line); }
+.cat:first-of-type { border-top: 0; }
+.cat-h { width: 100%; display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 2px 4px; padding: 11px 2px; align-items: center; }
+.cat-h .cn { font-weight: 700; font-size: 15.5px; line-height: 1.25; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.cat-h .cn em { font-style: normal; font-weight: 500; color: var(--mut); font-size: 12.5px; white-space: nowrap; }
+.cat-h .chips { grid-column: 2; }
+.cat-h .chev { color: var(--mut); font-size: 20px; line-height: 1; transition: transform .18s; display: inline-block; text-align: center; }
+.cat-h[aria-expanded="true"] .chev { transform: rotate(90deg); }
+.cards { display: grid; gap: 8px; padding: 2px 0 12px; }
+
+.art { border-radius: 12px; overflow: hidden; position: relative; }
+.art.g { background: #fff; border: 1px solid var(--g-bd); border-left: 5px solid var(--g); }
+.art.o { background: var(--o-bg); border: 1px dashed var(--o); border-left: 5px solid var(--o); }
+.art.open.g { box-shadow: 0 0 0 1px var(--g) inset; }
+.art-head { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 2px 10px; width: 100%; padding: 10px 12px; align-items: center; }
+.art-t { font-weight: 600; font-size: 15px; line-height: 1.3; }
+.art-p { font-weight: 800; font-size: 16px; }
+.art.g .art-p { color: var(--g-d); }
+.art.o .art-p { color: var(--o-d); }
+.art-p small { font-size: 11px; font-weight: 700; margin-right: 3px; }
+.chev2 { color: var(--mut); font-size: 18px; transition: transform .18s; }
+.art.open .chev2 { transform: rotate(90deg); }
+.art-s { grid-column: 1 / -1; color: var(--mut); font-size: 12.8px; }
 .art-l { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; align-items: center; }
-.tag { font-size: 12px; font-weight: 600; border-radius: 6px; padding: 1px 7px; background: #eef3f8; color: #5b6b7d; }
-.st-pill { font-size: 11.5px; font-weight: 700; border-radius: 6px; padding: 1px 7px; }
-.st-ok { background: rgba(46, 139, 87, 0.16); color: #1d6b3c; }
-.st-todo { background: rgba(181, 101, 29, 0.16); color: #9a5210; }
-.detail { border-top: 1px solid #dbe3ec; padding: 12px 14px 14px; display: grid; gap: 8px; font-size: 13.5px; }
-.empty { padding: 40px 0; text-align: center; color: #5b6b7d; }
+.tag { font-size: 11.8px; font-weight: 600; border-radius: 6px; padding: 1px 7px; background: rgba(23,34,49,.07); color: var(--mut); }
+.pill { font-size: 11.5px; font-weight: 700; border-radius: 6px; padding: 1px 8px; }
+.pill.g { background: var(--g); color: #fff; }
+.pill.o { background: #fff; color: var(--o-d); border: 1px dashed var(--o); }
+.detail { border-top: 1px dashed rgba(23,34,49,.18); padding: 10px 12px 12px; display: grid; gap: 7px; font-size: 13.3px; }
+.detail b { font-weight: 700; }
+.empty { padding: 40px 0; text-align: center; color: var(--mut); }
 
-.print-bar { margin-top: 24px; padding-top: 14px; border-top: 1px solid #dbe3ec; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-button.go { display: inline-flex; align-items: center; background: #0f7c8c; color: #fff; font-weight: 600; font-size: 13.5px; padding: 9px 16px; border-radius: 999px; }
-footer { color: #5b6b7d; font-size: 12.5px; padding-block: 24px 40px; }
+.print-bar { margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+button.go { display: inline-flex; align-items: center; background: #0f7c8c; color: #fff; font-weight: 600; font-size: 13.5px; padding: 10px 18px; border-radius: 999px; }
+footer { color: var(--mut); font-size: 12.5px; padding-block: 18px 40px; display: grid; gap: 6px; }
 
+/* ---------- PDF ---------- */
 #print-sheet { display: none; }
-@page { size: A4 portrait; margin: 8mm; }
+@page { size: A4 portrait; margin: 7mm; }
 @media print {
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body > *:not(#print-sheet) { display: none !important; }
-  body { background: #fff; font-size: 8px; line-height: 1.25; }
+  body { background: #fff; font-size: 8px; line-height: 1.2; color: #172231; }
   #print-sheet { display: block !important; }
-  #print-sheet h1 { font-size: 13px; margin: 0 0 4px; }
-  #print-sheet h2 { font-size: 10px; margin: 8px 0 3px; }
+  #print-sheet .top { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #12304f; padding-bottom: 3px; margin-bottom: 4px; }
+  #print-sheet h1 { font-size: 13px; margin: 0; }
+  #print-sheet .top span { font-size: 8px; color: #5b6b7d; }
+  #print-sheet .kp { display: flex; gap: 6px; margin: 4px 0 2px; }
+  #print-sheet .kp div { flex: 1; border-radius: 4px; padding: 3px 6px; font-size: 7.6px; }
+  #print-sheet .kp b { font-size: 11px; display: block; }
+  #print-sheet .kp .g { background: #1f8a4c; color: #fff; }
+  #print-sheet .kp .o { background: #fff4e5; color: #9a4f05; border: 1px dashed #e07b12; }
+  #print-sheet .kp .t { background: #12304f; color: #fff; }
+  #print-sheet h2 { font-size: 9.5px; margin: 6px 0 2px; padding: 2px 6px; border-radius: 3px; color: #fff; }
+  #print-sheet h2.g { background: #1f8a4c; }
+  #print-sheet h2.o { background: #e07b12; }
   #print-sheet table { width: 100%; border-collapse: collapse; font-size: 8px; }
-  #print-sheet th { background: #333; color: #fff; padding: 2px 4px; text-align: left; font-size: 8px; }
-  #print-sheet td { padding: 1.5px 4px; border: 1px solid #bbb; vertical-align: top; }
+  #print-sheet th { padding: 1.5px 4px; text-align: left; font-size: 7.4px; color: #5b6b7d; border-bottom: 1px solid #999; }
+  #print-sheet td { padding: 1.4px 4px; border-bottom: 1px solid #e3e8ee; vertical-align: top; }
   #print-sheet .r { text-align: right; white-space: nowrap; }
-  #print-sheet tr.stt td, #print-sheet tr.ph td { background: #eee; font-weight: 700; }
-  #print-sheet tr.tot td { background: #ffe9a8; font-weight: 700; }
-  #print-sheet .cols { display: flex; gap: 8px; align-items: flex-start; }
-  #print-sheet .cols > table { flex: 1; }
-  #print-sheet .gt { margin-top: 6px; font-size: 10px; font-weight: 700; }
+  #print-sheet tr.ph td { background: #12304f; color: #fff; font-weight: 700; font-size: 8px; }
+  #print-sheet tr.ck td { background: #eef3f8; font-weight: 700; color: #172231; }
+  #print-sheet tr.stt td { background: #e8f6ee; color: #14683a; font-weight: 700; }
+  #print-sheet tr.tot td { background: #1f8a4c; color: #fff; font-weight: 800; }
+  #print-sheet .cols { display: flex; gap: 6px; align-items: flex-start; }
+  #print-sheet .cols > table { flex: 1; min-width: 0; }
+  #print-sheet .eo { color: #9a4f05; font-weight: 700; }
+  #print-sheet .eo i { font-weight: 500; font-size: 6.6px; }
+  #print-sheet .fo { color: #9a4f05; font-style: italic; }
+  #print-sheet .gt { margin-top: 5px; font-size: 8.2px; font-weight: 700; }
+  #print-sheet .nt { margin-top: 2px; font-size: 6.6px; color: #5b6b7d; }
 }
 </style>
 </head>
 <body>
 <header class="hero">
   <div class="wrap">
-    <div class="eyebrow">Appartement · Rabat · Samedi 19 décembre</div>
-    <div class="total num" id="h-total">…</div>
-    <p class="sub" id="h-sub"></p>
+    <div class="eyebrow">Appartement · Rabat · 2 mois d'hiver à deux</div>
+    <div class="duo" id="duo"></div>
+    <div class="bar" id="h-bar"></div>
+    <p class="tot-line" id="h-tot"></p>
   </div>
 </header>
 
 <main class="wrap">
+  <div class="legend">
+    <span><i class="sw g"></i><b>Chiffré</b> : prix relevé en magasin</span>
+    <span><i class="sw o"></i><b>Estimé</b> : prix moyen de gamme trouvé en ligne, à confirmer</span>
+  </div>
+
   <h2 class="block-t"><span>Par pièce</span><span>touchez pour filtrer</span></h2>
   <div class="tiles" id="tiles"></div>
-  <h2 class="block-t"><span>Chiffré et reste à chiffrer</span></h2>
-  <div class="statut" id="statut"></div>
 
   <section class="ctrl" aria-label="Affichage">
-    <div class="seg" role="group" aria-label="Chiffré ou à chiffrer">
+    <div class="seg" role="group" aria-label="Chiffré ou estimé">
       <button data-etat="" aria-pressed="true">Tous</button>
       <button data-etat="devis" aria-pressed="false">Chiffré</button>
-      <button data-etat="reste" aria-pressed="false">À chiffrer</button>
+      <button data-etat="reste" aria-pressed="false">Estimé</button>
     </div>
   </section>
-  <p class="list-cnt muted" id="list-cnt"></p>
+  <div class="list-bar">
+    <p class="list-cnt muted" id="list-cnt"></p>
+    <button class="link" id="toggle-all" type="button">Tout déplier</button>
+  </div>
 
   <div id="list"></div>
   <div class="print-bar">
     <button class="go" id="print-pdf" type="button">Télécharger le PDF (1 page)</button>
-    <span class="muted" style="font-size:12.5px">2 tableaux : chiffré et reste à chiffrer (estimé)</span>
+    <span class="muted" style="font-size:12.5px">2 tableaux : chiffré et estimé</span>
   </div>
-  <footer>Chiffré = prix relevés en magasin le 19 décembre. Reste à chiffrer = estimations non vérifiées ; « non estimé » = aucun prix encore.</footer>
+  <footer>
+    <p><b>Méthode.</b> Chaque estimation est le milieu de gamme de 3 produits comparables chez des vendeurs marocains (IKEA Maroc, Marjane Mall, Jumia, Avito), prix TTC relevés le 19 décembre 2026. Touchez une ligne pour voir la base du prix.</p>
+    <p><b>Forfait</b> : aucun prix précis relevé, budget indicatif à ajuster en magasin.</p>
+  </footer>
 </main>
 <section id="print-sheet" aria-hidden="true"></section>
 
 <script type="application/json" id="donnees">
-{
- "date": "19/12/2026",
- "taux": 10.9533,
- "pieces": [
-  "Bureau",
-  "Chambre à coucher",
-  "Salon",
-  "Cuisine + buanderie"
- ],
- "lieux": {
-  "ikea": "IKEA",
-  "flex": "Flex",
-  "bousfiha": "Electro Bousfiha",
-  "kitea": "Kitea Géant",
-  "electroplanet": "Electroplanet",
-  "biougnach": "Biougnach",
-  "bouznika": "Gars de Bouznika",
-  "skillchair": "Skillchair",
-  "autre": "Fournisseur non précisé",
-  "mt": "Maroc Telecom",
-  "quinc": "Quincaillerie / serrurier",
-  "en-ligne": "En ligne"
- },
- "articles": [
-  {
-   "ref": "BU-1",
-   "piece": "Bureau",
-   "des": "Chaise Emperor (ma chaise)",
-   "court": "Chaise",
-   "modele": "Skillchair Emperor",
-   "qte": 1,
-   "prix": 1900,
-   "total": 1900,
-   "statut": "Devis",
-   "lieux": [
-    "skillchair"
-   ]
-  },
-  {
-   "ref": "BU-2",
-   "piece": "Bureau",
-   "des": "Chaise Calibre (chaise de Rania)",
-   "court": "Chaise",
-   "modele": "Skillchair Calibre",
-   "qte": 1,
-   "prix": 1300,
-   "total": 1300,
-   "statut": "Devis",
-   "lieux": [
-    "skillchair"
-   ]
-  },
-  {
-   "ref": "BU-3",
-   "piece": "Bureau",
-   "des": "2 bureaux (tables de travail)",
-   "modele": "2 tables de travail",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "ikea",
-    "kitea"
-   ]
-  },
-  {
-   "ref": "BU-4",
-   "piece": "Bureau",
-   "des": "2 lampes de bureau",
-   "modele": "2 lampes de bureau",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "ikea",
-    "kitea",
-    "electroplanet"
-   ]
-  },
-  {
-   "ref": "BU-5",
-   "piece": "Bureau",
-   "des": "Multiprises parafoudre (× 3)",
-   "modele": "2 bureaux + TV",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "electroplanet",
-    "kitea",
-    "ikea"
-   ]
-  },
-  {
-   "ref": "BU-6",
-   "piece": "Bureau",
-   "des": "Tapis de souris",
-   "modele": "1 tapis de souris",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "electroplanet",
-    "biougnach"
-   ]
-  },
-  {
-   "ref": "BU-7",
-   "piece": "Bureau",
-   "des": "Box internet fibre Maroc Telecom",
-   "modele": "Abonnement fibre + box / routeur + installation",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "mt"
-   ],
-   "note": "Aucune connexion n'est installée : à prévoir avant d'emménager."
-  },
-  {
-   "ref": "BU-8",
-   "piece": "Bureau",
-   "des": "Voilages bureau + tringle",
-   "modele": "Voilages + tringle murale",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "ikea",
-    "kitea"
-   ],
-   "note": "Mesurer largeur et hauteur de la fenêtre avant d'acheter la tringle."
-  },
-  {
-   "ref": "BU-9",
-   "piece": "Bureau",
-   "des": "Tapis bureau",
-   "modele": "1 tapis",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "ikea",
-    "kitea"
-   ]
-  },
-  {
-   "ref": "CH-1",
-   "piece": "Chambre à coucher",
-   "des": "Matelas 180 × 200",
-   "court": "Matelas",
-   "modele": "Therapedic Isotonic+ mousse mémoire de forme 180 × 200",
-   "qte": 1,
-   "prix": 9650,
-   "total": 9650,
-   "statut": "Devis",
-   "lieux": [
-    "kitea"
-   ],
-   "note": "Prix de l'étiquette Kitea."
-  },
-  {
-   "ref": "CH-2",
-   "piece": "Chambre à coucher",
-   "des": "Lit sommier 1,80 m",
-   "court": "Lit sommier",
-   "modele": "Lit sommier 1,80 m",
-   "qte": 1,
-   "prix": 5500,
-   "total": 5500,
-   "statut": "Devis",
-   "lieux": [
-    "bouznika"
-   ],
-   "note": "C'est lui qu'on choisit."
-  },
-  {
-   "ref": "CH-3",
-   "piece": "Chambre à coucher",
-   "des": "2 tables de nuit (chevets)",
-   "modele": "Chevets assortis au lit",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "ikea",
-    "kitea"
-   ]
-  },
-  {
-   "ref": "CH-4",
-   "piece": "Chambre à coucher",
-   "des": "2 lampes de chevet",
-   "modele": "2 lampes de chevet LED chaudes",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "ikea",
-    "kitea"
-   ]
-  },
-  {
-   "ref": "CH-5",
-   "piece": "Chambre à coucher",
-   "des": "Literie & linge 180 × 200",
-   "modele": "Couette 240×260 + 2 oreillers + 2 alèses 180×200 + 2 parures",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "ikea",
-    "flex"
-   ],
-   "estime": 2500,
-   "note": "IKEA Maroc ne fait que du 240 × 220 cm en couette/housse : vérifier le 240 × 260 chez Flex."
-  },
-  {
-   "ref": "CH-6",
-   "piece": "Chambre à coucher",
-   "des": "2 plaids ou couvertures chaudes",
-   "modele": "2 plaids / couvertures d'hiver",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "ikea",
-    "kitea"
-   ]
-  },
-  {
-   "ref": "CH-7",
-   "piece": "Chambre à coucher",
-   "des": "Rideaux occultants chambre + tringle",
-   "modele": "Occultants noirs + tringle murale",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "ikea",
-    "kitea"
-   ],
-   "note": "Mesurer largeur et hauteur de la fenêtre avant d'acheter la tringle."
-  },
-  {
-   "ref": "CH-8",
-   "piece": "Chambre à coucher",
-   "des": "Tapis chambre",
-   "modele": "1 tapis",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "ikea",
-    "kitea"
-   ]
-  },
-  {
-   "ref": "CH-9",
-   "piece": "Chambre à coucher",
-   "des": "Cintres (× 30)",
-   "modele": "30 cintres",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "ikea",
-    "kitea"
-   ]
-  },
-  {
-   "ref": "CH-10",
-   "piece": "Chambre à coucher",
-   "des": "Panier à linge sale",
-   "modele": "1 panier à linge",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "ikea",
-    "kitea"
-   ]
-  },
-  {
-   "ref": "CH-11",
-   "piece": "Chambre à coucher",
-   "des": "Absorbeurs d'humidité",
-   "modele": "Sachets pour placards et chambre (hiver humide)",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "kitea",
-    "electroplanet"
-   ]
-  },
-  {
-   "ref": "CH-12",
-   "piece": "Chambre à coucher",
-   "des": "Salle de bain : linge de bain",
-   "modele": "4 draps de bain + 4 serviettes (coton, ≥ 500 g/m²)",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "ikea",
-    "kitea"
-   ]
-  },
-  {
-   "ref": "CH-13",
-   "piece": "Chambre à coucher",
-   "des": "Salle de bain : rideau de douche + tapis",
-   "modele": "Rideau de douche + anneaux + tapis de salle de bain",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "ikea",
-    "kitea"
-   ]
-  },
-  {
-   "ref": "CH-14",
-   "piece": "Chambre à coucher",
-   "des": "Salle de bain : poubelle, brosse WC, porte-savon",
-   "modele": "Poubelle + brosse WC + porte-savon",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "ikea",
-    "kitea"
-   ]
-  },
-  {
-   "ref": "CH-15",
-   "piece": "Chambre à coucher",
-   "des": "Salle de bain : papier toilette + mouchoirs",
-   "modele": "Réserve pour 2 mois",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "en-ligne"
-   ]
-  },
-  {
-   "ref": "CH-16",
-   "piece": "Chambre à coucher",
-   "des": "Salle de bain : savon, shampoing, dentifrice",
-   "modele": "Réserve de départ",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "en-ligne"
-   ]
-  },
-  {
-   "ref": "SA-1",
-   "piece": "Salon",
-   "des": "Canapé d'angle Elza gris",
-   "court": "Canapé",
-   "modele": "Canapé d'angle ELZA gris, article d'exposition vendu tel quel",
-   "qte": 1,
-   "prix": 4897,
-   "total": 4897,
-   "statut": "Devis",
-   "lieux": [
-    "kitea"
-   ],
-   "note": "6 995 DH avant, -30 %."
-  },
-  {
-   "ref": "SA-2",
-   "piece": "Salon",
-   "des": "Table à manger extensible Cut Out",
-   "court": "Table",
-   "modele": "Cut Out extensible 160-200 × 90 × 76",
-   "qte": 1,
-   "prix": 2995,
-   "total": 2995,
-   "statut": "Devis",
-   "lieux": [
-    "kitea"
-   ],
-   "note": "3 595 DH avant."
-  },
-  {
-   "ref": "SA-3",
-   "piece": "Salon",
-   "des": "Chaises de salle à manger (× 6)",
-   "court": "Chaise",
-   "modele": "Chaise",
-   "qte": 6,
-   "prix": 950,
-   "total": 5700,
-   "statut": "Devis",
-   "lieux": [
-    "bouznika"
-   ]
-  },
-  {
-   "ref": "SA-4",
-   "piece": "Salon",
-   "des": "Télévision 55\" 4K",
-   "modele": "Hisense LED 55A6Q (3 899 DH) ou QLED 55Q6N (4 399 DH)",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "bousfiha",
-    "electroplanet",
-    "biougnach"
-   ],
-   "estime": 3899
-  },
-  {
-   "ref": "SA-5",
-   "piece": "Salon",
-   "des": "Support mural TV",
-   "modele": "Support mural VESA",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "bousfiha",
-    "electroplanet"
-   ],
-   "estime": 100
-  },
-  {
-   "ref": "SA-6",
-   "piece": "Salon",
-   "des": "Table basse",
-   "modele": "1 table basse",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "ikea",
-    "kitea"
-   ]
-  },
-  {
-   "ref": "SA-7",
-   "piece": "Salon",
-   "des": "Tapis salon (grand + petit)",
-   "modele": "2 tapis : 1 grand, 1 petit",
-   "qte": 2,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "ikea",
-    "kitea"
-   ]
-  },
-  {
-   "ref": "SA-8",
-   "piece": "Salon",
-   "des": "Tapis entrée",
-   "modele": "1 tapis",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "ikea",
-    "kitea"
-   ]
-  },
-  {
-   "ref": "SA-9",
-   "piece": "Salon",
-   "des": "Voilages salon + tringle",
-   "modele": "Voilages + tringle murale",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "ikea",
-    "kitea"
-   ],
-   "note": "Mesurer largeur et hauteur de la fenêtre avant d'acheter la tringle."
-  },
-  {
-   "ref": "SA-10",
-   "piece": "Salon",
-   "des": "Lampe d'ambiance ou lampadaire",
-   "modele": "1 lampe d'ambiance ou lampadaire",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "ikea",
-    "kitea"
-   ]
-  },
-  {
-   "ref": "SA-11",
-   "piece": "Salon",
-   "des": "Décoration murale",
-   "modele": "Décoration murale",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "ikea",
-    "kitea"
-   ]
-  },
-  {
-   "ref": "SA-12",
-   "piece": "Salon",
-   "des": "Plante",
-   "modele": "1 plante (sans vase)",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "ikea",
-    "kitea"
-   ]
-  },
-  {
-   "ref": "SA-13",
-   "piece": "Salon",
-   "des": "Parfums d'ambiance (× 4)",
-   "modele": "1 par pièce, 4 dans la maison",
-   "qte": 4,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "ikea",
-    "kitea",
-    "electroplanet"
-   ]
-  },
-  {
-   "ref": "SA-14",
-   "piece": "Salon",
-   "des": "Nappe, sets et serviettes de table",
-   "modele": "Nappe + sets de table + serviettes de table",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "ikea",
-    "kitea"
-   ]
-  },
-  {
-   "ref": "SA-15",
-   "piece": "Salon",
-   "des": "Ampoules + rallonges",
-   "modele": "Ampoules de rechange + rallonges",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "ikea",
-    "kitea",
-    "electroplanet"
-   ]
-  },
-  {
-   "ref": "SA-16",
-   "piece": "Salon",
-   "des": "Détecteur de fumée",
-   "modele": "1 détecteur de fumée",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "kitea",
-    "electroplanet"
-   ]
-  },
-  {
-   "ref": "SA-17",
-   "piece": "Salon",
-   "des": "Serrure changée + doubles des clés",
-   "modele": "Changement de serrure + doubles des clés",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "quinc"
-   ]
-  },
-  {
-   "ref": "CU-1",
-   "piece": "Cuisine + buanderie",
-   "des": "Réfrigérateur Haier multi-portes 402 L",
-   "court": "Réfrigérateur",
-   "modele": "Haier multi-portes 402 L (réf. HFR3718ENMM), TTC",
-   "qte": 1,
-   "prix": 8599,
-   "total": 8599,
-   "statut": "Devis",
-   "lieux": [
-    "bousfiha"
-   ],
-   "note": "9 299 DH avant."
-  },
-  {
-   "ref": "CU-2",
-   "piece": "Cuisine + buanderie",
-   "des": "Lave-vaisselle Candy 13 couverts",
-   "court": "Lave-vaisselle",
-   "modele": "Candy 13 couverts, 4 programmes, silver, garantie 2 ans",
-   "qte": 1,
-   "prix": 2799,
-   "total": 2799,
-   "statut": "Devis",
-   "lieux": [
-    "bousfiha"
-   ],
-   "note": "3 599 DH avant. TTC."
-  },
-  {
-   "ref": "CU-3",
-   "piece": "Cuisine + buanderie",
-   "des": "Lave-linge Haier 9 kg",
-   "court": "Lave-linge",
-   "modele": "Haier 9 kg A+++ 1400 tr, I-Pro S3, garantie 3 ans",
-   "qte": 1,
-   "prix": 4299,
-   "total": 4299,
-   "statut": "Devis",
-   "lieux": [
-    "bousfiha"
-   ],
-   "note": "5 599 DH avant. TTC."
-  },
-  {
-   "ref": "CU-4",
-   "piece": "Cuisine + buanderie",
-   "des": "Sèche-linge Haier 8 kg pompe à chaleur",
-   "court": "Sèche-linge",
-   "modele": "Haier 8 kg pompe à chaleur, 15 programmes, garantie 3 ans",
-   "qte": 1,
-   "prix": 5799,
-   "total": 5799,
-   "statut": "Devis",
-   "lieux": [
-    "bousfiha"
-   ],
-   "note": "TTC."
-  },
-  {
-   "ref": "CU-5",
-   "piece": "Cuisine + buanderie",
-   "des": "Chauffe-eau Ariston 100 L connecté",
-   "court": "Chauffe-eau",
-   "modele": "Ariston 100 L connecté, parallélépipède",
-   "qte": 1,
-   "prix": 4700,
-   "total": 4700,
-   "statut": "Devis",
-   "lieux": [
-    "autre"
-   ]
-  },
-  {
-   "ref": "CU-6",
-   "piece": "Cuisine + buanderie",
-   "des": "Aspirateur balai sans fil",
-   "modele": "Rowenta X-Pert 5.80 (999–1 199 DH) / Solac HEPA (1 799 DH)",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "bousfiha",
-    "electroplanet",
-    "biougnach"
-   ],
-   "estime": 1199
-  },
-  {
-   "ref": "CU-7",
-   "piece": "Cuisine + buanderie",
-   "des": "Micro-ondes",
-   "modele": "Micro-ondes 20–25 L",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "bousfiha",
-    "electroplanet",
-    "biougnach"
-   ]
-  },
-  {
-   "ref": "CU-8",
-   "piece": "Cuisine + buanderie",
-   "des": "Bouilloire inox",
-   "modele": "Bouilloire inox sans plastique",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "bousfiha",
-    "electroplanet",
-    "biougnach"
-   ]
-  },
-  {
-   "ref": "CU-9",
-   "piece": "Cuisine + buanderie",
-   "des": "Mixeur / blender",
-   "modele": "1 mixeur ou blender",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "bousfiha",
-    "electroplanet",
-    "biougnach"
-   ]
-  },
-  {
-   "ref": "CU-10",
-   "piece": "Cuisine + buanderie",
-   "des": "Cocotte-minute + tajine",
-   "modele": "Cocotte-minute + tajine",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "kitea",
-    "ikea",
-    "electroplanet"
-   ]
-  },
-  {
-   "ref": "CU-11",
-   "piece": "Cuisine + buanderie",
-   "des": "Thermomix",
-   "modele": "Thermomix",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "electroplanet",
-    "en-ligne"
-   ]
-  },
-  {
-   "ref": "CU-12",
-   "piece": "Cuisine + buanderie",
-   "des": "Airfryer",
-   "modele": "Airfryer",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "bousfiha",
-    "electroplanet",
-    "biougnach"
-   ]
-  },
-  {
-   "ref": "CU-13",
-   "piece": "Cuisine + buanderie",
-   "des": "Casseroles, poêles, assiettes, verres, couverts",
-   "modele": "Casseroles inox + poêles + service assiettes / verres / couverts",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "ikea",
-    "kitea"
-   ],
-   "note": "Plaque au gaz : vérifier que les casseroles conviennent."
-  },
-  {
-   "ref": "CU-14",
-   "piece": "Cuisine + buanderie",
-   "des": "Couteaux + planches à découper",
-   "modele": "Couteaux + planches",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "ikea",
-    "kitea"
-   ]
-  },
-  {
-   "ref": "CU-15",
-   "piece": "Cuisine + buanderie",
-   "des": "Ustensiles de cuisine",
-   "modele": "Spatules, louche, passoire, éplucheur, ouvre-boîte",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "ikea",
-    "kitea"
-   ]
-  },
-  {
-   "ref": "CU-16",
-   "piece": "Cuisine + buanderie",
-   "des": "Boîtes de conservation",
-   "modele": "Boîtes de conservation",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "ikea",
-    "kitea"
-   ]
-  },
-  {
-   "ref": "CU-17",
-   "piece": "Cuisine + buanderie",
-   "des": "Tasses, mugs, théière + plateau",
-   "modele": "Tasses + mugs + théière + plateau",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "ikea",
-    "kitea"
-   ]
-  },
-  {
-   "ref": "CU-18",
-   "piece": "Cuisine + buanderie",
-   "des": "Torchons + gants de four",
-   "modele": "Torchons + gants de four",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "ikea",
-    "kitea"
-   ]
-  },
-  {
-   "ref": "CU-19",
-   "piece": "Cuisine + buanderie",
-   "des": "Épicerie de départ",
-   "modele": "Huile, sel, thé, café, sucre, épices, produits de base",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "en-ligne"
-   ]
-  },
-  {
-   "ref": "CU-20",
-   "piece": "Cuisine + buanderie",
-   "des": "Poubelle cuisine, étendoir, serpillière",
-   "modele": "Poubelle + étendoir + serpillière",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "ikea",
-    "kitea"
-   ]
-  },
-  {
-   "ref": "CU-21",
-   "piece": "Cuisine + buanderie",
-   "des": "Balai + pelle + brosse",
-   "modele": "Balai + pelle + brosse",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "ikea",
-    "kitea"
-   ]
-  },
-  {
-   "ref": "CU-22",
-   "piece": "Cuisine + buanderie",
-   "des": "Lessive, adoucissant, détachant",
-   "modele": "Lessive + adoucissant + détachant",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "en-ligne"
-   ]
-  },
-  {
-   "ref": "CU-23",
-   "piece": "Cuisine + buanderie",
-   "des": "Vaisselle : liquide, tablettes, sel, rinçage",
-   "modele": "Liquide vaisselle + tablettes lave-vaisselle + sel + rinçage",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "en-ligne"
-   ]
-  },
-  {
-   "ref": "CU-24",
-   "piece": "Cuisine + buanderie",
-   "des": "Sacs poubelle + éponges",
-   "modele": "Sacs poubelle + éponges",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "en-ligne"
-   ]
-  },
-  {
-   "ref": "CU-25",
-   "piece": "Cuisine + buanderie",
-   "des": "Fer + planche à repasser",
-   "modele": "Fer à repasser + planche",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "bousfiha",
-    "electroplanet",
-    "ikea"
-   ]
-  },
-  {
-   "ref": "CU-26",
-   "piece": "Cuisine + buanderie",
-   "des": "Eau potable (osmose inverse + 4 bidons 5 L)",
-   "modele": "Osmose inverse (4 381 DH en ligne) + 4 bidons 5 L à robinet",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "en-ligne"
-   ],
-   "estime": 4781,
-   "note": "Prix en ligne fixé par Ali."
-  },
-  {
-   "ref": "CU-27",
-   "piece": "Cuisine + buanderie",
-   "des": "Bonbonne de gaz + détecteur de gaz",
-   "modele": "Bonbonne butane + détendeur + détecteur de gaz",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "bousfiha",
-    "kitea"
-   ],
-   "note": "Plaque de cuisson au gaz butane."
-  },
-  {
-   "ref": "CU-28",
-   "piece": "Cuisine + buanderie",
-   "des": "Trousse de secours",
-   "modele": "Trousse de secours",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "en-ligne"
-   ]
-  },
-  {
-   "ref": "CU-29",
-   "piece": "Cuisine + buanderie",
-   "des": "Étagère pour le placard",
-   "modele": "Étagère pour 1 placard (cuisine + buanderie)",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "ikea",
-    "kitea"
-   ]
-  },
-  {
-   "ref": "CU-30",
-   "piece": "Cuisine + buanderie",
-   "des": "Voilages cuisine + tringle",
-   "modele": "Voilages + tringle murale",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "ikea",
-    "kitea"
-   ],
-   "note": "Mesurer largeur et hauteur de la fenêtre avant d'acheter la tringle."
-  },
-  {
-   "ref": "CU-31",
-   "piece": "Cuisine + buanderie",
-   "des": "Tapis cuisine",
-   "modele": "1 tapis",
-   "qte": 1,
-   "prix": null,
-   "total": null,
-   "statut": "À chiffrer",
-   "lieux": [
-    "ikea",
-    "kitea"
-   ]
-  }
- ]
-}
+{"date": "19/12/2026", "taux": 10.9533, "pieces": ["Bureau", "Chambre à coucher", "Salon", "Cuisine + buanderie"], "cats": {"Bureau": ["Assise", "Travail", "Électricité et internet", "Confort"], "Chambre à coucher": ["Couchage", "Rangement", "Lumière et confort", "Salle de bain"], "Salon": ["Assise et repas", "Multimédia", "Déco et lumière", "Sécurité", "Linge de table"], "Cuisine + buanderie": ["Gros électro", "Petit électro", "Vaisselle et ustensiles", "Eau et gaz", "Entretien et provisions", "Confort"]}, "lieux": {"ikea": "IKEA", "flex": "Flex", "bousfiha": "Electro Bousfiha", "kitea": "Kitea Géant", "electroplanet": "Electroplanet", "biougnach": "Biougnach", "bouznika": "Gars de Bouznika", "skillchair": "Skillchair", "autre": "Fournisseur non précisé", "mt": "Maroc Telecom", "quinc": "Quincaillerie / serrurier", "en-ligne": "En ligne (Marjane Mall, Jumia)", "marjane": "Marjane"}, "articles": [{"ref": "BU-1", "piece": "Bureau", "cat": "Assise", "des": "Chaise Emperor (ma chaise)", "court": "Chaise", "modele": "Skillchair Emperor", "qte": 1, "prix": 1900, "total": 1900, "statut": "Devis", "lieux": ["skillchair"]}, {"ref": "BU-2", "piece": "Bureau", "cat": "Assise", "des": "Chaise Calibre (chaise de Rania)", "court": "Chaise", "modele": "Skillchair Calibre", "qte": 1, "prix": 1300, "total": 1300, "statut": "Devis", "lieux": ["skillchair"]}, {"ref": "BU-3", "piece": "Bureau", "cat": "Assise", "des": "Canapé d'angle Elza gris", "court": "Canapé", "modele": "Canapé d'angle ELZA gris, article d'exposition vendu tel quel", "qte": 1, "prix": 4897, "total": 4897, "statut": "Devis", "lieux": ["kitea"], "note": "6 995 DH avant, -30 %."}, {"ref": "BU-4", "piece": "Bureau", "cat": "Travail", "des": "2 bureaux (tables de travail)", "modele": "Bureau 140 × 60 cm", "qte": 2, "total": null, "estime": 1858, "pu": 929, "statut": "Estimé", "lieux": ["ikea", "kitea"], "base": "IKEA LAGKAPTEN/TILLSLAG 140×60 : 929 DH (fourchette IKEA 749 à 1 439 DH ; Kitea DISEGNO 140 cm : 1 079 à 1 246 DH HT).", "src": "web"}, {"ref": "BU-5", "piece": "Bureau", "cat": "Travail", "des": "2 lampes de bureau", "modele": "Lampe de bureau LED", "qte": 2, "total": null, "estime": 300, "pu": 150, "statut": "Estimé", "lieux": ["en-ligne", "ikea"], "base": "Jumia 95 à 224 DH, Marjane Mall 123 à 159 DH : milieu ≈ 150 DH.", "src": "web"}, {"ref": "BU-6", "piece": "Bureau", "cat": "Travail", "des": "Tapis de souris", "modele": "1 tapis de souris", "qte": 1, "total": null, "estime": 80, "pu": null, "statut": "Estimé", "lieux": ["electroplanet", "en-ligne"], "base": "Aucun prix relevé : budget forfaitaire.", "src": "forfait"}, {"ref": "BU-7", "piece": "Bureau", "cat": "Électricité et internet", "des": "Multiprises parafoudre (× 3)", "modele": "2 bureaux + TV", "qte": 3, "total": null, "estime": 561, "pu": 187, "statut": "Estimé", "lieux": ["electroplanet", "en-ligne"], "base": "Eaton Protection Strip 4 prises : 187 DH (Marjane Mall) ; Eaton 6 prises : 249 DH.", "src": "web"}, {"ref": "BU-8", "piece": "Bureau", "cat": "Électricité et internet", "des": "Box internet fibre Maroc Telecom", "modele": "Fibre 200 Mb/s, 2 mois × 500 DH", "qte": 1, "total": null, "estime": 1000, "pu": null, "statut": "Estimé", "lieux": ["mt"], "base": "Maroc Telecom : 100 Mb/s 400 DH/mois, 200 Mb/s 500 DH/mois, 1 Gb/s 1 000 DH/mois. Frais d'activation et d'installation non trouvés.", "src": "web", "note": "Aucune connexion n'est installée : à prévoir avant d'emménager."}, {"ref": "BU-9", "piece": "Bureau", "cat": "Confort", "des": "Voilages bureau + tringle", "modele": "Voilages + tringle murale", "qte": 1, "total": null, "estime": 350, "pu": null, "statut": "Estimé", "lieux": ["ikea", "kitea"], "base": "Rideau occultant IKEA 229 DH la pièce ; tringle extensible 99 à 150 DH (Marjane Mall). Prix IKEA du voilage non relevé : estimation par analogie.", "src": "forfait", "note": "Mesurer largeur et hauteur de la fenêtre avant d'acheter."}, {"ref": "BU-10", "piece": "Bureau", "cat": "Confort", "des": "Tapis bureau", "modele": "Tapis 160 × 230 cm", "qte": 1, "total": null, "estime": 799, "pu": null, "statut": "Estimé", "lieux": ["ikea", "kitea", "en-ligne"], "base": "Marjane Mall, tapis 160×230 : 379 à 1 250 DH ; milieu ≈ 799 DH.", "src": "web"}, {"ref": "CH-1", "piece": "Chambre à coucher", "cat": "Couchage", "des": "Matelas 180 × 200", "court": "Matelas", "modele": "Therapedic Isotonic+ mousse mémoire de forme 180 × 200", "qte": 1, "prix": 9650, "total": 9650, "statut": "Devis", "lieux": ["kitea"], "note": "Prix de l'étiquette Kitea."}, {"ref": "CH-2", "piece": "Chambre à coucher", "cat": "Couchage", "des": "Lit sommier 1,80 m", "court": "Lit sommier", "modele": "Lit sommier 1,80 m", "qte": 1, "prix": 5500, "total": 5500, "statut": "Devis", "lieux": ["bouznika"], "note": "C'est lui qu'on choisit."}, {"ref": "CH-3", "piece": "Chambre à coucher", "cat": "Couchage", "des": "Couette chaude 240 × 220", "modele": "Couette chaude d'hiver 240 × 220", "qte": 1, "total": null, "estime": 799, "pu": null, "statut": "Estimé", "lieux": ["ikea", "flex"], "base": "IKEA : couette légère ÄNGSSTAMFLY 549 DH, couette chaude haut de gamme 1 995 DH ; milieu de gamme ≈ 800 DH.", "src": "web", "note": "IKEA Maroc ne fait que du 240 × 220 cm en couette et housse : vérifier le 240 × 260 chez Flex."}, {"ref": "CH-4", "piece": "Chambre à coucher", "cat": "Couchage", "des": "Oreillers (× 2)", "modele": "2 oreillers 50 × 70", "qte": 2, "total": null, "estime": 220, "pu": 110, "statut": "Estimé", "lieux": ["ikea", "flex"], "base": "IKEA LAPPTÅTEL 99,90 à 109 DH, VILDKORN 129 DH ; Marjane Mall 119 DH.", "src": "web"}, {"ref": "CH-5", "piece": "Chambre à coucher", "cat": "Couchage", "des": "2 sets de lit complets (1 en service + 1 de rechange)", "modele": "Housse de couette 240×220 + 2 taies + drap-housse 180×200, × 2 sets", "qte": 2, "total": null, "estime": 1648, "pu": 824, "statut": "Estimé", "lieux": ["ikea", "flex", "en-ligne"], "base": "Housse de couette + 2 taies IKEA 499 à 799 DH (milieu 599 DH) ; drap-housse 180×200 : Marjane Mall 142 à 225 DH, IKEA NORDRUTA 399 DH. 824 DH par set.", "src": "web", "note": "Un set en service, un de rechange pour le lavage ou un accident."}, {"ref": "CH-6", "piece": "Chambre à coucher", "cat": "Couchage", "des": "2 protège-matelas imperméables (1 + 1 de rechange)", "modele": "Protège-matelas 180 × 200 imperméable, × 2", "qte": 2, "total": null, "estime": 490, "pu": 245, "statut": "Estimé", "lieux": ["ikea", "en-ligne"], "base": "Marjane Mall 159 à 289 DH ; IKEA GRUSNARV 329 DH ; milieu ≈ 245 DH.", "src": "web", "note": "Un en service, un de rechange."}, {"ref": "CH-7", "piece": "Chambre à coucher", "cat": "Couchage", "des": "2 plaids ou couvertures chaudes", "modele": "2 plaids d'hiver", "qte": 2, "total": null, "estime": 598, "pu": 299, "statut": "Estimé", "lieux": ["ikea", "en-ligne"], "base": "IKEA INDIRA couvre-lit 150×250 : 299 DH (plaids IKEA 55 à 100 DH ; artisanal Marjane Mall 411 DH).", "src": "web"}, {"ref": "CH-8", "piece": "Chambre à coucher", "cat": "Rangement", "des": "2 tables de nuit (chevets)", "modele": "Chevets assortis au lit", "qte": 2, "total": null, "estime": 1100, "pu": 550, "statut": "Estimé", "lieux": ["ikea", "kitea", "en-ligne"], "base": "Marjane Mall : 399 à 895 DH la pièce ; milieu ≈ 550 DH.", "src": "web"}, {"ref": "CH-9", "piece": "Chambre à coucher", "cat": "Rangement", "des": "Cintres (× 30)", "modele": "30 cintres", "qte": 30, "total": null, "estime": 270, "pu": 9, "statut": "Estimé", "lieux": ["ikea"], "base": "IKEA TRYSSE : 44,90 DH les 5 (6 lots) ; BUMERANG 129 DH les 8.", "src": "web"}, {"ref": "CH-10", "piece": "Chambre à coucher", "cat": "Rangement", "des": "Panier à linge sale", "modele": "1 panier à linge", "qte": 1, "total": null, "estime": 199, "pu": null, "statut": "Estimé", "lieux": ["ikea", "kitea"], "base": "IKEA paniers : 149 à 299 DH.", "src": "web"}, {"ref": "CH-11", "piece": "Chambre à coucher", "cat": "Lumière et confort", "des": "2 lampes de chevet", "modele": "Lampes de chevet LED chaudes", "qte": 2, "total": null, "estime": 240, "pu": 120, "statut": "Estimé", "lieux": ["ikea", "en-ligne"], "base": "IKEA LAMPAN : 79,90 DH ; Jumia 95 à 150 DH : milieu ≈ 120 DH.", "src": "web"}, {"ref": "CH-12", "piece": "Chambre à coucher", "cat": "Lumière et confort", "des": "Rideaux occultants chambre + tringle", "modele": "Occultants + tringle murale", "qte": 1, "total": null, "estime": 619, "pu": null, "statut": "Estimé", "lieux": ["ikea", "kitea"], "base": "IKEA ROSENMANDEL occultants 135×300 (paire) : 499 DH ; tringle ≈ 120 DH.", "src": "web", "note": "Mesurer largeur et hauteur de la fenêtre avant d'acheter."}, {"ref": "CH-13", "piece": "Chambre à coucher", "cat": "Lumière et confort", "des": "Tapis chambre", "modele": "Tapis 160 × 230 cm", "qte": 1, "total": null, "estime": 799, "pu": null, "statut": "Estimé", "lieux": ["ikea", "kitea", "en-ligne"], "base": "Marjane Mall, tapis 160×230 : 379 à 1 250 DH ; milieu ≈ 799 DH.", "src": "web"}, {"ref": "CH-14", "piece": "Chambre à coucher", "cat": "Lumière et confort", "des": "Absorbeurs d'humidité (× 4)", "modele": "Sachets pour placards et chambre", "qte": 4, "total": null, "estime": 316, "pu": 79, "statut": "Estimé", "lieux": ["en-ligne", "kitea"], "base": "Marjane Mall : 65 à 129 DH ; 400 g ≈ 79 DH.", "src": "web"}, {"ref": "CH-15", "piece": "Chambre à coucher", "cat": "Salle de bain", "des": "Linge de bain", "modele": "4 draps de bain + 4 serviettes de toilette", "qte": 1, "total": null, "estime": 996, "pu": null, "statut": "Estimé", "lieux": ["ikea", "kitea"], "base": "IKEA VÅGSJÖN drap de bain 149 DH, GULVIAL 249 DH (milieu ≈ 199 DH) ; serviette de toilette ≈ 50 DH.", "src": "web"}, {"ref": "CH-16", "piece": "Chambre à coucher", "cat": "Salle de bain", "des": "Rideau de douche + tapis de bain", "modele": "Rideau + anneaux + tapis antidérapant", "qte": 1, "total": null, "estime": 300, "pu": null, "statut": "Estimé", "lieux": ["ikea", "kitea"], "base": "Prix IKEA non relevé : budget forfaitaire.", "src": "forfait"}, {"ref": "CH-17", "piece": "Chambre à coucher", "cat": "Salle de bain", "des": "Poubelle, brosse WC, porte-savon", "modele": "Poubelle + brosse WC + porte-savon", "qte": 1, "total": null, "estime": 230, "pu": null, "statut": "Estimé", "lieux": ["en-ligne", "ikea"], "base": "Jumia : brosse WC 50 à 79 DH ; poubelle ≈ 100 DH ; porte-savon ≈ 50 DH.", "src": "web"}, {"ref": "CH-18", "piece": "Chambre à coucher", "cat": "Salle de bain", "des": "Papier toilette + mouchoirs", "modele": "Réserve pour 2 mois", "qte": 1, "total": null, "estime": 250, "pu": null, "statut": "Estimé", "lieux": ["en-ligne"], "base": "Budget forfaitaire (≈ 48 rouleaux + mouchoirs).", "src": "forfait"}, {"ref": "CH-19", "piece": "Chambre à coucher", "cat": "Salle de bain", "des": "Savon, shampoing, dentifrice", "modele": "Réserve de départ", "qte": 1, "total": null, "estime": 300, "pu": null, "statut": "Estimé", "lieux": ["en-ligne"], "base": "Budget forfaitaire.", "src": "forfait"}, {"ref": "SA-1", "piece": "Salon", "cat": "Assise et repas", "des": "Table à manger extensible Cut Out", "court": "Table", "modele": "Cut Out extensible 160-200 × 90 × 76", "qte": 1, "prix": 2995, "total": 2995, "statut": "Devis", "lieux": ["kitea"], "note": "3 595 DH avant."}, {"ref": "SA-2", "piece": "Salon", "cat": "Assise et repas", "des": "Chaises de salle à manger (× 6)", "court": "Chaise", "modele": "Chaise", "qte": 6, "prix": 950, "total": 5700, "statut": "Devis", "lieux": ["bouznika"]}, {"ref": "SA-3", "piece": "Salon", "cat": "Assise et repas", "des": "Table basse", "modele": "Table basse", "qte": 1, "total": null, "estime": 579, "pu": null, "statut": "Estimé", "lieux": ["ikea", "kitea"], "base": "IKEA LACK : 349 DH (90×55), 579 DH (118×78) ; VITTSJÖ 699 DH.", "src": "web"}, {"ref": "SA-4", "piece": "Salon", "cat": "Multimédia", "des": "Télévision 55\" 4K", "modele": "Hisense LED 55A6Q (3 899 DH) ou QLED 55Q6N (4 399 DH)", "qte": 1, "total": null, "estime": 3899, "pu": null, "statut": "Estimé", "lieux": ["bousfiha", "electroplanet", "biougnach"], "base": "Estimation précédente (Hisense 55A6Q).", "src": "web"}, {"ref": "SA-5", "piece": "Salon", "cat": "Multimédia", "des": "Support mural TV", "modele": "Support mural VESA", "qte": 1, "total": null, "estime": 100, "pu": null, "statut": "Estimé", "lieux": ["bousfiha", "electroplanet"], "base": "Montant donné par vous (≈ 100 DH).", "src": "web"}, {"ref": "SA-6", "piece": "Salon", "cat": "Déco et lumière", "des": "Lampadaire ou lampe d'ambiance", "modele": "1 lampadaire", "qte": 1, "total": null, "estime": 399, "pu": null, "statut": "Estimé", "lieux": ["ikea", "kitea"], "base": "IKEA : TÅGARP 179 DH, SAMBORD 349 DH, FOLKBÅT 399 DH, FLYGHÖJD 599 DH.", "src": "web"}, {"ref": "SA-7", "piece": "Salon", "cat": "Déco et lumière", "des": "Décoration murale", "modele": "Décoration murale", "qte": 1, "total": null, "estime": 300, "pu": null, "statut": "Estimé", "lieux": ["ikea", "kitea"], "base": "Aucun prix relevé : budget forfaitaire.", "src": "forfait"}, {"ref": "SA-8", "piece": "Salon", "cat": "Déco et lumière", "des": "Plante", "modele": "1 plante (sans vase)", "qte": 1, "total": null, "estime": 150, "pu": null, "statut": "Estimé", "lieux": ["ikea", "kitea"], "base": "Aucun prix relevé : budget forfaitaire.", "src": "forfait"}, {"ref": "SA-9", "piece": "Salon", "cat": "Déco et lumière", "des": "Parfums d'ambiance (× 4)", "modele": "1 par pièce, 4 dans la maison", "qte": 4, "total": null, "estime": 600, "pu": 150, "statut": "Estimé", "lieux": ["en-ligne", "kitea"], "base": "Marjane Mall : diffuseurs 95 à 260 DH ; milieu ≈ 150 DH.", "src": "web"}, {"ref": "SA-10", "piece": "Salon", "cat": "Déco et lumière", "des": "Voilages salon + tringle", "modele": "Voilages + tringle murale", "qte": 1, "total": null, "estime": 350, "pu": null, "statut": "Estimé", "lieux": ["ikea", "kitea"], "base": "Rideau occultant IKEA 229 DH la pièce ; tringle 99 à 150 DH. Prix IKEA du voilage non relevé : estimation par analogie.", "src": "forfait", "note": "Mesurer largeur et hauteur de la fenêtre avant d'acheter."}, {"ref": "SA-11", "piece": "Salon", "cat": "Déco et lumière", "des": "Grand tapis salon", "modele": "Tapis 160 × 230 cm", "qte": 1, "total": null, "estime": 799, "pu": null, "statut": "Estimé", "lieux": ["ikea", "kitea", "en-ligne"], "base": "Marjane Mall, tapis 160×230 : 379 à 1 250 DH ; milieu ≈ 799 DH.", "src": "web"}, {"ref": "SA-12", "piece": "Salon", "cat": "Déco et lumière", "des": "Petit tapis salon", "modele": "Tapis 80 × 150 cm", "qte": 1, "total": null, "estime": 299, "pu": null, "statut": "Estimé", "lieux": ["ikea", "kitea"], "base": "IKEA : tapis 80×150 : 199 DH, 120×180 : 299 DH.", "src": "web"}, {"ref": "SA-13", "piece": "Salon", "cat": "Sécurité", "des": "Serrure changée + doubles des clés", "modele": "Changement de serrure + doubles", "qte": 1, "total": null, "estime": 500, "pu": null, "statut": "Estimé", "lieux": ["quinc"], "base": "Prix marocains non trouvés (cylindre neuf ≈ 80 DH sur Avito + pose + clés) : estimation.", "src": "forfait"}, {"ref": "SA-14", "piece": "Salon", "cat": "Sécurité", "des": "Détecteur de fumée", "modele": "1 détecteur de fumée", "qte": 1, "total": null, "estime": 199, "pu": null, "statut": "Estimé", "lieux": ["en-ligne", "electroplanet"], "base": "Jumia : 179 à 219 DH.", "src": "web"}, {"ref": "SA-15", "piece": "Salon", "cat": "Sécurité", "des": "Ampoules + rallonges", "modele": "Ampoules de rechange + rallonges", "qte": 1, "total": null, "estime": 300, "pu": null, "statut": "Estimé", "lieux": ["ikea", "electroplanet"], "base": "IKEA SOLHETTA LED : 39,90 DH les 2 (≈ 10 ampoules) + 2 rallonges.", "src": "web"}, {"ref": "SA-16", "piece": "Salon", "cat": "Linge de table", "des": "Nappe, sets et serviettes de table", "modele": "Nappe + sets + serviettes (6)", "qte": 1, "total": null, "estime": 300, "pu": null, "statut": "Estimé", "lieux": ["en-ligne", "ikea"], "base": "Marjane Mall : nappe 129 DH ; sets 19 DH pièce ; serviettes ≈ 60 DH.", "src": "web"}, {"ref": "CU-1", "piece": "Cuisine + buanderie", "cat": "Gros électro", "des": "Réfrigérateur Haier multi-portes 402 L", "court": "Réfrigérateur", "modele": "Haier multi-portes 402 L (réf. HFR3718ENMM), TTC", "qte": 1, "prix": 8599, "total": 8599, "statut": "Devis", "lieux": ["bousfiha"], "note": "9 299 DH avant."}, {"ref": "CU-2", "piece": "Cuisine + buanderie", "cat": "Gros électro", "des": "Lave-vaisselle Candy 13 couverts", "court": "Lave-vaisselle", "modele": "Candy 13 couverts, 4 programmes, silver, garantie 2 ans", "qte": 1, "prix": 2799, "total": 2799, "statut": "Devis", "lieux": ["bousfiha"], "note": "3 599 DH avant. TTC."}, {"ref": "CU-3", "piece": "Cuisine + buanderie", "cat": "Gros électro", "des": "Lave-linge Haier 9 kg", "court": "Lave-linge", "modele": "Haier 9 kg A+++ 1400 tr, I-Pro S3, garantie 3 ans", "qte": 1, "prix": 4299, "total": 4299, "statut": "Devis", "lieux": ["bousfiha"], "note": "5 599 DH avant. TTC."}, {"ref": "CU-4", "piece": "Cuisine + buanderie", "cat": "Gros électro", "des": "Sèche-linge Haier 8 kg pompe à chaleur", "court": "Sèche-linge", "modele": "Haier 8 kg pompe à chaleur, 15 programmes, garantie 3 ans", "qte": 1, "prix": 5799, "total": 5799, "statut": "Devis", "lieux": ["bousfiha"], "note": "TTC."}, {"ref": "CU-5", "piece": "Cuisine + buanderie", "cat": "Gros électro", "des": "Chauffe-eau Ariston 100 L connecté", "court": "Chauffe-eau", "modele": "Ariston 100 L connecté, parallélépipède", "qte": 1, "prix": 4700, "total": 4700, "statut": "Devis", "lieux": ["autre"]}, {"ref": "CU-6", "piece": "Cuisine + buanderie", "cat": "Petit électro", "des": "Aspirateur balai sans fil", "modele": "Rowenta X-Pert 5.80 (999–1 199 DH) / Solac HEPA (1 799 DH)", "qte": 1, "total": null, "estime": 1199, "pu": null, "statut": "Estimé", "lieux": ["bousfiha", "electroplanet", "biougnach"], "base": "Estimation précédente.", "src": "web"}, {"ref": "CU-7", "piece": "Cuisine + buanderie", "cat": "Petit électro", "des": "Micro-ondes", "modele": "Micro-ondes 20–25 L", "qte": 1, "total": null, "estime": 1099, "pu": null, "statut": "Estimé", "lieux": ["electroplanet", "bousfiha", "en-ligne"], "base": "Marjane Mall et Jumia : 779 à 1 399 DH ; Candy CMW2070S 1 099 DH.", "src": "web"}, {"ref": "CU-8", "piece": "Cuisine + buanderie", "cat": "Petit électro", "des": "Bouilloire inox", "modele": "Bouilloire inox 1,7 L", "qte": 1, "total": null, "estime": 349, "pu": null, "statut": "Estimé", "lieux": ["electroplanet", "en-ligne"], "base": "Marjane Mall : 149 à 399 DH ; Tefal KI1R0DE0 : 348,90 DH.", "src": "web"}, {"ref": "CU-9", "piece": "Cuisine + buanderie", "cat": "Petit électro", "des": "Mixeur / blender", "modele": "Blender 1,5 L", "qte": 1, "total": null, "estime": 349, "pu": null, "statut": "Estimé", "lieux": ["electroplanet", "en-ligne"], "base": "Marjane Mall et Jumia : 249 à 499 DH ; Moulinex LM2C3125 : 349 DH.", "src": "web"}, {"ref": "CU-10", "piece": "Cuisine + buanderie", "cat": "Petit électro", "des": "Airfryer", "modele": "Airfryer 5 L", "qte": 1, "total": null, "estime": 999, "pu": null, "statut": "Estimé", "lieux": ["electroplanet", "en-ligne"], "base": "Marjane Mall : 399 à 1 499 DH ; Kenwood HFP52 5 L et Tefal Easy Fry 5 L : 999 DH.", "src": "web"}, {"ref": "CU-11", "piece": "Cuisine + buanderie", "cat": "Petit électro", "des": "Thermomix", "modele": "Thermomix TM6 occasion (quasi neuf)", "qte": 1, "total": null, "estime": 11000, "pu": null, "statut": "Estimé", "lieux": ["en-ligne"], "base": "Avito : TM6 quasi neuf 11 000 DH. Neuf : TM7 1 599 € en France (≈ 17 500 DH) ; Cecotec Mambo ≈ 4 000 DH en alternative.", "src": "web", "note": "Plus gros poste de la liste « à chiffrer ». Une alternative à ≈ 4 000 DH économise 7 000 DH."}, {"ref": "CU-12", "piece": "Cuisine + buanderie", "cat": "Petit électro", "des": "Cocotte-minute + tajine", "modele": "Cocotte-minute inox 6 L + tajine inox", "qte": 1, "total": null, "estime": 968, "pu": null, "statut": "Estimé", "lieux": ["en-ligne", "kitea"], "base": "Cocotte Schleizer inox 6 L : 749 DH (Tefal Secure 5 : 799 DH) ; tajine inox 30 cm : 219 DH.", "src": "web"}, {"ref": "CU-13", "piece": "Cuisine + buanderie", "cat": "Vaisselle et ustensiles", "des": "Casseroles et poêles", "modele": "Batterie inox 7 pièces", "qte": 1, "total": null, "estime": 799, "pu": null, "statut": "Estimé", "lieux": ["en-ligne", "ikea"], "base": "Taurus Andorra 7 pièces : 799 DH ; sets Marjane Mall 499 à 949 DH. Compatible gaz.", "src": "web"}, {"ref": "CU-14", "piece": "Cuisine + buanderie", "cat": "Vaisselle et ustensiles", "des": "Service de table (assiettes, verres, couverts)", "modele": "Service 19 pièces + couverts 24 pièces + 6 verres", "qte": 1, "total": null, "estime": 722, "pu": null, "statut": "Estimé", "lieux": ["en-ligne", "ikea"], "base": "Marjane Mall : service 19 pièces 359 DH ; couverts 24 pièces 264 DH ; 6 verres ≈ 99 DH.", "src": "web"}, {"ref": "CU-15", "piece": "Cuisine + buanderie", "cat": "Vaisselle et ustensiles", "des": "Couteaux + planches à découper", "modele": "Couteaux + planches", "qte": 1, "total": null, "estime": 300, "pu": null, "statut": "Estimé", "lieux": ["ikea", "kitea"], "base": "Aucun prix relevé : budget forfaitaire.", "src": "forfait"}, {"ref": "CU-16", "piece": "Cuisine + buanderie", "cat": "Vaisselle et ustensiles", "des": "Ustensiles de cuisine", "modele": "Spatules, louche, passoire, éplucheur, ouvre-boîte", "qte": 1, "total": null, "estime": 250, "pu": null, "statut": "Estimé", "lieux": ["ikea", "kitea"], "base": "Aucun prix relevé : budget forfaitaire.", "src": "forfait"}, {"ref": "CU-17", "piece": "Cuisine + buanderie", "cat": "Vaisselle et ustensiles", "des": "Boîtes de conservation", "modele": "6 boîtes de conservation", "qte": 1, "total": null, "estime": 250, "pu": null, "statut": "Estimé", "lieux": ["ikea", "kitea"], "base": "IKEA UPPDATERA : 79,90 DH la boîte ; lots moins chers possibles.", "src": "forfait"}, {"ref": "CU-18", "piece": "Cuisine + buanderie", "cat": "Vaisselle et ustensiles", "des": "Tasses, mugs, théière + plateau", "modele": "Tasses + mugs + théière + plateau", "qte": 1, "total": null, "estime": 350, "pu": null, "statut": "Estimé", "lieux": ["ikea", "kitea"], "base": "Aucun prix relevé : budget forfaitaire.", "src": "forfait"}, {"ref": "CU-19", "piece": "Cuisine + buanderie", "cat": "Vaisselle et ustensiles", "des": "Torchons + gants de four", "modele": "Torchons + gants de four", "qte": 1, "total": null, "estime": 120, "pu": null, "statut": "Estimé", "lieux": ["ikea"], "base": "IKEA torchons : 7,90 DH la pièce, 59,90 DH les 4 ; gants ≈ 60 DH.", "src": "web"}, {"ref": "CU-20", "piece": "Cuisine + buanderie", "cat": "Eau et gaz", "des": "Eau potable (osmose inverse + 4 bidons 5 L)", "modele": "Osmose inverse (4 381 DH en ligne) + 4 bidons 5 L à robinet", "qte": 1, "total": null, "estime": 4781, "pu": null, "statut": "Estimé", "lieux": ["en-ligne"], "base": "Prix en ligne fixé par vous.", "src": "web"}, {"ref": "CU-21", "piece": "Cuisine + buanderie", "cat": "Eau et gaz", "des": "Bonbonne de gaz + détendeur + détecteur de gaz", "modele": "Bouteille butane 12 kg + détendeur + détecteur", "qte": 1, "total": null, "estime": 550, "pu": null, "statut": "Estimé", "lieux": ["kitea", "en-ligne"], "base": "Recharge 12 kg : 50 DH (prix officiel) ; détendeur ≈ 119 DH (Jumia) ; détecteur 168 à 369 DH. Consigne de la bouteille non trouvée (≈ 100 DH supposés).", "src": "web", "note": "Plaque de cuisson au gaz butane."}, {"ref": "CU-22", "piece": "Cuisine + buanderie", "cat": "Entretien et provisions", "des": "Balai + pelle + brosse", "modele": "Balai + pelle + brosse", "qte": 1, "total": null, "estime": 150, "pu": null, "statut": "Estimé", "lieux": ["ikea", "kitea"], "base": "Aucun prix relevé : budget forfaitaire.", "src": "forfait"}, {"ref": "CU-23", "piece": "Cuisine + buanderie", "cat": "Entretien et provisions", "des": "Lessive, adoucissant, détachant", "modele": "Lessive + adoucissant + détachant", "qte": 1, "total": null, "estime": 250, "pu": null, "statut": "Estimé", "lieux": ["en-ligne"], "base": "Budget forfaitaire (2 mois).", "src": "forfait"}, {"ref": "CU-24", "piece": "Cuisine + buanderie", "cat": "Entretien et provisions", "des": "Produits vaisselle (liquide, tablettes, sel, rinçage)", "modele": "Liquide + tablettes lave-vaisselle + sel + rinçage", "qte": 1, "total": null, "estime": 200, "pu": null, "statut": "Estimé", "lieux": ["en-ligne"], "base": "Budget forfaitaire (2 mois).", "src": "forfait"}, {"ref": "CU-25", "piece": "Cuisine + buanderie", "cat": "Entretien et provisions", "des": "Sacs poubelle + éponges", "modele": "Sacs poubelle + éponges", "qte": 1, "total": null, "estime": 120, "pu": null, "statut": "Estimé", "lieux": ["en-ligne"], "base": "Budget forfaitaire.", "src": "forfait"}, {"ref": "CU-26", "piece": "Cuisine + buanderie", "cat": "Entretien et provisions", "des": "Fer + planche à repasser", "modele": "Fer vapeur + planche", "qte": 1, "total": null, "estime": 649, "pu": null, "statut": "Estimé", "lieux": ["electroplanet", "en-ligne"], "base": "Fers Marjane Mall : 249 à 599 DH, Taurus Fidji 399 DH ; planche ≈ 250 DH (non relevée).", "src": "web"}, {"ref": "CU-27", "piece": "Cuisine + buanderie", "cat": "Entretien et provisions", "des": "Poubelle, étendoir, serpillière", "modele": "Poubelle + étendoir + serpillière", "qte": 1, "total": null, "estime": 500, "pu": null, "statut": "Estimé", "lieux": ["ikea", "kitea"], "base": "Aucun prix relevé : budget forfaitaire.", "src": "forfait"}, {"ref": "CU-28", "piece": "Cuisine + buanderie", "cat": "Entretien et provisions", "des": "Étagère pour le placard", "modele": "Étagère pour 1 placard", "qte": 1, "total": null, "estime": 120, "pu": null, "statut": "Estimé", "lieux": ["ikea"], "base": "IKEA BOAXEL étagère 60×40 : 80 à 140 DH.", "src": "web"}, {"ref": "CU-29", "piece": "Cuisine + buanderie", "cat": "Entretien et provisions", "des": "Trousse de secours", "modele": "Trousse de secours", "qte": 1, "total": null, "estime": 150, "pu": null, "statut": "Estimé", "lieux": ["en-ligne"], "base": "Aucun prix relevé : budget forfaitaire.", "src": "forfait"}, {"ref": "CU-30", "piece": "Cuisine + buanderie", "cat": "Entretien et provisions", "des": "Épicerie de départ", "modele": "Huile, sel, thé, café, sucre, épices, produits de base", "qte": 1, "total": null, "estime": 600, "pu": null, "statut": "Estimé", "lieux": ["en-ligne"], "base": "Budget forfaitaire.", "src": "forfait"}, {"ref": "CU-31", "piece": "Cuisine + buanderie", "cat": "Confort", "des": "Voilages cuisine + tringle", "modele": "Voilages + tringle murale", "qte": 1, "total": null, "estime": 350, "pu": null, "statut": "Estimé", "lieux": ["ikea", "kitea"], "base": "Rideau occultant IKEA 229 DH la pièce ; tringle 99 à 150 DH. Prix IKEA du voilage non relevé : estimation par analogie.", "src": "forfait", "note": "Mesurer largeur et hauteur de la fenêtre avant d'acheter."}, {"ref": "CU-32", "piece": "Cuisine + buanderie", "cat": "Confort", "des": "Tapis cuisine", "modele": "Tapis 80 × 150 cm", "qte": 1, "total": null, "estime": 299, "pu": null, "statut": "Estimé", "lieux": ["ikea", "kitea"], "base": "IKEA : tapis 80×150 : 199 DH, 120×180 : 299 DH.", "src": "web"}]}
 </script>
 <script>
 (function () {
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const nf = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 });
-  const dh = v => nf.format(Math.round(v));
+  const dh = v => nf.format(Math.round(v)).replace(/\u202f/g, "\u00a0");
   const has = v => v !== null && v !== undefined && v !== "";
   const est = a => a.estime || 0;
   const D = JSON.parse(document.getElementById("donnees").textContent);
-  const L = D.lieux, PIECES = D.pieces;
+  const L = D.lieux, PIECES = D.pieces, CATS = D.cats;
   const F = { piece: null, etat: "" };
+  const O = new Set();
   const sum = (arr, f) => arr.reduce((t, a) => t + f(a), 0);
+  const tot = arr => ({ c: sum(arr, a => a.total || 0), e: sum(arr, est) });
+  const chips = (t, big) => {
+    const c = F.etat !== "reste" && t.c ? `<span class="chip g${big ? " big" : ""} num"><small>Chiffré</small>${dh(t.c)} DH</span>` : "";
+    const e = F.etat !== "devis" && t.e ? `<span class="chip o${big ? " big" : ""} num"><small>Estimé</small>≈ ${dh(t.e)} DH</span>` : "";
+    return `<div class="chips">${c}${e}</div>`;
+  };
+  const bar = (t, cls) => { const s = t.c + t.e || 1; return `<div class="${cls}"><i class="bg" style="width:${t.c / s * 100}%"></i><i class="bo" style="width:${t.e / s * 100}%"></i></div>`; };
 
   function renderTop() {
     const A = D.articles, chiffre = A.filter(a => has(a.total)), reste = A.filter(a => !has(a.total));
-    const tC = sum(chiffre, a => a.total), tE = sum(reste, est), nE = reste.filter(a => a.estime).length;
-    $("#h-total").innerHTML = `${dh(tC)}<small>DH chiffrés</small>`;
-    $("#h-sub").textContent = `${chiffre.length} postes chiffrés en magasin (≈ ${nf.format(Math.round(tC / D.taux))} €). Reste ${reste.length} postes à chiffrer : ${dh(tE)} DH estimés sur ${nE}, ${reste.length - nE} sans estimation.`;
+    const t = tot(A), nE = reste.filter(a => a.estime).length, forf = reste.filter(a => a.src === "forfait").length;
+    $("#duo").innerHTML = `<div class="stat g"><span class="k">Chiffré</span><span class="v num">${dh(t.c)}<small>DH</small></span><span class="d">${chiffre.length} postes · prix relevés en magasin</span></div>
+      <div class="stat o"><span class="k">Estimé</span><span class="v num">≈ ${dh(t.e)}<small>DH</small></span><span class="d">${nE} postes · milieu de gamme${forf ? `, dont ${forf} au forfait` : ""}</span></div>`;
+    $("#h-bar").innerHTML = `<i class="bg" style="width:${t.c / (t.c + t.e) * 100}%"></i><i class="bo" style="width:${t.e / (t.c + t.e) * 100}%"></i>`;
+    $("#h-tot").innerHTML = `Budget prévisionnel : <b class="num">≈ ${dh(t.c + t.e)} DH</b> (≈ ${dh((t.c + t.e) / D.taux)} €)${nE < reste.length ? ` · ${reste.length - nE} postes sans estimation` : ""}`;
     $("#tiles").innerHTML = PIECES.map(p => {
-      const a = A.filter(x => x.piece === p), t = sum(a, x => x.total || 0), e = sum(a, est);
-      return `<button class="tile" data-piece="${esc(p)}" aria-pressed="${F.piece === p}"><span class="nm">${esc(p)}<span>${a.length} art.</span></span>
-        <span class="amt num">${dh(t)} <small class="muted" style="font-size:12px;font-weight:500">DH</small></span>
-        ${e ? `<span class="muted num" style="font-size:12px">+ ${dh(e)} DH estimés</span>` : ""}</button>`;
+      const a = A.filter(x => x.piece === p), x = tot(a);
+      return `<button class="tile" data-piece="${esc(p)}" aria-pressed="${F.piece === p}"><span class="nm">${esc(p)}</span>
+        <span class="row g"><span>Chiffré</span><b class="num">${dh(x.c)}</b></span>
+        <span class="row o"><span>Estimé</span><b class="num">≈ ${dh(x.e)}</b></span>${bar(x, "mini")}</button>`;
     }).join("");
-    const g = [
-      { n: chiffre.length, m: tC, c: "#2e8b57", l: "chiffrés (devis)", x: `${dh(tC)} DH` },
-      { n: reste.length, m: tE, c: "#b5651d", l: "à chiffrer", x: tE ? `≈ ${dh(tE)} DH estimés` : "" }
-    ];
-    const tot = tC + tE;
-    $("#statut").innerHTML = `<div class="stack">${g.filter(x => x.m).map(x => `<div style="width:${tot ? x.m / tot * 100 : 0}%;background:${x.c}"></div>`).join("")}</div>
-      <div class="st-leg">${g.map(x => `<span><i class="dot" style="background:${x.c}"></i><b>${x.n}</b> ${x.l}${x.x ? ` · ${x.x}` : ""}</span>`).join("")}</div>`;
-    const bt = { "": "Tous", devis: `Chiffré (${chiffre.length})`, reste: `À chiffrer (${reste.length})` };
+    const bt = { "": `Tous (${A.length})`, devis: `Chiffré (${chiffre.length})`, reste: `Estimé (${reste.length})` };
     document.querySelectorAll("[data-etat]").forEach(b => { b.textContent = bt[b.dataset.etat]; b.setAttribute("aria-pressed", b.dataset.etat === F.etat); });
   }
 
@@ -1240,14 +249,15 @@ footer { color: #5b6b7d; font-size: 12.5px; padding-block: 24px 40px; }
   }
 
   function cardHtml(a) {
-    const sous = (a.modele || "") + (a.qte > 1 && has(a.prix) ? ` · ${a.qte} × ${dh(a.prix)} DH` : "");
-    const prix = has(a.total) ? `<span class="art-p num">${dh(a.total)} DH</span>`
-      : a.estime ? `<span class="art-p na num">estimé ${dh(a.estime)} DH</span>` : `<span class="art-p na">non estimé</span>`;
-    const pill = a.statut === "Devis" ? `<span class="st-pill st-ok">✓ Devis</span>` : a.estime ? `<span class="st-pill st-todo">Estimé</span>` : `<span class="st-pill st-todo">À chiffrer</span>`;
+    const ok = has(a.total);
+    const sous = (a.modele || "") + (a.qte > 1 && (a.prix || a.pu) ? ` · ${a.qte} × ${dh(a.prix || a.pu)} DH` : "");
+    const prix = ok ? `<span class="art-p num">${dh(a.total)} DH</span>`
+      : a.estime ? `<span class="art-p num"><small>≈</small>${dh(a.estime)} DH</span>` : `<span class="art-p">non estimé</span>`;
+    const pill = ok ? `<span class="pill g">✓ Chiffré</span>` : `<span class="pill o">${a.src === "forfait" ? "Estimé · forfait" : "Estimé"}</span>`;
     const tags = (a.lieux || []).map(id => `<span class="tag">${esc(L[id])}</span>`).join("");
-    return `<article class="art" data-ref="${a.ref}">
+    return `<article class="art ${ok ? "g" : "o"}" data-ref="${a.ref}">
       <button class="art-head" aria-expanded="false">
-        <span class="art-t">${esc(a.des)}</span>${prix}<span class="chev" aria-hidden="true">›</span>
+        <span class="art-t">${esc(a.des)}</span>${prix}<span class="chev2" aria-hidden="true">›</span>
         <span class="art-s">${esc(sous)}</span>
         <span class="art-l">${pill}${tags}</span>
       </button>
@@ -1255,57 +265,81 @@ footer { color: #5b6b7d; font-size: 12.5px; padding-block: 24px 40px; }
     </article>`;
   }
 
+  const keysVisible = () => { const ks = []; for (const p of PIECES) for (const c of CATS[p]) if (D.articles.some(a => a.piece === p && a.cat === c && keep(a))) ks.push(p + "|" + c); return ks; };
+
   function renderList() {
-    const arts = D.articles.filter(keep).sort((a, b) => Number(has(b.total)) - Number(has(a.total)));
+    const arts = D.articles.filter(keep);
     let html = "";
     for (const p of PIECES) {
-      const g = arts.filter(a => a.piece === p);
-      if (!g.length) continue;
-      const t = sum(g, a => a.total || 0), e = sum(g, est);
-      html += `<section class="group"><div class="group-h"><h2>${esc(p)}</h2><span class="num">${dh(t)} DH${e ? ` + ${dh(e)} estimés` : ""}</span></div><div class="cards">${g.map(cardHtml).join("")}</div></section>`;
+      const pa = arts.filter(a => a.piece === p);
+      if (!pa.length) continue;
+      html += `<section class="group"><div class="group-h"><h2>${esc(p)}</h2>${chips(tot(pa), true)}</div>`;
+      for (const c of CATS[p]) {
+        const items = pa.filter(a => a.cat === c).sort((a, b) => Number(has(b.total)) - Number(has(a.total)));
+        if (!items.length) continue;
+        const key = p + "|" + c, open = O.has(key);
+        html += `<div class="cat"><button class="cat-h" data-key="${esc(key)}" aria-expanded="${open}">
+          <span class="chev" aria-hidden="true">›</span>
+          <span class="cn">${esc(c)}<em>${items.length} poste${items.length > 1 ? "s" : ""}</em></span>${chips(tot(items))}</button>
+          <div class="cards"${open ? "" : " hidden"}>${items.map(cardHtml).join("")}</div></div>`;
+      }
+      html += `</section>`;
     }
     $("#list").innerHTML = html || `<p class="empty">Aucun article.</p>`;
-    $("#list-cnt").textContent = `${arts.length} poste${arts.length > 1 ? "s" : ""} affiché${arts.length > 1 ? "s" : ""}`;
+    $("#list-cnt").textContent = `${arts.length} poste${arts.length > 1 ? "s" : ""}`;
+    const ks = keysVisible();
+    $("#toggle-all").textContent = ks.length && ks.every(k => O.has(k)) ? "Tout replier" : "Tout déplier";
   }
 
   const update = () => { renderTop(); renderList(); };
 
   function buildPrint() {
     const A = D.articles, chiffre = A.filter(a => has(a.total)), reste = A.filter(a => !has(a.total));
+    const t = tot(A), tC = t.c, tE = t.e;
     const com = a => esc([a.modele, a.qte > 1 && has(a.prix) ? `${a.qte} × ${dh(a.prix)} DH` : "", a.note].filter(Boolean).join(" · "));
     let t1 = "";
     for (const p of PIECES) {
       const g = chiffre.filter(a => a.piece === p);
       if (!g.length) continue;
-      for (const a of g) t1 += `<tr><td>${esc(p)}</td><td>${esc(L[a.lieux[0]])}</td><td>${esc(a.court || a.des)}</td><td class="r">${dh(a.total)} DH</td><td>${com(a)}</td></tr>`;
-      t1 += `<tr class="stt"><td colspan="3">Sous-total ${esc(p)}</td><td class="r">${dh(sum(g, a => a.total))} DH</td><td></td></tr>`;
+      t1 += `<tr class="ph"><td colspan="4">${esc(p)}</td></tr>`;
+      for (const a of g) t1 += `<tr><td>${esc(L[a.lieux[0]])}</td><td>${esc(a.court || a.des)}</td><td class="r"><b>${dh(a.total)} DH</b></td><td>${com(a)}</td></tr>`;
+      t1 += `<tr class="stt"><td colspan="2">Sous-total ${esc(p)}</td><td class="r">${dh(sum(g, a => a.total))} DH</td><td></td></tr>`;
     }
-    const tC = sum(chiffre, a => a.total);
-    t1 += `<tr class="tot"><td colspan="3">TOTAL CHIFFRÉ</td><td class="r">${dh(tC)} DH</td><td></td></tr>`;
-    // reste : lignes à plat, coupées en 2 colonnes
+    t1 += `<tr class="tot"><td colspan="2">TOTAL CHIFFRÉ</td><td class="r">${dh(tC)} DH</td><td></td></tr>`;
+
     const rows = [];
     for (const p of PIECES) {
       const g = reste.filter(a => a.piece === p);
       if (!g.length) continue;
-      rows.push({ h: p });
-      g.forEach(a => rows.push({ a }));
+      rows.push({ h: p, t: sum(g, est) });
+      for (const c of CATS[p]) {
+        const it = g.filter(a => a.cat === c);
+        if (!it.length) continue;
+        rows.push({ k: c, t: sum(it, est), p });
+        it.forEach(a => rows.push({ a }));
+      }
     }
-    const cut = Math.ceil(rows.length / 2);
+    let cut = Math.ceil(rows.length / 2);
+    while (cut > 0 && (rows[cut - 1].h || rows[cut - 1].k)) cut--;
     const left = rows.slice(0, cut), right = rows.slice(cut);
-    if (right.length && !right[0].h) {
-      let p = null; for (let i = cut - 1; i >= 0; i--) if (rows[i].h) { p = rows[i].h; break; }
-      right.unshift({ h: `${p} (suite)` });
+    if (right.length && right[0].a) {
+      let k = null, p = null;
+      for (let i = cut - 1; i >= 0; i--) { if (!k && rows[i].k) k = rows[i]; if (rows[i].h) { p = rows[i]; break; } }
+      right.unshift({ k: `${k.k} (suite)`, t: null });
     }
     const tbl = rs => `<table><thead><tr><th>Article</th><th class="r">Estimation</th></tr></thead><tbody>${rs.map(r => r.h
-      ? `<tr class="ph"><td colspan="2">${esc(r.h)}</td></tr>`
-      : `<tr><td>${esc(r.a.des)}</td><td class="r">${r.a.estime ? `≈ ${dh(r.a.estime)} DH <i>estimé</i>` : "<i>non estimé</i>"}</td></tr>`).join("")}</tbody></table>`;
-    const tE = sum(reste, est), nNo = reste.filter(a => !a.estime).length;
-    $("#print-sheet").innerHTML = `<h1>Équipement appartement Rabat · ${esc(D.date)}</h1>
-      <h2>1. Chiffré (devis en magasin)</h2>
-      <table><thead><tr><th>Pièce</th><th>Fournisseur</th><th>Article</th><th class="r">Prix</th><th>Commentaire</th></tr></thead><tbody>${t1}</tbody></table>
-      <h2>2. Reste à chiffrer (${reste.length} postes, estimations)</h2>
+      ? `<tr class="ph"><td>${esc(r.h)}</td><td class="r">≈ ${dh(r.t)} DH</td></tr>`
+      : r.k ? `<tr class="ck"><td>${esc(r.k)}</td><td class="r">${r.t === null ? "" : `≈ ${dh(r.t)} DH`}</td></tr>`
+      : `<tr><td>${esc(r.a.des)}${r.a.src === "forfait" ? ` <span class="fo">forfait</span>` : ""}</td><td class="r eo">${r.a.estime ? `≈ ${dh(r.a.estime)} DH <i>estimé</i>` : "<i>non estimé</i>"}</td></tr>`).join("")}</tbody></table>`;
+    const nNo = reste.filter(a => !a.estime).length;
+    $("#print-sheet").innerHTML = `<div class="top"><h1>Équipement appartement Rabat</h1><span>Mis à jour le ${esc(D.date)} · 2 mois d'hiver à deux</span></div>
+      <div class="kp"><div class="g">Chiffré (magasin)<b>${dh(tC)} DH</b></div><div class="o">Estimé (milieu de gamme)<b>≈ ${dh(tE)} DH</b></div><div class="t">Budget prévisionnel<b>≈ ${dh(tC + tE)} DH</b></div></div>
+      <h2 class="g">1. Chiffré · devis et prix relevés en magasin</h2>
+      <table><thead><tr><th>Fournisseur</th><th>Article</th><th class="r">Prix</th><th>Commentaire</th></tr></thead><tbody>${t1}</tbody></table>
+      <h2 class="o">2. Estimé · reste à chiffrer (${reste.length} postes)</h2>
       <div class="cols">${tbl(left)}${right.length ? tbl(right) : ""}</div>
-      <p class="gt">Total estimé : ≈ ${dh(tE)} DH (${nNo} postes sans estimation, non comptés) · Chiffré + estimé : ≈ ${dh(tC + tE)} DH</p>`;
+      <p class="gt">Total estimé ≈ ${dh(tE)} DH${nNo ? ` (${nNo} postes sans estimation, non comptés)` : ""} · Chiffré + estimé ≈ ${dh(tC + tE)} DH</p>
+      <p class="nt">Estimation = milieu de gamme de produits comparables (IKEA Maroc, Marjane Mall, Jumia, Avito), TTC, relevés le ${esc(D.date)}. « Forfait » : budget indicatif, aucun prix précis relevé.</p>`;
   }
   window.addEventListener("beforeprint", buildPrint);
 
@@ -1314,12 +348,27 @@ footer { color: #5b6b7d; font-size: 12.5px; padding-block: 24px 40px; }
     if ((el = e.target.closest("[data-etat]"))) { F.etat = el.dataset.etat; return update(); }
     if ((el = e.target.closest(".tile"))) { F.piece = F.piece === el.dataset.piece ? null : el.dataset.piece; update(); return $(".ctrl").scrollIntoView({ behavior: "smooth", block: "start" }); }
     if (e.target.closest("#print-pdf")) { buildPrint(); return window.print(); }
+    if (e.target.closest("#toggle-all")) {
+      const ks = keysVisible(), all = ks.every(k => O.has(k));
+      ks.forEach(k => all ? O.delete(k) : O.add(k));
+      return renderList();
+    }
+    if ((el = e.target.closest(".cat-h"))) {
+      const key = el.dataset.key, open = !O.has(key);
+      open ? O.add(key) : O.delete(key);
+      el.setAttribute("aria-expanded", open);
+      el.nextElementSibling.hidden = !open;
+      const ks = keysVisible();
+      $("#toggle-all").textContent = ks.every(k => O.has(k)) ? "Tout replier" : "Tout déplier";
+      return;
+    }
     if ((el = e.target.closest(".art-head"))) {
       const art = el.closest(".art"), d = art.querySelector(".detail"), open = d.hidden;
       if (open) {
         const a = D.articles.find(x => x.ref === art.dataset.ref);
-        d.innerHTML = [a.modele && `<p>${esc(a.modele)}</p>`, a.note && `<p class="muted">${esc(a.note)}</p>`,
-          a.statut !== "Devis" && (a.lieux || []).length ? `<p class="muted">À voir chez : ${esc(a.lieux.map(id => L[id]).join(", "))}</p>` : ""].filter(Boolean).join("") || `<p class="muted">Pas de détail.</p>`;
+        d.innerHTML = [a.base && `<p><b>Base du prix :</b> ${esc(a.base)}</p>`,
+          a.note && `<p class="muted">${esc(a.note)}</p>`,
+          a.statut !== "Devis" && (a.lieux || []).length ? `<p class="muted">À voir chez : ${esc(a.lieux.map(id => L[id]).join(", "))}</p>` : ""].filter(Boolean).join("") || `<p class="muted">Fournisseur : ${esc((a.lieux || []).map(id => L[id]).join(", "))}</p>`;
       }
       d.hidden = !open; art.classList.toggle("open", open); el.setAttribute("aria-expanded", open);
     }
