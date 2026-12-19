@@ -70,7 +70,7 @@ details.other-shops > summary { cursor: pointer; font-size: 12.5px; font-weight:
 details.other-shops > summary::-webkit-details-marker { display: none; }
 details.other-shops > summary::before { content: "▸ "; }
 details.other-shops[open] > summary::before { content: "▾ "; }
-.wa-bar { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--border, #dbe3ec); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.print-bar { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--border, #dbe3ec); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 
 /* Filtres */
 .ctrl { margin-top: 20px; display: grid; gap: 10px; }
@@ -99,10 +99,8 @@ details.other-shops[open] > summary::before { content: "▾ "; }
 .art.open { border-color: #0f7c8c; }
 .art.done { opacity: .62; }
 .art.done .art-t { text-decoration: line-through; }
-.art-row { display: grid; grid-template-columns: 36px minmax(0, 1fr); align-items: start; }
-.chk-wrap { display: grid; place-items: center; padding: 14px 0 0 10px; cursor: pointer; }
-.chk-wrap input { width: 18px; height: 18px; accent-color: #2e8b57; cursor: pointer; margin: 0; }
-.art-head { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 2px 10px; width: 100%; padding: 12px 14px 12px 6px; align-items: center; }
+.art-row { display: block; }
+.art-head { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 2px 10px; width: 100%; padding: 12px 14px; align-items: center; }
 .art-t { font-weight: 600; font-size: 15.5px; line-height: 1.3; }
 .art-p { font-weight: 700; font-size: 16px; }
 .art-p.na { font-size: 12.5px; font-weight: 600; color: #a86a00; }
@@ -152,6 +150,24 @@ tr.pick td:first-child { font-weight: 700; }
 .liv { font-size: 12.5px; color: var(--muted-foreground, #5b6b7d); }
 .empty, .loading { padding: 40px 0; text-align: center; color: var(--muted-foreground, #5b6b7d); }
 footer { color: var(--muted-foreground, #5b6b7d); font-size: 12.5px; padding-block: 24px 40px; }
+button.go { border: 0; font: inherit; font-weight: 600; font-size: 13.5px; cursor: pointer; }
+#print-sheet { display: none; }
+@page { size: A4 portrait; margin: 9mm; }
+@media print {
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body > *:not(#print-sheet) { display: none !important; }
+  body { background: #fff; font-size: 9px; line-height: 1.3; }
+  #print-sheet { display: block !important; }
+  #print-sheet h1 { font-size: 14px; margin: 0 0 6px; }
+  #print-sheet h2 { font-size: 11px; margin: 10px 0 4px; }
+  #print-sheet table { width: 100%; min-width: 0; border-collapse: collapse; font-size: 9px; }
+  #print-sheet th { background: #333; color: #fff; padding: 3px 5px; font-size: 9px; letter-spacing: 0; text-transform: none; }
+  #print-sheet td { padding: 2.5px 5px; border: 1px solid #bbb; vertical-align: top; }
+  #print-sheet .r { text-align: right; white-space: nowrap; }
+  #print-sheet tr.stt td { background: #eee; font-weight: 700; }
+  #print-sheet tr.tot td { background: #ffe9a8; font-weight: 700; }
+  #print-sheet .gt { margin-top: 8px; font-size: 11px; font-weight: 700; }
+}
 </style>
 </head>
 <body>
@@ -166,7 +182,7 @@ footer { color: var(--muted-foreground, #5b6b7d); font-size: 12.5px; padding-blo
 <main class="wrap">
   <h2 class="block-t"><span>Par pièce</span><span>touchez pour filtrer</span></h2>
   <div class="tiles" id="tiles"></div>
-  <h2 class="block-t"><span>Où en sont les choix</span><span id="done-cnt"></span></h2>
+  <h2 class="block-t"><span>Devis et reste à chiffrer</span><span id="done-cnt"></span></h2>
   <div class="statut" id="statut"></div>
 
   <section class="map-card" aria-label="Carte des magasins à Rabat">
@@ -196,6 +212,11 @@ footer { color: var(--muted-foreground, #5b6b7d); font-size: 12.5px; padding-blo
       <button data-zone="Rabat" aria-pressed="false">Rabat</button>
       <button data-zone="Autre" aria-pressed="false">Autre</button>
     </div>
+    <div class="seg" role="group" aria-label="Devis">
+      <button data-etat="" aria-pressed="true">Tous</button>
+      <button data-etat="devis" aria-pressed="false">Chiffré</button>
+      <button data-etat="reste" aria-pressed="false">À chiffrer</button>
+    </div>
     <div class="chip-group">
       <span class="chip-label">Magasin</span>
       <div class="chips" id="f-lieu" role="group" aria-label="Filtrer par magasin"></div>
@@ -210,332 +231,537 @@ footer { color: var(--muted-foreground, #5b6b7d); font-size: 12.5px; padding-blo
   <div class="list-bar">
     <span class="muted" id="list-cnt" style="font-size:13px;font-weight:600"></span>
     <div class="list-bar-btns">
-      <button class="ghost-btn" id="toggle-done" aria-pressed="false">Masquer cochés</button>
       <button class="ghost-btn" id="toggle-all" aria-pressed="false">Tout déplier</button>
     </div>
   </div>
 
   <div id="list"><p class="loading">Chargement…</p></div>
-  <div class="wa-bar">
-    <button class="ghost-btn" id="copy-wa">Copier le récap WhatsApp</button>
-    <span class="muted" id="wa-msg" style="font-size:12.5px"></span>
+  <div class="print-bar">
+    <button class="go" id="print-pdf" type="button">Télécharger le PDF (1 page)</button>
+    <span class="muted" style="font-size:12.5px">2 tableaux : chiffré et reste à chiffrer (estimé)</span>
   </div>
   <footer id="foot"></footer>
 </main>
+<section id="print-sheet" aria-hidden="true"></section>
 
 <script type="application/json" id="donnees">
 {
   "date": "19/12/2026",
   "taux": 10.9533,
   "poles": [
-    {"id": "hay-riad", "nom": "Pôle 1 · Hay Riad (1–5)", "resume": "Ryad Square (IKEA + Flex + Bousfiha) puis Kitea Géant (840 m) et Electroplanet — 17 produits sur 19 dans un rayon d'1 km.", "lieux": ["ikea-ryad", "flex-ryad", "bousfiha-ryad", "kitea-geant", "electroplanet-riad"]},
-    {"id": "agdal", "nom": "Pôle 2 · Agdal (6–8)", "resume": "UltraPC (chaises gamer tissu/mesh), Biougnach (électro + sèche-linge 8 kg PAC) et UNO Arribat Center (iPhone 17 Pro 256 Go à 13 999 DH).", "lieux": ["ultrapc-agdal", "biougnach-agdal", "uno-arribat"]}
+    {
+      "id": "hay-riad",
+      "nom": "Pôle 1 · Hay Riad (1–5)",
+      "resume": "Ryad Square (IKEA + Flex + Bousfiha) puis Kitea Géant (840 m) et Electroplanet.",
+      "lieux": [
+        "ikea-ryad",
+        "flex-ryad",
+        "bousfiha-ryad",
+        "kitea-geant",
+        "electroplanet-riad"
+      ]
+    },
+    {
+      "id": "agdal",
+      "nom": "Pôle 2 · Agdal (6)",
+      "resume": "Biougnach (électro : TV, aspirateur, petit électroménager).",
+      "lieux": [
+        "biougnach-agdal"
+      ]
+    }
   ],
   "articles": [
     {
-      "ref": "BU-1", "piece": "Bureau", "des": "Chaise gamer (× 2)", "court": "Chaise gamer",
-      "modele": "SKILLCHAIRS SC5 Carbon (TechSpace) ou Slayer tissu (UltraPC)",
-      "qte": 2, "prix": 1990, "total": 3980, "cat": "À acheter", "statut": "Choisi Ali",
-      "choix": "Chaise baquet en tissu respirant + accoudoirs 4D (SC5 Carbon retenue par Ali, Slayer à essayer chez UltraPC Agdal).",
-      "arbre": "Siège bureau/gaming\n├─ Ergonomique mesh (sobre, respirant · 3D)\n└─ [Chaise gamer baquet] ◄\n   ├─ Similicuir PU (chaud) · [Tissu respirant] ◄\n   └─ Fixes / 2D · [Accoudoirs 4D] ◄",
-      "livraison": "Essai à Agdal (UltraPC). TechSpace livre à Rabat.",
-      "lieux": ["ultrapc-agdal", "en-ligne"]
+      "ref": "BU-1",
+      "piece": "Bureau",
+      "des": "Chaise Emperor (ma chaise)",
+      "court": "Chaise Emperor",
+      "modele": "Skillchair Emperor",
+      "qte": 1,
+      "prix": 1900,
+      "total": 1900,
+      "cat": "À acheter",
+      "statut": "Devis",
+      "lieux": [
+        "skillchair"
+      ]
     },
     {
-      "ref": "BU-22", "piece": "Bureau", "des": "iPhone 17 Pro (256 Go · neuf)", "court": "iPhone 17 Pro",
-      "modele": "iPhone 17 Pro 256 Go neuf — 13 999 DH chez UNO Arribat Center",
-      "qte": 1, "prix": 13999, "total": 13999, "cat": "À acheter", "statut": "Choisi Ali",
-      "choix": "iPhone 17 Pro 256 Go neuf à 13 999 DH chez UNO Arribat Center (revendeur agréé Apple, meilleur prix officiel à Rabat).",
-      "alerte": "Appeler UNO (06 60 38 38 85) avant de partir pour bloquer le coloris (Bleu/Orange à 13 999 DH ; Argent 14 499 DH).",
-      "arbre": "Smartphone Apple neuf\n├─ Standard / Air · [Pro] ◄ · Pro Max\n├─ [iPhone 17 Pro (13 999 DH)] ◄ · iPhone 18 Pro (17 799 DH)\n└─ [256 Go] ◄ · [UNO Arribat Center (agréé Apple)] ◄",
-      "lieux": ["uno-arribat"]
+      "ref": "BU-2",
+      "piece": "Bureau",
+      "des": "Chaise Calibre (chaise de Rania)",
+      "court": "Chaise Calibre",
+      "modele": "Skillchair Calibre",
+      "qte": 1,
+      "prix": 1300,
+      "total": 1300,
+      "cat": "À acheter",
+      "statut": "Devis",
+      "lieux": [
+        "skillchair"
+      ]
     },
     {
-      "ref": "CH-6", "piece": "Chambre", "des": "Matelas 180 × 200", "court": "Matelas 180×200",
-      "modele": "Budget 6 000 DH — à essayer (IKEA, Flex)",
-      "qte": 1, "prix": 6000, "total": 6000, "cat": "À acheter", "statut": "À choisir en magasin",
-      "choix": "180 × 200 ressorts ensachés ou hybride, mi-ferme/ferme, budget max 6 000 DH (à tester).",
-      "alerte": "Molaflex n'affiche pas ses prix en ligne : à voir directement au showroom Ryad Square.",
-      "arbre": "Matelas 180 × 200 (King)\n├─ Mousse / Mémoire de forme · Latex\n├─ Biconiques · Multielastic · [Ressorts ensachés] ◄\n└─ [Hybride (ensachés + mousse)] ◄ · [Mi-ferme / Ferme] ◄",
-      "lieux": ["ikea-ryad", "flex-ryad"]
+      "ref": "CH-1",
+      "piece": "Chambre",
+      "des": "Matelas 180 × 200",
+      "court": "Matelas",
+      "modele": "Therapedic Isotonic+ mousse mémoire de forme 180 × 200",
+      "qte": 1,
+      "prix": 9650,
+      "total": 9650,
+      "cat": "À acheter",
+      "statut": "Devis",
+      "choix": "Prix de l'étiquette Kitea.",
+      "lieux": [
+        "kitea-geant"
+      ]
     },
     {
-      "ref": "CH-5", "piece": "Chambre", "des": "Lit 180 × 200 + 2 tables de nuit", "court": "Lit + 2 chevets",
-      "modele": "Ensemble 180 × 200 + 2 chevets (IKEA ou Kitea Géant)",
-      "qte": 1, "prix": 5797, "total": 5797, "cat": "À acheter", "statut": "À choisir en magasin",
-      "choix": "Cadre 180 × 200 (simple ou tiroirs) + 2 chevets fermés à hauteur du matelas.",
-      "alerte": "Vérifier chez IKEA si le sommier LURÖY est inclus. Pop-up Ryad Square : commande sur place.",
-      "arbre": "Lit 180 × 200 + 2 chevets\n├─ [Cadre lattes] ◄ · [Cadre + tiroirs] ◄ · Lit-coffre\n├─ [Panneau/placage] ◄ · Bois massif · Tissu\n└─ Ouverts · [1 tiroir + niche / 2 tiroirs] ◄",
-      "lieux": ["ikea-ryad", "kitea-geant"]
+      "ref": "CH-2",
+      "piece": "Chambre",
+      "des": "Lit sommier 1,80 m",
+      "court": "Lit sommier",
+      "modele": "Lit sommier 1,80 m",
+      "qte": 1,
+      "prix": 5500,
+      "total": 5500,
+      "cat": "À acheter",
+      "statut": "Devis",
+      "choix": "C'est lui qu'on choisit.",
+      "lieux": [
+        "bouznika"
+      ]
     },
     {
-      "ref": "CH-7", "piece": "Chambre", "des": "Literie & linge 180 × 200", "court": "Literie & linge",
+      "ref": "CH-3",
+      "piece": "Chambre",
+      "des": "2 tables de nuit (chevets)",
+      "court": "Chevets",
+      "modele": "Chevets assortis au lit",
+      "qte": 1,
+      "prix": null,
+      "total": null,
+      "cat": "À acheter",
+      "statut": "À chiffrer",
+      "lieux": [
+        "ikea-ryad",
+        "kitea-geant"
+      ]
+    },
+    {
+      "ref": "CH-7",
+      "piece": "Chambre",
+      "des": "Literie & linge 180 × 200",
+      "court": "Literie & linge",
       "modele": "Couette 240×260 + 2 oreillers + 2 alèses 180×200 + 2 parures",
-      "qte": 1, "prix": 2500, "total": 2500, "cat": "À acheter", "statut": "À choisir en magasin",
-      "choix": "Format King 180×200 / housse 240×260 en coton 60 °C + 2 alèses imperméables.",
-      "alerte": "IKEA Maroc ne fait que du 240 × 220 cm en couette/housse : vérifier le 240 × 260 chez Flex (Ryad Square) ou commander Richbond en ligne.",
-      "arbre": "Literie & linge King (180 × 200)\n├─ Couette : [240 × 260 (Flex / Richbond en ligne)] ◄ · 240 × 220 (IKEA) · [Synthétique] ◄\n├─ Oreillers (×2) : [Fibre] ◄ / Mémoire · Alèses (×2) : [180×200 imperméable] ◄\n└─ Parures (×2) : [Drap-housse 180×200 + housse 100 % coton 60 °C] ◄",
-      "lieux": ["ikea-ryad", "flex-ryad", "en-ligne"]
+      "qte": 1,
+      "prix": null,
+      "total": null,
+      "cat": "À acheter",
+      "statut": "À chiffrer",
+      "lieux": [
+        "ikea-ryad",
+        "flex-ryad"
+      ],
+      "alerte": "IKEA Maroc ne fait que du 240 × 220 cm en couette/housse : vérifier le 240 × 260 chez Flex.",
+      "estime": 2500
     },
     {
-      "ref": "CH-24", "piece": "Chambre", "des": "Linge de bain (serviettes & tapis)", "court": "Linge de bain",
+      "ref": "CH-24",
+      "piece": "Chambre",
+      "des": "Linge de bain (serviettes & tapis)",
+      "court": "Linge de bain",
       "modele": "4 draps de bain + 4 serviettes + 2 tapis de bain (coton)",
-      "qte": 1, "prix": null, "total": null, "cat": "À acheter", "statut": "À choisir en magasin",
-      "choix": "100 % coton éponge épais (≥ 500 g/m²), lavable à 60 °C.",
-      "arbre": "Linge de bain (2 pers. + rechange)\n├─ [4 draps de bain + 4 serviettes + 2 tapis] ◄\n├─ [100 % coton éponge ≥ 500 g/m²] ◄ · Microfibre\n└─ Option : rideau de douche + anneaux",
-      "lieux": ["ikea-ryad", "kitea-geant"]
+      "qte": 1,
+      "prix": null,
+      "total": null,
+      "cat": "À acheter",
+      "statut": "À chiffrer",
+      "lieux": [
+        "ikea-ryad",
+        "kitea-geant"
+      ]
     },
     {
-      "ref": "SA-9", "piece": "Salon", "des": "Table à manger + 6 chaises", "court": "Table + 6 chaises",
-      "modele": "IKEA VIHALS + 6 chaises (5 813 DH) ou Set Kitea 6 chaises",
-      "qte": 1, "prix": 5813, "total": 5813, "cat": "À acheter", "statut": "Choisi agent",
-      "choix": "Table 180 cm (fixe ou extensible) + 6 chaises garnies lavables.",
-      "arbre": "Table à manger + 6 chaises\n├─ [Fixe 180 cm] ◄ · [Extensible 120/180–220 cm] ◄ · Ronde\n├─ [Stratifié / Placage] ◄ · Bois massif · Céramique\n└─ Bois/métal · [6 chaises rembourrées lavables] ◄",
-      "lieux": ["ikea-ryad", "kitea-geant"]
+      "ref": "SA-1",
+      "piece": "Salon",
+      "des": "Canapé d'angle Elza gris",
+      "court": "Canapé d'angle",
+      "modele": "Canapé d'angle ELZA gris, article d'exposition vendu tel quel",
+      "qte": 1,
+      "prix": 4897,
+      "total": 4897,
+      "cat": "À acheter",
+      "statut": "Devis",
+      "choix": "6 995 DH avant, -30 %.",
+      "lieux": [
+        "kitea-geant"
+      ]
     },
     {
-      "ref": "SA-11", "piece": "Salon", "des": "Télévision 55\" 4K", "court": "Télévision 55\"",
-      "modele": "Hisense LED 55A6Q (3 899 DH) ou QLED 55Q6N (4 399 DH)",
-      "qte": 1, "prix": 3899, "total": 3899, "cat": "À acheter", "statut": "Choisi agent",
-      "choix": "55\" 4K UHD avec OS officiel (Google TV / webOS) + support mural VESA (~100 DH).",
-      "arbre": "Téléviseur 55\" 4K UHD\n├─ LED classique · [QLED / QNED] ◄ · Mini LED · OLED\n├─ 60 Hz · [120 Hz] ◄ (sport / fluidité)\n└─ [Google TV / webOS / Tizen certifié · ≥ 3 HDMI] ◄",
-      "lieux": ["bousfiha-ryad", "electroplanet-riad", "biougnach-agdal"]
+      "ref": "SA-2",
+      "piece": "Salon",
+      "des": "Table à manger extensible Cut Out",
+      "court": "Table",
+      "modele": "Cut Out extensible 160-200 × 90 × 76",
+      "qte": 1,
+      "prix": 2995,
+      "total": 2995,
+      "cat": "À acheter",
+      "statut": "Devis",
+      "choix": "3 595 DH avant.",
+      "lieux": [
+        "kitea-geant"
+      ]
     },
     {
-      "ref": "SA-25", "piece": "Salon", "des": "Rideaux occultants + tringles", "court": "Rideaux & tringles",
+      "ref": "SA-3",
+      "piece": "Salon",
+      "des": "Chaises de salle à manger (× 6)",
+      "court": "Chaises salle à manger",
+      "modele": "Chaise",
+      "qte": 6,
+      "prix": 950,
+      "total": 5700,
+      "cat": "À acheter",
+      "statut": "Devis",
+      "lieux": [
+        "bouznika"
+      ]
+    },
+    {
+      "ref": "SA-11",
+      "piece": "Salon",
+      "des": "Télévision 55\" 4K",
+      "court": "Télévision 55\"",
+      "modele": "Télévision 55\" 4K",
+      "qte": 1,
+      "prix": null,
+      "total": null,
+      "cat": "À acheter",
+      "statut": "À chiffrer",
+      "lieux": [
+        "bousfiha-ryad",
+        "electroplanet-riad",
+        "biougnach-agdal"
+      ],
+      "estime": 3899
+    },
+    {
+      "ref": "SA-25",
+      "piece": "Salon",
+      "des": "Rideaux occultants + tringles",
+      "court": "Rideaux & tringles",
       "modele": "Occultants chambre + voilages salon + tringles",
-      "qte": 1, "prix": null, "total": null, "cat": "À acheter", "statut": "À choisir en magasin",
-      "choix": "Occultant noir complet pour la chambre + voilage jour pour le salon.",
-      "alerte": "Mesurer largeur et hauteur des fenêtres avant d'acheter les tringles.",
-      "arbre": "Habillage fenêtres\n├─ [Voilage jour (salon)] ◄ · [Occultant (chambre)] ◄ · Store\n├─ [Tringle murale + œillets] ◄ · Rail plafond\n└─ Longueur sol (250–300 cm) · Lavable machine",
-      "lieux": ["ikea-ryad", "kitea-geant"]
+      "qte": 1,
+      "prix": null,
+      "total": null,
+      "cat": "À acheter",
+      "statut": "À chiffrer",
+      "lieux": [
+        "ikea-ryad",
+        "kitea-geant"
+      ],
+      "alerte": "Mesurer largeur et hauteur des fenêtres avant d'acheter les tringles."
     },
     {
-      "ref": "SA-26", "piece": "Salon", "des": "Éclairage & multiprises parafoudre", "court": "Lampes & multiprises",
+      "ref": "SA-26",
+      "piece": "Salon",
+      "des": "Éclairage & multiprises parafoudre",
+      "court": "Lampes & multiprises",
       "modele": "2 lampes de chevet + 3 multiprises parafoudre (bureaux + TV)",
-      "qte": 1, "prix": null, "total": null, "cat": "À acheter", "statut": "À choisir en magasin",
-      "choix": "2 lampes chevet LED chaudes + 3 multiprises parafoudre 6 prises.",
-      "arbre": "Éclairage & alimentation\n├─ [2 lampes de chevet LED 2700 K] ◄ · Lampadaire\n└─ Standard · [Multiprises parafoudre 6 prises (×3)] ◄",
-      "lieux": ["ikea-ryad", "kitea-geant", "electroplanet-riad"]
+      "qte": 1,
+      "prix": null,
+      "total": null,
+      "cat": "À acheter",
+      "statut": "À chiffrer",
+      "lieux": [
+        "ikea-ryad",
+        "kitea-geant",
+        "electroplanet-riad"
+      ]
     },
     {
-      "ref": "CU-23", "piece": "Cuisine", "des": "Chauffe-eau électrique (50 à 80 L)", "court": "Chauffe-eau 50-80 L",
-      "modele": "Vertical standard (1 299–2 249 DH) ou Plat/Slim (2 819–5 399 DH)",
-      "qte": 1, "prix": 1889, "total": 1889, "cat": "À acheter", "statut": "À choisir en magasin",
-      "choix": "Électrique 50–80 L : trancher sur place entre vertical standard et plat/slim (hors pose).",
-      "arbre": "Chauffe-eau\n├─ Gaz · Solaire · [Électrique à accumulation] ◄\n├─ 10–30 L · [50–80 L (2 pers.)] ◄ · 100–200 L\n└─ [Vertical standard] ◄ · Horizontal · [Plat / Slim] ◄",
-      "lieux": ["bousfiha-ryad", "electroplanet-riad", "biougnach-agdal"]
+      "ref": "CU-1",
+      "piece": "Cuisine + buanderie",
+      "des": "Réfrigérateur Haier multi-portes 402 L",
+      "court": "Réfrigérateur",
+      "modele": "Haier multi-portes 402 L (réf. HFR3718ENMM), TTC",
+      "qte": 1,
+      "prix": 8599,
+      "total": 8599,
+      "cat": "À acheter",
+      "statut": "Devis",
+      "choix": "9 299 DH avant.",
+      "lieux": [
+        "bousfiha-ryad"
+      ]
     },
     {
-      "ref": "CU-17", "piece": "Cuisine", "des": "Réfrigérateur combiné No Frost", "court": "Réfrigérateur",
-      "modele": "Combiné 60 cm, 300–341 L No Frost (Hisense / Schneider / LG)",
-      "qte": 1, "prix": 5499, "total": 5499, "cat": "À acheter", "statut": "Choisi agent",
-      "choix": "Combiné 60 cm (congél. bas), No Frost, Inverter, 300–350 L.",
-      "arbre": "Réfrigérateur (60 cm)\n├─ 1 porte · 2 portes · [Combiné congél. bas] ◄ · Multi-portes\n├─ Statique · Brassé · [No Frost ventilé] ◄\n└─ [300–350 L · Compresseur Inverter · ≤ 39 dB] ◄",
-      "lieux": ["bousfiha-ryad", "electroplanet-riad", "biougnach-agdal"]
+      "ref": "CU-2",
+      "piece": "Cuisine + buanderie",
+      "des": "Lave-vaisselle Candy 13 couverts",
+      "court": "Lave-vaisselle",
+      "modele": "Candy 13 couverts, 4 programmes, silver, garantie 2 ans",
+      "qte": 1,
+      "prix": 2799,
+      "total": 2799,
+      "cat": "À acheter",
+      "statut": "Devis",
+      "choix": "3 599 DH avant. TTC.",
+      "lieux": [
+        "bousfiha-ryad"
+      ]
     },
     {
-      "ref": "CU-14", "piece": "Cuisine", "des": "Lavage & séchage (8 kg + PAC)", "court": "Lave-linge + Sèche-linge",
-      "modele": "Lave-linge frontal 8 kg Inverter + Sèche-linge pompe à chaleur 8 kg",
-      "qte": 1, "prix": 8798, "total": 8798, "cat": "À acheter", "statut": "Choisi agent",
-      "choix": "Duo superposable 60 cm : lave-linge 8 kg Inverter + sèche-linge pompe à chaleur 8 kg.",
-      "alerte": "Sèche-linge 8 kg PAC rare en magasin : seul Biougnach en affiche un en ligne (Haier 6 299 DH ; Whirlpool 5 999 DH chez Tangerois).",
-      "arbre": "Lavage & séchage (colonne 60 cm)\n├─ 2-en-1 lavante-séchante · [Duo séparé superposable] ◄\n├─ Lave-linge : [Frontal 8 kg Inverter 1200+ tr · 60 °C] ◄\n└─ Sèche-linge : Condensation · [Pompe à chaleur 8 kg] ◄",
-      "lieux": ["bousfiha-ryad", "electroplanet-riad", "biougnach-agdal", "en-ligne"]
+      "ref": "CU-3",
+      "piece": "Cuisine + buanderie",
+      "des": "Lave-linge Haier 9 kg",
+      "court": "Lave-linge",
+      "modele": "Haier 9 kg A+++ 1400 tr, I-Pro S3, garantie 3 ans",
+      "qte": 1,
+      "prix": 4299,
+      "total": 4299,
+      "cat": "À acheter",
+      "statut": "Devis",
+      "choix": "5 599 DH avant. TTC.",
+      "lieux": [
+        "bousfiha-ryad"
+      ]
     },
     {
-      "ref": "CU-13", "piece": "Cuisine", "des": "Lave-vaisselle (13–14 couverts)", "court": "Lave-vaisselle",
-      "modele": "Candy 13c (2 899 DH) / Beko (2 999 DH) / Bosch (4 149 DH)",
-      "qte": 1, "prix": 2899, "total": 2899, "cat": "À acheter", "statut": "Choisi agent",
-      "choix": "Pose libre 60 cm (13–14 couverts), ≤ 49 dB, cycle rapide.",
-      "arbre": "Lave-vaisselle\n├─ Encastrable · [Pose libre] ◄\n├─ 6 couv. · 45 cm · [60 cm (13–14 couverts)] ◄\n└─ [≤ 49 dB · Anti-fuite · Cycle rapide] ◄",
-      "lieux": ["bousfiha-ryad", "electroplanet-riad", "biougnach-agdal"]
+      "ref": "CU-4",
+      "piece": "Cuisine + buanderie",
+      "des": "Sèche-linge Haier 8 kg pompe à chaleur",
+      "court": "Sèche-linge",
+      "modele": "Haier 8 kg pompe à chaleur, 15 programmes, garantie 3 ans",
+      "qte": 1,
+      "prix": 5799,
+      "total": 5799,
+      "cat": "À acheter",
+      "statut": "Devis",
+      "choix": "TTC.",
+      "lieux": [
+        "bousfiha-ryad"
+      ]
     },
     {
-      "ref": "CU-16", "piece": "Cuisine", "des": "Aspirateur balai sans fil", "court": "Aspirateur balai",
-      "modele": "Rowenta X-Pert 5.80 (999–1 199 DH) / Solac HEPA (1 799 DH)",
-      "qte": 1, "prix": 1199, "total": 1199, "cat": "À acheter", "statut": "Choisi agent",
-      "choix": "Balai sans fil léger (< 3 kg), filtre HEPA lavable + brosse motorisée.",
-      "alerte": "Vérifier sur la boîte la mention HEPA et brosse motorisée sur les entrées de gamme.",
-      "arbre": "Aspirateur\n├─ Traîneau · Robot · [Balai sans fil] ◄ · Laveur\n├─ Standard · [Filtre HEPA + brosse motorisée] ◄\n└─ [≥ 40 min éco · Batterie amovible · < 3 kg] ◄",
-      "lieux": ["bousfiha-ryad", "electroplanet-riad", "biougnach-agdal"]
+      "ref": "CU-5",
+      "piece": "Cuisine + buanderie",
+      "des": "Chauffe-eau Ariston 100 L connecté",
+      "court": "Chauffe-eau",
+      "modele": "Ariston 100 L connecté, parallélépipède",
+      "qte": 1,
+      "prix": 4700,
+      "total": 4700,
+      "cat": "À acheter",
+      "statut": "Devis",
+      "lieux": [
+        "autre"
+      ]
     },
     {
-      "ref": "CU-27", "piece": "Cuisine", "des": "Micro-ondes & petit électroménager", "court": "Micro-ondes / PEM",
+      "ref": "CU-16",
+      "piece": "Cuisine + buanderie",
+      "des": "Aspirateur balai sans fil",
+      "court": "Aspirateur balai",
+      "modele": "Aspirateur balai sans fil",
+      "qte": 1,
+      "prix": null,
+      "total": null,
+      "cat": "À acheter",
+      "statut": "À chiffrer",
+      "lieux": [
+        "bousfiha-ryad",
+        "electroplanet-riad",
+        "biougnach-agdal"
+      ],
+      "estime": 1199
+    },
+    {
+      "ref": "CU-27",
+      "piece": "Cuisine + buanderie",
+      "des": "Micro-ondes & petit électroménager",
+      "court": "Micro-ondes / PEM",
       "modele": "Micro-ondes 20–25 L + bouilloire inox (+ grille-pain)",
-      "qte": 1, "prix": null, "total": null, "cat": "À acheter", "statut": "À choisir en magasin",
-      "choix": "Micro-ondes solo 20–25 L + bouilloire inox sans plastique.",
-      "arbre": "Petit électroménager\n├─ [Micro-ondes solo 20–25 L] ◄ · Gril · Airfryer\n└─ [Bouilloire inox] ◄ · Cafetière · Grille-pain",
-      "lieux": ["bousfiha-ryad", "electroplanet-riad", "biougnach-agdal"]
+      "qte": 1,
+      "prix": null,
+      "total": null,
+      "cat": "À acheter",
+      "statut": "À chiffrer",
+      "lieux": [
+        "bousfiha-ryad",
+        "electroplanet-riad",
+        "biougnach-agdal"
+      ]
     },
     {
-      "ref": "CU-28", "piece": "Cuisine", "des": "Batterie de cuisine & vaisselle", "court": "Vaisselle & casseroles",
+      "ref": "CU-28",
+      "piece": "Cuisine + buanderie",
+      "des": "Batterie de cuisine & vaisselle",
+      "court": "Vaisselle & casseroles",
       "modele": "Casseroles inox + poêles + assiettes + verres + couverts",
-      "qte": 1, "prix": null, "total": null, "cat": "À acheter", "statut": "À choisir en magasin",
-      "choix": "Kit jour 1 : casseroles inox + poêle + service 6 assiettes/verres/couverts.",
-      "arbre": "Cuisine jour 1\n├─ Cuisson : [Casseroles inox + poêle + marmite] ◄\n├─ Table : [Assiettes + verres + mugs + couverts] ◄\n└─ Prépa : Couteau chef · planche · boîtes verre",
-      "lieux": ["ikea-ryad", "kitea-geant"]
+      "qte": 1,
+      "prix": null,
+      "total": null,
+      "cat": "À acheter",
+      "statut": "À chiffrer",
+      "lieux": [
+        "ikea-ryad",
+        "kitea-geant"
+      ]
     },
     {
-      "ref": "CU-29", "piece": "Cuisine", "des": "Ménage & rangement de base", "court": "Ménage & rangement",
+      "ref": "CU-29",
+      "piece": "Cuisine + buanderie",
+      "des": "Ménage & rangement de base",
+      "court": "Ménage & rangement",
       "modele": "Poubelles + panier linge + étendoir + serpillière + cintres",
-      "qte": 1, "prix": null, "total": null, "cat": "À acheter", "statut": "À choisir en magasin",
-      "choix": "Poubelles (cuisine + SdB), panier linge, étendoir, serpillière, cintres.",
-      "arbre": "Ménage & organisation\n├─ Déchets : [Poubelle cuisine 30–50 L + SdB] ◄\n├─ Linge : [Panier + étendoir + 30 cintres] ◄\n└─ Sols : [Serpillière microfibre + seau + torchons] ◄",
-      "lieux": ["ikea-ryad", "kitea-geant"]
+      "qte": 1,
+      "prix": null,
+      "total": null,
+      "cat": "À acheter",
+      "statut": "À chiffrer",
+      "lieux": [
+        "ikea-ryad",
+        "kitea-geant"
+      ]
     },
     {
-      "ref": "CU-18", "piece": "Cuisine", "des": "Eau potable (filtre + 4 bidons 5 L)", "court": "Eau potable",
+      "ref": "CU-18",
+      "piece": "Cuisine + buanderie",
+      "des": "Eau potable (filtre + 4 bidons 5 L)",
+      "court": "Eau potable",
       "modele": "Osmose inverse (4 381 DH en ligne) + 4 bidons 5 L à robinet",
-      "qte": 1, "prix": 4781, "total": 4781, "cat": "À acheter", "statut": "Prix fixé par Ali",
-      "choix": "Filtre osmose inverse en ligne (400 € fixés par Ali) + 4 bidons 5 L sans BPA (ou verre IKEA).",
-      "arbre": "Eau potable maison\n├─ Bouteilles · Bonbonne · [Osmose inverse sous évier (en ligne)] ◄\n└─ Stockage (×4 × 5 L) : [Bidon PEHD + robinet] ◄ · [Fontaine verre IKEA] ◄",
-      "lieux": ["ikea-ryad", "en-ligne"]
+      "qte": 1,
+      "prix": null,
+      "total": null,
+      "cat": "À acheter",
+      "statut": "À chiffrer",
+      "choix": "Prix en ligne fixé par Ali (osmose inverse + 4 bidons 5 L).",
+      "lieux": [
+        "ikea-ryad",
+        "en-ligne"
+      ],
+      "estime": 4781
     }
   ],
-  "blocs": {
-    "BU-1": [
-      {"lieu": "ultrapc-agdal", "gamme": "Moins cher", "modele": "SKILLCHAIRS Cobra (similicuir PU, 2D)", "prix": 1349, "url": "https://www.ultrapc.ma/83_skillchairs", "dispo": "promo · similicuir"},
-      {"lieu": "ultrapc-agdal", "gamme": "Milieu", "modele": "SKILLCHAIRS Slayer (tissu respirant, 4D, 175°)", "prix": 1599, "url": "https://www.ultrapc.ma/chaise-gamer/11248-skillchairs-slayer.html", "dispo": "promo · tissu"},
-      {"lieu": "ultrapc-agdal", "gamme": "Meilleur", "modele": "SKILLCHAIRS Ergo Venezia (mesh, 3D) / Hero (4D)", "prix": 1699, "url": "https://www.ultrapc.ma/259-chaise-ergonomique", "dispo": "promo"},
-      {"lieu": "en-ligne", "gamme": "Retenu Ali", "modele": "SKILLCHAIRS SC5 Carbon (tissu, 4D, 136 kg)", "prix": 1990, "url": "https://techspace.ma/products/skillchairs-sc5-carbon", "dispo": "TechSpace · en stock", "retenu": true}
-    ],
-    "BU-22": [
-      {"lieu": "uno-arribat", "gamme": "Retenu", "modele": "iPhone 17 Pro 256 Go neuf (Bleu intense / Orange cosmique)", "prix": 13999, "url": "https://uno.ma/iphone-17-pro-maroc", "dispo": "revendeur agréé Apple · Argent à 14 499 DH", "retenu": true}
-    ],
-    "CH-6": [
-      {"lieu": "ikea-ryad", "gamme": "Moins cher", "modele": "VESTERÖY ressorts ensachés ferme 180 × 200", "prix": 2999, "url": "https://www.ikea.com/ma/fr/p/vesteroey-matelas-a-ressorts-ensaches-ferme-bleu-clair-30470117/", "dispo": "promo"},
-      {"lieu": "ikea-ryad", "gamme": "Milieu", "modele": "VALEVÅG ressorts ensachés 5 zones 180 × 200", "prix": 3299, "url": "https://www.ikea.com/ma/fr/p/valevag-matelas-a-ressorts-ensaches-ferme-bleu-clair-20470009/", "dispo": "promo"},
-      {"lieu": "ikea-ryad", "gamme": "Meilleur", "modele": "TALLMYRTEN hybride mi-ferme 180 × 200", "prix": 4299, "url": "https://www.ikea.com/ma/fr/p/tallmyrten-matelas-hybride-mi-ferme-noir-60651847/", "dispo": "dans budget 6 000 DH"},
-      {"lieu": "flex-ryad", "gamme": "Moins cher", "modele": "Confort Vital / Care Multi 180 × 200", "prix": null, "url": "https://www.molaflexmaroc.com/collection/matelas/confort"},
-      {"lieu": "flex-ryad", "gamme": "Milieu", "modele": "Sensation Gravity Pocket (ensachés) 180 × 200", "prix": null, "url": "https://www.molaflexmaroc.com/collection/matelas/sensation"},
-      {"lieu": "flex-ryad", "gamme": "Meilleur", "modele": "Wellness WBX Air / Body 180 × 200", "prix": null, "url": "https://www.molaflexmaroc.com/collection/matelas/wellness"}
-    ],
-    "CH-5": [
-      {"lieu": "ikea-ryad", "gamme": "Moins cher", "modele": "MALM 180×200 (2 799) + 2× KRONÖREN (598)", "prix": 3397, "url": "https://www.ikea.com/ma/fr/p/malm-cadre-de-lit-haut-plaque-chene-blanchi-s99022550/", "dispo": "sommier en sus"},
-      {"lieu": "ikea-ryad", "gamme": "Milieu", "modele": "STORKLINTA 180×200 + 4 boîtes + 2× commodes 2 tir.", "prix": 6997, "url": "https://www.ikea.com/ma/fr/p/storklinta-cadre-de-lit-4boites-de-rangement-blanc-luroey-s89626782/", "dispo": "MALM 4 tir. : 5 797 DH", "retenu": true},
-      {"lieu": "ikea-ryad", "gamme": "Meilleur", "modele": "MALM lit-coffre (7 999) + 2× HEMNES (1 498)", "prix": 9497, "url": "https://www.ikea.com/ma/fr/p/malm-cadre-lit-coffre-brun-noir-80404808/"},
-      {"lieu": "kitea-geant", "gamme": "Moins cher", "modele": "Lit Clara 180×200 + sommier (4 990) + 2× Naia (1 498)", "prix": 6488, "url": "https://www.kitea.com/lit-clara-180x200-avec-sommier-taupe-noyer.html", "dispo": "promo"},
-      {"lieu": "kitea-geant", "gamme": "Milieu", "modele": "Lit Lidya 180×200 avec sommier (chevets en sus)", "prix": 5350, "url": "https://www.kitea.com/lit-lidya-180x200-avec-planche-sommier-blanc-beige.html"},
-      {"lieu": "kitea-geant", "gamme": "Meilleur", "modele": "Pack Modern Way 180×200 (lit + 2 chevets + éclairage)", "prix": null, "url": "https://www.kitea.com/pack-modern-way-180x200cm-lit-sans-sommier-2-tables-de-chevet-eclairage-chene-blanc.html"}
-    ],
-    "CH-7": [
-      {"lieu": "ikea-ryad", "gamme": "Moins cher", "modele": "Pack complet (SÄFFEROT + 2 oreillers + 2 alèses + 2 parures)", "prix": 1855, "url": "https://www.ikea.com/ma/fr/p/saefferot-couette-chaude-80565721/", "dispo": "format 240 × 220"},
-      {"lieu": "ikea-ryad", "gamme": "Milieu", "modele": "Pack complet (SKOGSFRÄKEN + 2 GRUSNARV imperm. + 2 DVALA + 2 ÄNGSLILJA)", "prix": 3391, "url": "https://www.ikea.com/ma/fr/p/grusnarv-alese-00522132/", "dispo": "format 240 × 220"},
-      {"lieu": "ikea-ryad", "gamme": "Meilleur", "modele": "Pack complet (FJÄLLBRÄCKA 4 saisons + 2 KLUBBSPORRE + 2 NATTJASMIN satin)", "prix": 7891, "url": "https://www.ikea.com/ma/fr/p/nattjasmin-drap-housse-blanc-30337005/", "dispo": "format 240 × 220"},
-      {"lieu": "flex-ryad", "gamme": "Sur place", "modele": "Couette nordique + oreillers (Allerban/Kento) + alèses 180×200", "prix": null, "url": "https://www.molaflexmaroc.com/collection/complements-de-repos/oreillers/"},
-      {"lieu": "en-ligne", "gamme": "Vrai 240×260", "modele": "Richbond en ligne : Couette 240×260 + 2 oreillers + 2 draps 180 + 2 housses 240×260", "prix": 1449, "url": "https://www.richbond.ma/couette-r-blanch.html", "dispo": "livraison Maroc · hors 2 alèses"}
-    ],
-    "CH-24": [
-      {"lieu": "ikea-ryad", "gamme": "Sur place", "modele": "Serviettes & tapis coton (VÅGSJÖN / NÄCKTEN / ALMTJÄRN)", "prix": null, "url": "https://www.ikea.com/ma/fr/"},
-      {"lieu": "kitea-geant", "gamme": "Sur place", "modele": "Serviettes & accessoires salle de bain", "prix": null, "url": "https://www.kitea.com/"}
-    ],
-    "SA-9": [
-      {"lieu": "ikea-ryad", "gamme": "Moins cher", "modele": "VIHALS / SANDSBERG (extensible 120/180 + 6 chaises)", "prix": 3299, "url": "https://www.ikea.com/ma/fr/p/vihals-sandsberg-table-et-6-chaises-blanc-brun-beige-remmarn-gris-beige-s29642087/", "dispo": "largeur 74 cm"},
-      {"lieu": "ikea-ryad", "gamme": "Milieu", "modele": "VIHALS / VIHALS (extensible 120/180 + 6 chaises rembourrées)", "prix": 5813, "url": "https://www.ikea.com/ma/fr/p/vihals-vihals-table-et-6-chaises-blanc-blanc-tibbleby-beige-gris-s39589961/", "dispo": "largeur 74 cm", "retenu": true},
-      {"lieu": "ikea-ryad", "gamme": "Meilleur", "modele": "ÅLHULT / LILLÅNÄS (extensible 170/220 × 80 + 6 chaises tissu)", "prix": 12399, "url": "https://www.ikea.com/ma/fr/p/alhult-lillanaes-table-et-6-chaises-noir-brun-gunnared-gris-fonce-chrome-s99610097/"},
-      {"lieu": "kitea-geant", "gamme": "Moins cher", "modele": "Set Mocca Table + 6 chaises", "prix": 6990, "url": "https://www.kitea.com/par-espaces/salle-a-manger/tables-a-manger/sets-table-avec-chaises.html", "dispo": "promo"},
-      {"lieu": "kitea-geant", "gamme": "Milieu", "modele": "Set Robusta Table + 6 chaises", "prix": 7990, "url": "https://www.kitea.com/par-espaces/salle-a-manger/tables-a-manger.html", "dispo": "promo"},
-      {"lieu": "kitea-geant", "gamme": "Meilleur", "modele": "Set Saveur Table + 6 chaises", "prix": 8990, "url": "https://www.kitea.com/par-espaces/salle-a-manger/tables-a-manger.html", "dispo": "promo"}
-    ],
-    "SA-11": [
-      {"lieu": "bousfiha-ryad", "gamme": "Moins cher", "modele": "Haier LED 55\" 4K Google TV (H55K85GUX)", "prix": 3999, "url": "https://electrobousfiha.com/tv-led-/23922-tv-haier-led-55p-smart-4k.html", "dispo": "en stock"},
-      {"lieu": "bousfiha-ryad", "gamme": "Milieu", "modele": "TCL QLED 55\" 120 Hz Google TV (55T6D)", "prix": 4499, "url": "https://electrobousfiha.com/tv-qled-/23947-tv-tcl-qled-55p-uhd-smart-120hz.html", "dispo": "en stock"},
-      {"lieu": "bousfiha-ryad", "gamme": "Meilleur", "modele": "Samsung OLED 55\" 4K 120 Hz (QA55S90HAU)", "prix": 12199, "url": "https://electrobousfiha.com/tv-oled-/23173-tv-samsung-oled-55p-smart-4k-ultra-hd.html", "dispo": "en stock"},
-      {"lieu": "electroplanet-riad", "gamme": "Moins cher", "modele": "Hisense LED 55A6Q (4K UHD)", "prix": 3899, "url": "https://www.electroplanet.ma/p3129238-led-55a6q-hisense.html", "retenu": true},
-      {"lieu": "electroplanet-riad", "gamme": "Milieu", "modele": "Hisense QLED 55Q6N/25N (Samsung U8000 : 4 699)", "prix": 4399, "url": "https://www.electroplanet.ma/p3054530-qled-55q6n-25n-hisense.html"},
-      {"lieu": "electroplanet-riad", "gamme": "Meilleur", "modele": "LG 55NU850B6LA / 55NU840B6LA (webOS)", "prix": 5099, "url": "https://www.electroplanet.ma/p3137855-led-55nu850b6la-led-55nu840b6la-lg.html"},
-      {"lieu": "biougnach-agdal", "gamme": "Sur place", "modele": "LG LED 55\" 4K / LG OLED 55\" (B56LA / C36LA)", "prix": null, "url": "https://www.biougnach.ma/shop/product/NTVVUTgwMDA2TEQ%3D"}
-    ],
-    "SA-25": [
-      {"lieu": "ikea-ryad", "gamme": "Sur place", "modele": "Rideaux occultants (MAJGULL / BENGTA) + tringles RÄCKA", "prix": null, "url": "https://www.ikea.com/ma/fr/"},
-      {"lieu": "kitea-geant", "gamme": "Sur place", "modele": "Rideaux occultants, voilages & tringles", "prix": null, "url": "https://www.kitea.com/"}
-    ],
-    "SA-26": [
-      {"lieu": "ikea-ryad", "gamme": "Sur place", "modele": "Lampes de chevet + ampoules LED + multiprises KOPPLA", "prix": null, "url": "https://www.ikea.com/ma/fr/"},
-      {"lieu": "kitea-geant", "gamme": "Sur place", "modele": "Lampes de chevet & luminaires", "prix": null, "url": "https://www.kitea.com/"},
-      {"lieu": "electroplanet-riad", "gamme": "Sur place", "modele": "Multiprises parafoudre 6 prises (APC / Legrand / Schneider)", "prix": null, "url": "https://www.electroplanet.ma/"}
-    ],
-    "CU-23": [
-      {"lieu": "bousfiha-ryad", "gamme": "Moins cher", "modele": "Midea 50 L vertical (80 L : 1 799 DH)", "prix": 1399, "url": "https://electrobousfiha.com/chauffe-eau-electrique-/7815-chauffe-eau-electrique-midea-1500w-50l.html", "dispo": "en stock · hors pose"},
-      {"lieu": "bousfiha-ryad", "gamme": "Milieu", "modele": "Ariston PRO1 R 80 L (Bosch 50 L : 1 799 DH)", "prix": 1899, "url": "https://electrobousfiha.com/chauffe-eau-electrique-/362-chauffe-eau-electrique-ariston-pro1-r-80l-pl.html", "dispo": "en stock · hors pose"},
-      {"lieu": "bousfiha-ryad", "gamme": "Meilleur", "modele": "Bosch 80 L vertical", "prix": 2099, "url": "https://electrobousfiha.com/chauffe-eau-electrique-/5624-chauffe-eau-electrique-bosch-80l-sans-installation.html", "dispo": "en stock · hors pose"},
-      {"lieu": "electroplanet-riad", "gamme": "Moins cher", "modele": "Haier 50 L (Candy 80 L : 1 799 DH)", "prix": 1299, "url": "https://www.electroplanet.ma/p1209396-haier-es50v-a3.html"},
-      {"lieu": "electroplanet-riad", "gamme": "Milieu", "modele": "Chaffoteaux CHX 80 R (Ariston 80V : 2 149 DH)", "prix": 1889, "url": "https://www.electroplanet.ma/p677422-chaffoteaux-chx-80-r.html", "retenu": true},
-      {"lieu": "electroplanet-riad", "gamme": "Plat/Slim", "modele": "Mega Life Slim 50 L (2 819) / Ariston Velis 80 L (3 799) / Bosch Flat 80 L (5 399)", "prix": 2819, "url": "https://www.electroplanet.ma/p3034286-chauffe-eau-elec-slim-ml-fvds1-50l-silver-megalif.html", "dispo": "format plat/slim"},
-      {"lieu": "biougnach-agdal", "gamme": "Moins cher", "modele": "Ariston PRO1 R 50 V (80 V : 1 889 DH)", "prix": 1540, "url": "https://www.biougnach.ma/shop/product/MzIwMTgxOQ%253D%253D"},
-      {"lieu": "biougnach-agdal", "gamme": "Milieu", "modele": "Bosch 50 L (1 749 DH) / Bosch 80 L (2 249 DH)", "prix": 2249, "url": "https://www.biougnach.ma/shop/category/14/3", "dispo": "promo"},
-      {"lieu": "biougnach-agdal", "gamme": "Plat/Slim", "modele": "Ariston Velis Tech WiFi 50 EU (plat connecté)", "prix": 3799, "url": "https://www.biougnach.ma/shop/category/14/3", "dispo": "format plat/slim"}
-    ],
-    "CU-17": [
-      {"lieu": "bousfiha-ryad", "gamme": "Moins cher", "modele": "Midea Combiné 310 L Silver", "prix": 5399, "url": "https://electrobousfiha.com/refrigerateur-/23669-ref-midea-380l.html", "dispo": "en stock"},
-      {"lieu": "bousfiha-ryad", "gamme": "Milieu", "modele": "Schneider Combiné 315 L No Frost", "prix": 5499, "url": "https://electrobousfiha.com/refrigerateur-/23479-ref-schneider-combine-315l-net-nf-avec-afficheur.html", "dispo": "en stock"},
-      {"lieu": "bousfiha-ryad", "gamme": "Meilleur", "modele": "LG Combiné 333 L Total No Frost Inverter", "prix": 7199, "url": "https://electrobousfiha.com/combine/23121-refregirateur-lg-combine-333l-net-inox.html", "dispo": "en stock"},
-      {"lieu": "electroplanet-riad", "gamme": "Moins cher", "modele": "Hisense Combiné No Frost 300 L Inox (RB390N4AIE)", "prix": 5499, "url": "https://www.electroplanet.ma/p3071266-refrig-rb390n4aie-300l-inox-hisense.html", "retenu": true},
-      {"lieu": "electroplanet-riad", "gamme": "Meilleur", "modele": "Haier Combiné No Frost 341 L Inox (HDW3618DNPK)", "prix": 6999, "url": "https://www.electroplanet.ma/gros-electromenager/refrigerateur/refrigerateur-avec-congelateur-en-bas"},
-      {"lieu": "biougnach-agdal", "gamme": "Moins cher", "modele": "Candy Combiné No Frost Noir", "prix": 5499, "url": "https://www.biougnach.ma/shop/category/28/3"},
-      {"lieu": "biougnach-agdal", "gamme": "Milieu", "modele": "Whirlpool 316 L (6 149) / Samsung 340 L (6 499)", "prix": 6149, "url": "https://www.biougnach.ma/shop/category/28/3"},
-      {"lieu": "biougnach-agdal", "gamme": "Meilleur", "modele": "LG Combiné No Frost 341 L Inox", "prix": 8799, "url": "https://www.biougnach.ma/shop/product/R1ItQjQ3OU5RTE0%253D"}
-    ],
-    "CU-14": [
-      {"lieu": "bousfiha-ryad", "gamme": "Lave-linge", "modele": "Candy 8 kg 1200 tr Inverter (EY28SB8G-15)", "prix": 2799, "url": "https://electrobousfiha.com/machine-a-laver-automatique-/24186-machine-a-laver-candy-8kg-dark-silver-1200-tr-inverter.html", "dispo": "en stock", "retenu": true},
-      {"lieu": "bousfiha-ryad", "gamme": "Lave-linge", "modele": "Haier 8 kg 1400 tr (3 699) / LG Direct Drive (4 399)", "prix": 3699, "url": "https://electrobousfiha.com/machine-a-laver-automatique-/9164-machine-a-laver-haier-8kg-1400tr-15-prg-inox.html", "dispo": "en stock"},
-      {"lieu": "bousfiha-ryad", "gamme": "Sèche-linge", "modele": "8 kg PAC à voir en magasin (TCL 9 kg à 7 399 DH)", "prix": null, "url": "https://electrobousfiha.com/252-seche-linge-"},
-      {"lieu": "electroplanet-riad", "gamme": "Lave-linge", "modele": "Siera 8 kg (2 899) / Samsung 8 kg (3 599) / Haier A (3 799)", "prix": 2899, "url": "https://www.electroplanet.ma/p1368760-siera-c1049s.html"},
-      {"lieu": "electroplanet-riad", "gamme": "Sèche-linge", "modele": "8 kg PAC à voir en magasin (10 kg PAC en ligne : 12 199)", "prix": null, "url": "https://www.electroplanet.ma/gros-electromenager/seche-linge"},
-      {"lieu": "biougnach-agdal", "gamme": "Lave-linge", "modele": "Candy 8 kg (3 199) / Beko ou LG 8 kg (3 699)", "prix": 3199, "url": "https://www.biougnach.ma/shop/category/6/3"},
-      {"lieu": "biougnach-agdal", "gamme": "Sèche-linge", "modele": "Haier 8 kg Pompe à chaleur (Candy 10 kg PAC : 5 499)", "prix": 6299, "url": "https://www.biougnach.ma/shop/product/SEQ4MC1BMjkzOVJFRg%253D%253D"},
-      {"lieu": "en-ligne", "gamme": "Sèche-linge", "modele": "Whirlpool CWD84MWBSFR 8 kg PAC A+++ (Tangerois)", "prix": 5999, "url": "https://tangerois.ma/seche-linge/102429-seche-linge-pompe-a-chaleur-8kg-blanc-whirlpool.html", "retenu": true}
-    ],
-    "CU-13": [
-      {"lieu": "bousfiha-ryad", "gamme": "Moins cher", "modele": "Candy Rapido 13 couverts Noir (CF3E9L0B)", "prix": 2899, "url": "https://electrobousfiha.com/lave-vaisselle-/7702-lave-vaisselle-candy-4-prg-13cvrt-black.html", "dispo": "en stock", "retenu": true},
-      {"lieu": "bousfiha-ryad", "gamme": "Milieu", "modele": "Haier 14 couverts Inox (XF4D6F0X)", "prix": 3799, "url": "https://electrobousfiha.com/lave-vaisselle-/24213-lave-vaisselle-haier-14-couverts-inox.html", "dispo": "en stock"},
-      {"lieu": "bousfiha-ryad", "gamme": "Meilleur", "modele": "Samsung 14c (5 199) / AEG Inverter (6 199)", "prix": 5199, "url": "https://electrobousfiha.com/gros-electromenager-/23701-lave-vaisselle-samsung-14c-silver.html", "dispo": "en stock"},
-      {"lieu": "electroplanet-riad", "gamme": "Moins cher", "modele": "Beko 13 couverts Silver (DVN04321S)", "prix": 2999, "url": "https://www.electroplanet.ma/p2816991-beko-dvn04321s.html"},
-      {"lieu": "electroplanet-riad", "gamme": "Milieu", "modele": "Ocean 13c Inox (Samsung 14c : 4 999 DH)", "prix": 3499, "url": "https://www.electroplanet.ma/gros-electromenager/lave-vaisselle/lave-vaisselle-pose-libre"},
-      {"lieu": "electroplanet-riad", "gamme": "Meilleur", "modele": "Whirlpool 14c 6e Sens Inox (WFO3033)", "prix": 6999, "url": "https://www.electroplanet.ma/gem-ete"},
-      {"lieu": "biougnach-agdal", "gamme": "Moins cher", "modele": "Beko 13 couverts Silver (DVN04321S)", "prix": 3099, "url": "https://www.biougnach.ma/shop/category/7/3"},
-      {"lieu": "biougnach-agdal", "gamme": "Milieu", "modele": "Whirlpool 13c (3 899) / LG 13c (3 999)", "prix": 3899, "url": "https://www.biougnach.ma/shop/category/7/3"},
-      {"lieu": "biougnach-agdal", "gamme": "Meilleur", "modele": "Bosch Série 4 13c Inox (dès 4 149 DH)", "prix": 4149, "url": "https://www.biougnach.ma/shop/category/7/3"}
-    ],
-    "CU-16": [
-      {"lieu": "bousfiha-ryad", "gamme": "Moins cher", "modele": "Rowenta X-Pert 5.80 (RH5A32E0)", "prix": 1199, "url": "https://electrobousfiha.com/aspirateur-sans-fil/24216-aspirateur-rowenta-balai-sans-fil-x-pert-580.html", "dispo": "en stock · HEPA à vérif.", "retenu": true},
-      {"lieu": "bousfiha-ryad", "gamme": "Milieu", "modele": "Solac Turbobat Digital Flex 29,6 V (HEPA)", "prix": 1899, "url": "https://electrobousfiha.com/aspirateur/23711-aspirateur-solac-turbobat-digital-flex-296v.html", "dispo": "en stock"},
-      {"lieu": "bousfiha-ryad", "gamme": "Meilleur", "modele": "Samsung Jet 85 (4 799) / Dyson V10 Submarine (6 399)", "prix": 4799, "url": "https://electrobousfiha.com/aspirateur-sans-fil/23406-aspirateur-samsung-balai-jet-85-complete.html", "dispo": "en stock"},
-      {"lieu": "electroplanet-riad", "gamme": "Moins cher", "modele": "Ufesa U5 Digital (1 129) / Rowenta X-Pert 5.80", "prix": 1129, "url": "https://www.electroplanet.ma/ufesa"},
-      {"lieu": "electroplanet-riad", "gamme": "Milieu", "modele": "Solac Turbobat Digital Flex (HEPA)", "prix": 1799, "url": "https://www.electroplanet.ma/anniversaire-pem"},
-      {"lieu": "electroplanet-riad", "gamme": "Meilleur", "modele": "Dyson V8 et gammes supérieures", "prix": 3999, "url": "https://www.electroplanet.ma/entretien-de-la-maison/entretien-du-sol/aspirateur", "dispo": "dès 3 999 DH"},
-      {"lieu": "biougnach-agdal", "gamme": "Moins cher", "modele": "Rowenta X-Pert 5.80 (999) / Hoover HF210 (1 099)", "prix": 999, "url": "https://www.biougnach.ma/shop/category/52/3"}
-    ],
-    "CU-27": [
-      {"lieu": "bousfiha-ryad", "gamme": "Sur place", "modele": "Micro-ondes 20–25 L & bouilloire inox", "prix": null, "url": "https://electrobousfiha.com/"},
-      {"lieu": "electroplanet-riad", "gamme": "Sur place", "modele": "Micro-ondes 20–25 L & petit électroménager", "prix": null, "url": "https://www.electroplanet.ma/"},
-      {"lieu": "biougnach-agdal", "gamme": "Sur place", "modele": "Micro-ondes & petit électroménager", "prix": null, "url": "https://www.biougnach.ma/"}
-    ],
-    "CU-28": [
-      {"lieu": "ikea-ryad", "gamme": "Sur place", "modele": "Batterie inox 365+ / ANNONS, vaisselle FÄRGKLAR, verres, couverts", "prix": null, "url": "https://www.ikea.com/ma/fr/"},
-      {"lieu": "kitea-geant", "gamme": "Sur place", "modele": "Batterie de cuisine & arts de la table", "prix": null, "url": "https://www.kitea.com/"}
-    ],
-    "CU-29": [
-      {"lieu": "ikea-ryad", "gamme": "Sur place", "modele": "Poubelles, panier à linge, étendoir FROST, cintres BUMERANG", "prix": null, "url": "https://www.ikea.com/ma/fr/"},
-      {"lieu": "kitea-geant", "gamme": "Sur place", "modele": "Rangement, poubelles & accessoires ménage", "prix": null, "url": "https://www.kitea.com/"}
-    ],
-    "CU-18": [
-      {"lieu": "ikea-ryad", "gamme": "Bidons (×4)", "modele": "VARDAGEN fontaine verre 5 L + robinet (×4 = 1 396 DH)", "prix": 349, "url": "https://www.ikea.com/ma/fr/p/vardagen-fontaine-a-eau-80452639/", "dispo": "support +39,50 DH"},
-      {"lieu": "en-ligne", "gamme": "Filtre", "modele": "Osmose inverse sous évier (400 € fixés par Ali)", "prix": 4381, "retenu": true},
-      {"lieu": "en-ligne", "gamme": "Bidons (×4)", "modele": "Bidon 5 L PEHD + robinet Mr. Bricolage (×4 = 400 DH)", "prix": 100, "url": "https://mrbricolage.ma/produit/bidon-de-l-eau-5ltr/", "dispo": "99,90 DH/u · Marjane Mall 199 DH", "retenu": true}
-    ]
-  },
+  "blocs": {},
   "lieux": {
-    "ikea-ryad": {"nom": "IKEA pop-up", "court": "IKEA", "pole": "hay-riad", "adresse": "Ryad Square, 1er étage, Hay Riad", "horaires": "Sam. 10h–22h", "zone": "Rabat", "ordre": 1, "lat": 33.9547, "lng": -6.8491, "maps": "https://www.google.com/maps/search/?api=1&query=IKEA+Ryad+Square+Rabat"},
-    "flex-ryad": {"nom": "Flex (Molaflex)", "court": "Flex", "pole": "hay-riad", "adresse": "Ryad Square, Hay Riad", "horaires": "Appeler (mall 10h–21h)", "zone": "Rabat", "ordre": 2, "tel": "05 37 63 84 84", "lat": 33.9554, "lng": -6.8481, "maps": "https://www.google.com/maps/search/?api=1&query=Molaflex+Ryad+Square+Rabat"},
-    "bousfiha-ryad": {"nom": "Electro Bousfiha", "court": "Bousfiha", "pole": "hay-riad", "adresse": "Ryad Square, Hay Riad", "horaires": "Sam. 9h–21h", "zone": "Rabat", "ordre": 3, "tel": "05 37 75 04 62", "lat": 33.9540, "lng": -6.8481, "maps": "https://www.google.com/maps/search/?api=1&query=Electro+Bousfiha+Ryad+Square+Rabat"},
-    "kitea-geant": {"nom": "Kitea Géant", "court": "Kitea Géant", "pole": "hay-riad", "adresse": "Route de Bir Kacem, Hay Nahda", "horaires": "Sam. 9h–22h", "zone": "Rabat", "ordre": 4, "tel": "08 02 00 80 02", "lat": 33.9561, "lng": -6.8402, "maps": "https://www.google.com/maps/search/?api=1&query=Kitea+Geant+Rabat+Bir+Kacem"},
-    "electroplanet-riad": {"nom": "Electroplanet Hay Riad", "court": "Electroplanet", "pole": "hay-riad", "adresse": "Marjane Hay Riad (Rocade)", "horaires": "Sam. 9h–22h", "zone": "Rabat", "ordre": 5, "tel": "05 38 00 17 60", "lat": 33.9539, "lng": -6.8534, "maps": "https://www.google.com/maps/search/?api=1&query=Electroplanet+Marjane+Hay+Riad+Rabat"},
-    "ultrapc-agdal": {"nom": "UltraPC Agdal", "court": "UltraPC", "pole": "agdal", "adresse": "Angle Av. Atlas & Rue Tansift, Agdal", "horaires": "Sam. 10h–20h", "zone": "Rabat", "ordre": 6, "tel": "05 37 77 93 42", "lat": 33.9962, "lng": -6.8477, "maps": "https://www.google.com/maps/search/?api=1&query=UltraPC+Agdal+Rabat"},
-    "biougnach-agdal": {"nom": "Biougnach Agdal", "court": "Biougnach", "pole": "agdal", "adresse": "Av. Fal Ould Oumeïr, Agdal", "horaires": "Sam. 9h–21h", "zone": "Rabat", "ordre": 7, "tel": "05 37 77 75 13", "lat": 33.9985, "lng": -6.8491, "maps": "https://www.google.com/maps/search/?api=1&query=Biougnach+Agdal+Rabat"},
-    "uno-arribat": {"nom": "UNO", "court": "UNO", "pole": "agdal", "adresse": "Arribat Center, Agdal", "horaires": "Sam. 10h–22h", "zone": "Rabat", "ordre": 8, "tel": "06 60 38 38 85", "lat": 34.0033, "lng": -6.8450, "maps": "https://www.google.com/maps/search/?api=1&query=UNO+Arribat+Center+Rabat"},
-    "en-ligne": {"nom": "En ligne", "court": "En ligne", "adresse": "Commande sur site, livraison Rabat", "horaires": "", "zone": "Autre", "ordre": 30, "maps": ""}
+    "ikea-ryad": {
+      "nom": "IKEA pop-up",
+      "court": "IKEA",
+      "pole": "hay-riad",
+      "adresse": "Ryad Square, 1er étage, Hay Riad",
+      "horaires": "Sam. 10h–22h",
+      "zone": "Rabat",
+      "ordre": 1,
+      "lat": 33.9547,
+      "lng": -6.8491,
+      "maps": "https://www.google.com/maps/search/?api=1&query=IKEA+Ryad+Square+Rabat"
+    },
+    "flex-ryad": {
+      "nom": "Flex (Molaflex)",
+      "court": "Flex",
+      "pole": "hay-riad",
+      "adresse": "Ryad Square, Hay Riad",
+      "horaires": "Appeler (mall 10h–21h)",
+      "zone": "Rabat",
+      "ordre": 2,
+      "tel": "05 37 63 84 84",
+      "lat": 33.9554,
+      "lng": -6.8481,
+      "maps": "https://www.google.com/maps/search/?api=1&query=Molaflex+Ryad+Square+Rabat"
+    },
+    "bousfiha-ryad": {
+      "nom": "Electro Bousfiha",
+      "court": "Bousfiha",
+      "pole": "hay-riad",
+      "adresse": "Ryad Square, Hay Riad",
+      "horaires": "Sam. 9h–21h",
+      "zone": "Rabat",
+      "ordre": 3,
+      "tel": "05 37 75 04 62",
+      "lat": 33.954,
+      "lng": -6.8481,
+      "maps": "https://www.google.com/maps/search/?api=1&query=Electro+Bousfiha+Ryad+Square+Rabat"
+    },
+    "kitea-geant": {
+      "nom": "Kitea Géant",
+      "court": "Kitea Géant",
+      "pole": "hay-riad",
+      "adresse": "Route de Bir Kacem, Hay Nahda",
+      "horaires": "Sam. 9h–22h",
+      "zone": "Rabat",
+      "ordre": 4,
+      "tel": "08 02 00 80 02",
+      "lat": 33.9561,
+      "lng": -6.8402,
+      "maps": "https://www.google.com/maps/search/?api=1&query=Kitea+Geant+Rabat+Bir+Kacem"
+    },
+    "electroplanet-riad": {
+      "nom": "Electroplanet Hay Riad",
+      "court": "Electroplanet",
+      "pole": "hay-riad",
+      "adresse": "Marjane Hay Riad (Rocade)",
+      "horaires": "Sam. 9h–22h",
+      "zone": "Rabat",
+      "ordre": 5,
+      "tel": "05 38 00 17 60",
+      "lat": 33.9539,
+      "lng": -6.8534,
+      "maps": "https://www.google.com/maps/search/?api=1&query=Electroplanet+Marjane+Hay+Riad+Rabat"
+    },
+    "biougnach-agdal": {
+      "nom": "Biougnach Agdal",
+      "court": "Biougnach",
+      "pole": "agdal",
+      "adresse": "Av. Fal Ould Oumeïr, Agdal",
+      "horaires": "Sam. 9h–21h",
+      "zone": "Rabat",
+      "ordre": 6,
+      "tel": "05 37 77 75 13",
+      "lat": 33.9985,
+      "lng": -6.8491,
+      "maps": "https://www.google.com/maps/search/?api=1&query=Biougnach+Agdal+Rabat"
+    },
+    "en-ligne": {
+      "nom": "En ligne",
+      "court": "En ligne",
+      "adresse": "Commande sur site, livraison Rabat",
+      "horaires": "",
+      "zone": "Autre",
+      "ordre": 30,
+      "maps": ""
+    },
+    "bouznika": {
+      "nom": "Gars de Bouznika",
+      "court": "Bouznika",
+      "adresse": "Fournisseur de Bouznika",
+      "horaires": "",
+      "zone": "Autre",
+      "ordre": 31,
+      "maps": ""
+    },
+    "skillchair": {
+      "nom": "Skillchair",
+      "court": "Skillchair",
+      "adresse": "Fournisseur Skillchair",
+      "horaires": "",
+      "zone": "Autre",
+      "ordre": 32,
+      "maps": ""
+    },
+    "autre": {
+      "nom": "Fournisseur non précisé",
+      "court": "Non précisé",
+      "adresse": "Fournisseur à préciser",
+      "horaires": "",
+      "zone": "Autre",
+      "ordre": 33,
+      "maps": ""
+    }
   }
 }
 </script>
@@ -546,15 +772,11 @@ footer { color: var(--muted-foreground, #5b6b7d); font-size: 12.5px; padding-blo
   const nf = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 });
   const dh = v => nf.format(Math.round(v));
   const has = v => v !== null && v !== undefined && v !== "";
-  const PIECES = ["Bureau", "Chambre", "Salon", "Cuisine"];
+  const PIECES = ["Bureau", "Chambre", "Salon", "Cuisine + buanderie"];
   const achat = a => a.cat === "À acheter";
-  const store = {
-    get(k) { try { return JSON.parse(localStorage.getItem(k) || "{}"); } catch (e) { return {}; } },
-    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-  };
 
-  let D, L, DONE = store.get("rabat-done-v1"), ALL_OPEN = false;
-  const F = { vue: "piece", zone: "", pole: "", art: "", lieu: "", piece: null, hideDone: false };
+  let D, L, ALL_OPEN = false;
+  const F = { vue: "piece", zone: "", pole: "", art: "", lieu: "", piece: null, etat: "" };
 
   function rabatIds() {
     return Object.keys(L).filter(id => L[id].zone === "Rabat").sort((a, b) => L[a].ordre - L[b].ordre);
@@ -565,32 +787,37 @@ footer { color: var(--muted-foreground, #5b6b7d); font-size: 12.5px; padding-blo
       "Ryad Square, Hay Riad, Rabat, Morocco",
       "Kitea Geant, Route de Bir Kacem, Rabat, Morocco",
       "Electroplanet Marjane Hay Riad, Rabat, Morocco",
-      "UltraPC Rue Tansift, Agdal, Rabat, Morocco",
-      "Biougnach Avenue Fal Ould Oumeir, Agdal, Rabat, Morocco",
-      "Arribat Center, Agdal, Rabat, Morocco"
+      "Biougnach Avenue Fal Ould Oumeir, Agdal, Rabat, Morocco"
     ];
     return `https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=${encodeURIComponent(stops[stops.length - 1])}&waypoints=${stops.slice(0, -1).map(encodeURIComponent).join("|")}`;
   }
 
+  const est = a => a.estime || 0;
   function renderTop() {
-    const A = D.articles, sum = f => A.filter(f).reduce((s, a) => s + (a.total || 0), 0);
-    const reste = sum(achat), achats = A.filter(achat);
-    const nChiffres = achats.filter(a => has(a.total)).length;
-    const nSansPrix = achats.length - nChiffres;
-    const nDone = achats.filter(a => DONE[a.ref]).length;
-    $("#h-total").innerHTML = `${dh(reste)}<small>DH</small>`;
-    $("#h-sub").textContent = `soit environ ${nf.format(Math.round(reste / D.taux))} € pour ${nChiffres} postes chiffrés${nSansPrix ? ` (+ ${nSansPrix} postes à chiffrer en magasin)` : ""}.`;
-    $("#done-cnt").textContent = nDone ? `${nDone}/${achats.length} vu(s)` : "";
+    const A = D.articles.filter(achat);
+    const chiffre = A.filter(a => has(a.total)), reste = A.filter(a => !has(a.total));
+    const tChiffre = chiffre.reduce((t, a) => t + a.total, 0);
+    const tEst = reste.reduce((t, a) => t + est(a), 0);
+    const nEst = reste.filter(a => a.estime).length;
+    $("#h-total").innerHTML = `${dh(tChiffre)}<small>DH chiffrés</small>`;
+    $("#h-sub").textContent = `${chiffre.length} postes chiffrés en magasin (≈ ${nf.format(Math.round(tChiffre / D.taux))} €). Reste ${reste.length} postes à chiffrer : ${dh(tEst)} DH estimés sur ${nEst}, ${reste.length - nEst} sans estimation.`;
+    $("#done-cnt").textContent = "";
     $("#tiles").innerHTML = PIECES.map(p => {
-      const a = A.filter(x => x.piece === p && achat(x));
+      const a = A.filter(x => x.piece === p);
+      const t = a.reduce((s, x) => s + (x.total || 0), 0), e = a.reduce((s, x) => s + est(x), 0);
       return `<button class="tile" data-piece="${p}" aria-pressed="false"><span class="nm">${p}<span>${a.length} art.</span></span>
-        <span class="amt num">${dh(a.reduce((s, x) => s + (x.total || 0), 0))} <small class="muted" style="font-size:12px;font-weight:500">DH</small></span></button>`;
+        <span class="amt num">${dh(t)} <small class="muted" style="font-size:12px;font-weight:500">DH</small></span>
+        ${e ? `<span class="muted num" style="font-size:12px">+ ${dh(e)} DH estimés</span>` : ""}</button>`;
     }).join("");
-    const col = { "À choisir en magasin": "#b5651d", "Choisi agent": "#2a6fdb", "Choisi Ali": "#2e8b57", "Validé Rania": "#1d6b3c", "Prix fixé par Ali": "#7a4fb5" };
-    const lib = { "À choisir en magasin": "à choisir en magasin", "Choisi agent": "proposé(s)", "Choisi Ali": "choisi(s) par Ali", "Validé Rania": "validé(s) par Rania", "Prix fixé par Ali": "prix fixé par Ali" };
-    const g = Object.keys(col).map(s => ({ s, n: achats.filter(a => a.statut === s).length, m: achats.filter(a => a.statut === s).reduce((t, a) => t + (a.total || 0), 0) })).filter(x => x.n > 0);
-    $("#statut").innerHTML = `<div class="stack">${g.filter(x => x.m).map(x => `<div style="width:${reste ? (x.m / reste * 100) : 0}%;background:${col[x.s]}"></div>`).join("")}</div>
-      <div class="st-leg">${g.map(x => `<span><i class="dot" style="background:${col[x.s]}"></i><b>${x.n}</b> ${lib[x.s]}</span>`).join("")}</div>`;
+    const g = [
+      { n: chiffre.length, m: tChiffre, c: "#2e8b57", l: "chiffrés (devis)", x: `${dh(tChiffre)} DH` },
+      { n: reste.length, m: tEst, c: "#b5651d", l: "à chiffrer", x: tEst ? `≈ ${dh(tEst)} DH estimés` : "" }
+    ].filter(x => x.n > 0);
+    const tot = tChiffre + tEst;
+    $("#statut").innerHTML = `<div class="stack">${g.filter(x => x.m).map(x => `<div style="width:${tot ? (x.m / tot * 100) : 0}%;background:${x.c}"></div>`).join("")}</div>
+      <div class="st-leg">${g.map(x => `<span><i class="dot" style="background:${x.c}"></i><b>${x.n}</b> ${x.l}${x.x ? ` · ${x.x}` : ""}</span>`).join("")}</div>`;
+    const bt = { "": "Tous", devis: `Chiffré (${chiffre.length})`, reste: `À chiffrer (${reste.length})` };
+    document.querySelectorAll("[data-etat]").forEach(b => { b.textContent = bt[b.dataset.etat]; });
   }
 
   function renderFilterButtons() {
@@ -613,7 +840,7 @@ footer { color: var(--muted-foreground, #5b6b7d); font-size: 12.5px; padding-blo
     const pos = {
       "ikea-ryad": [224, 224], "flex-ryad": [244, 204], "bousfiha-ryad": [264, 224],
       "kitea-geant": [340, 222], "electroplanet-riad": [162, 232],
-      "ultrapc-agdal": [222, 124], "biougnach-agdal": [254, 100], "uno-arribat": [292, 78]
+      "biougnach-agdal": [254, 100]
     };
     const ids = rabatIds();
     const poly = ids.map(id => pos[id].join(",")).join(" ");
@@ -639,10 +866,8 @@ footer { color: var(--muted-foreground, #5b6b7d); font-size: 12.5px; padding-blo
       </g>
       <g data-pole="agdal" style="cursor:pointer">
         <rect x="184" y="48" width="184" height="102" rx="14" fill="${activePole === "agdal" ? "rgba(15,124,140,.14)" : "rgba(18,48,79,.05)"}" stroke="${activePole === "agdal" ? "#0f7c8c" : "#b8c7d4"}" stroke-width="${activePole === "agdal" ? 2 : 1}"/>
-        <text x="196" y="64" font-size="11.5" font-weight="700" fill="#12304f">PÔLE 2 · AGDAL (6→8)</text>
-        <text x="312" y="84" font-size="10.5" fill="#4f6478">UNO</text>
+        <text x="196" y="64" font-size="11.5" font-weight="700" fill="#12304f">PÔLE 2 · AGDAL (6)</text>
         <text x="274" y="114" font-size="10.5" fill="#4f6478">Biougnach</text>
-        <text x="242" y="138" font-size="10.5" fill="#4f6478">UltraPC</text>
       </g>
 
       <!-- Tracé du trajet le plus court -->
@@ -691,13 +916,14 @@ footer { color: var(--muted-foreground, #5b6b7d); font-size: 12.5px; padding-blo
         <span class="prods"><b>À y voir (${prods.length}) :</b> ${esc(prods.join(" · "))}</span>`;
       planEl.innerHTML = "";
     } else {
-      why.innerHTML = `<b>Trajet optimisé (2 pôles · 6 arrêts voiture · 19/19 produits)</b> : touchez un <b>pôle</b> ou un <b>numéro (1 → 8)</b>.`;
+      why.innerHTML = `<b>Trajet optimisé (2 pôles · 4 arrêts voiture)</b> : touchez un <b>pôle</b> ou un <b>numéro (1 → 6)</b>.`;
       planEl.innerHTML = "";
     }
   }
 
   function keep(a) {
-    if (F.hideDone && DONE[a.ref]) return false;
+    if (F.etat === "devis" && !has(a.total)) return false;
+    if (F.etat === "reste" && has(a.total)) return false;
     if (F.art && a.ref !== F.art) return false;
     if (F.piece && a.piece !== F.piece) return false;
     const ls = a.lieux || [];
@@ -768,20 +994,19 @@ footer { color: var(--muted-foreground, #5b6b7d); font-size: 12.5px; padding-blo
     if (a.arbre) html += arbreHtml(a);
     if (a.alerte) html += `<p class="alerte">${esc(a.alerte)}</p>`;
     html += mergedTableHtml(a);
+    if (a.choix) html += `<p class="liv">${esc(a.choix)}</p>`;
     if (a.livraison) html += `<p class="liv">Livraison : ${esc(a.livraison)}</p>`;
     return html;
   }
 
   function cardHtml(a) {
-    const isDone = !!DONE[a.ref];
-    const sous = (a.modele || "À choisir en magasin") + (a.qte > 1 && has(a.prix) ? ` · ${a.qte} × ${dh(a.prix)} DH` : "");
-    const prix = has(a.total) ? `<span class="art-p num">${dh(a.total)} DH</span>` : `<span class="art-p na">à chiffrer</span>`;
-    const stClass = a.statut === "Choisi Ali" || a.statut === "Prix fixé par Ali" ? "st-ok" : a.statut === "Choisi agent" ? "st-agent" : "st-todo";
-    const stTxt = a.statut === "Choisi Ali" ? "✓ Choisi Ali" : a.statut === "Prix fixé par Ali" ? "✓ Prix fixé" : a.statut === "Choisi agent" ? "Proposé" : "À choisir";
+    const sous = (a.modele || "À chiffrer") + (a.qte > 1 && has(a.prix) ? ` · ${a.qte} × ${dh(a.prix)} DH` : "");
+    const prix = has(a.total) ? `<span class="art-p num">${dh(a.total)} DH</span>` : a.estime ? `<span class="art-p na num">estimé ${dh(a.estime)} DH</span>` : `<span class="art-p na">à chiffrer</span>`;
+    const stClass = a.statut === "À chiffrer" ? "st-todo" : "st-ok";
+    const stTxt = a.statut === "Devis" ? "✓ Devis" : a.estime ? "Estimé" : "À chiffrer";
     const tags = (a.lieux || []).map(id => `<span class="tag">${L[id].zone === "Rabat" ? L[id].ordre + ". " : ""}${esc(L[id].court || L[id].nom)}</span>`).join("");
-    return `<article class="art ${isDone ? "done" : ""}" data-ref="${a.ref}">
+    return `<article class="art" data-ref="${a.ref}">
       <div class="art-row">
-        <label class="chk-wrap" title="Marquer comme vu / fait"><input type="checkbox" data-done="${a.ref}" ${isDone ? "checked" : ""}></label>
         <button class="art-head" aria-expanded="false">
           <span class="art-t">${esc(a.des)}</span>${prix}<span class="chev" aria-hidden="true">›</span>
           <span class="art-s">${esc(sous)}</span>
@@ -793,14 +1018,14 @@ footer { color: var(--muted-foreground, #5b6b7d); font-size: 12.5px; padding-blo
   }
 
   function renderList() {
-    const arts = D.articles.filter(keep);
+    const arts = D.articles.filter(keep).sort((a, b) => Number(has(b.total)) - Number(has(a.total)));
     let html = "";
     if (F.vue === "piece") {
       for (const p of PIECES) {
         const g = arts.filter(a => a.piece === p);
         if (!g.length) continue;
-        const tot = g.reduce((s, a) => s + (a.total || 0), 0);
-        html += `<section class="group"><div class="group-h"><h2>${p}</h2><span class="num">${dh(tot)} DH</span></div><div class="cards">${g.map(cardHtml).join("")}</div></section>`;
+        const tot = g.reduce((s, a) => s + (a.total || 0), 0), te = g.reduce((s, a) => s + est(a), 0);
+        html += `<section class="group"><div class="group-h"><h2>${p}</h2><span class="num">${dh(tot)} DH${te ? ` + ${dh(te)} estimés` : ""}</span></div><div class="cards">${g.map(cardHtml).join("")}</div></section>`;
       }
     } else {
       const ids = Object.keys(L).sort((a, b) => (L[a].zone === "Rabat" ? 0 : 1) - (L[b].zone === "Rabat" ? 0 : 1) || L[a].ordre - L[b].ordre);
@@ -822,7 +1047,7 @@ footer { color: var(--muted-foreground, #5b6b7d); font-size: 12.5px; padding-blo
     }
     $("#list").innerHTML = html || `<p class="empty">Aucun article pour ces filtres.</p>`;
     $("#list-cnt").textContent = `${arts.length} poste${arts.length > 1 ? "s" : ""} affiché${arts.length > 1 ? "s" : ""}`;
-    $("#reset").hidden = !(F.zone || F.pole || F.art || F.lieu || F.piece || F.hideDone);
+    $("#reset").hidden = !(F.zone || F.pole || F.art || F.lieu || F.piece || F.etat);
     if (ALL_OPEN) document.querySelectorAll(".art").forEach(a => openArt(a, true));
   }
 
@@ -833,7 +1058,7 @@ footer { color: var(--muted-foreground, #5b6b7d); font-size: 12.5px; padding-blo
     document.querySelectorAll("[data-lieu]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lieu === F.lieu));
     document.querySelectorAll("[data-pole]").forEach(b => b.setAttribute("aria-pressed", b.dataset.pole === F.pole));
     document.querySelectorAll(".tile").forEach(t => t.setAttribute("aria-pressed", t.dataset.piece === F.piece));
-    $("#toggle-done").setAttribute("aria-pressed", String(F.hideDone));
+    document.querySelectorAll("[data-etat]").forEach(b => b.setAttribute("aria-pressed", b.dataset.etat === F.etat));
     $("#toggle-all").setAttribute("aria-pressed", String(ALL_OPEN));
     $("#toggle-all").textContent = ALL_OPEN ? "Tout replier" : "Tout déplier";
   }
@@ -847,53 +1072,60 @@ footer { color: var(--muted-foreground, #5b6b7d); font-size: 12.5px; padding-blo
   }
 
   document.addEventListener("click", e => {
-    if (e.target.closest("a") || e.target.closest(".chk-wrap")) return;
+    if (e.target.closest("a")) return;
     let el;
     if ((el = e.target.closest("[data-vue]"))) { F.vue = el.dataset.vue; return update(); }
+    if ((el = e.target.closest("[data-etat]"))) { F.etat = el.dataset.etat; return update(); }
     if ((el = e.target.closest("[data-zone]"))) { F.zone = el.dataset.zone; F.pole = ""; if (F.zone && F.lieu && L[F.lieu].zone !== F.zone) F.lieu = ""; return update(); }
     if ((el = e.target.closest("[data-art]"))) { F.art = F.art === el.dataset.art ? "" : el.dataset.art; return update(); }
     if ((el = e.target.closest("[data-lieu]"))) { F.lieu = F.lieu === el.dataset.lieu ? "" : el.dataset.lieu; F.pole = ""; if (F.lieu) { F.vue = "lieu"; if (F.zone && L[F.lieu].zone !== F.zone) F.zone = ""; } return update(); }
     if ((el = e.target.closest("[data-pole]"))) { F.pole = F.pole === el.dataset.pole ? "" : el.dataset.pole; F.lieu = ""; if (F.pole) { F.zone = "Rabat"; F.vue = "lieu"; } return update(); }
     if ((el = e.target.closest(".tile"))) { F.piece = F.piece === el.dataset.piece ? null : el.dataset.piece; update(); return $(".ctrl").scrollIntoView({ behavior: "smooth", block: "start" }); }
-    if ((el = e.target.closest("#reset"))) { Object.assign(F, { zone: "", pole: "", art: "", lieu: "", piece: null, hideDone: false }); return update(); }
+    if ((el = e.target.closest("#reset"))) { Object.assign(F, { zone: "", pole: "", art: "", lieu: "", piece: null, etat: "" }); return update(); }
     if ((el = e.target.closest("#toggle-map"))) {
       const box = $("#map-box"); box.hidden = !box.hidden;
       el.setAttribute("aria-expanded", String(!box.hidden));
       el.textContent = box.hidden ? "Afficher la carte" : "Replier la carte";
       return;
     }
-    if ((el = e.target.closest("#toggle-done"))) { F.hideDone = !F.hideDone; return update(); }
     if ((el = e.target.closest("#toggle-all"))) {
       ALL_OPEN = !ALL_OPEN;
       document.querySelectorAll(".art").forEach(a => openArt(a, ALL_OPEN));
       return syncButtons();
     }
-    if ((el = e.target.closest("#copy-wa"))) {
-      const faits = D.articles.filter(a => DONE[a.ref]);
-      const reste = D.articles.filter(a => !DONE[a.ref]);
-      const txt = `🏠 Tournée Rabat (${faits.length}/${D.articles.length} faits)\n\n` +
-        (faits.length ? `✅ Faits :\n${faits.map(a => `- ${a.des}`).join("\n")}\n\n` : "") +
-        `🛒 Reste à voir (${reste.length}) :\n${reste.map(a => `- ${a.des}${has(a.total) ? ` (${dh(a.total)} DH)` : ""}`).join("\n")}`;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(() => { $("#wa-msg").textContent = "Copié ! Colle dans WhatsApp."; setTimeout(() => { $("#wa-msg").textContent = ""; }, 3000); });
-      } else {
-        prompt("Copie ce résumé pour WhatsApp :", txt);
-      }
-      return;
-    }
+    if ((el = e.target.closest("#print-pdf"))) { buildPrint(); return window.print(); }
     if ((el = e.target.closest(".art-head"))) openArt(el.closest(".art"));
   });
 
-  document.addEventListener("change", e => {
-    if (e.target.dataset.done) {
-      const ref = e.target.dataset.done;
-      if (e.target.checked) DONE[ref] = true; else delete DONE[ref];
-      store.set("rabat-done-v1", DONE);
-      const art = e.target.closest(".art");
-      if (art) art.classList.toggle("done", e.target.checked);
-      renderTop();
+
+  function buildPrint() {
+    const A = D.articles.filter(achat);
+    const chiffre = A.filter(a => has(a.total)), reste = A.filter(a => !has(a.total));
+    const com = a => esc([a.modele, a.qte > 1 && has(a.prix) ? `${a.qte} × ${dh(a.prix)} DH` : "", a.choix].filter(Boolean).join(" · "));
+    let t1 = "";
+    for (const p of PIECES) {
+      const g = chiffre.filter(a => a.piece === p);
+      if (!g.length) continue;
+      for (const a of g) t1 += `<tr><td>${esc(p)}</td><td>${esc((L[a.lieux[0]] || {}).nom || "")}</td><td>${esc(a.court || a.des)}</td><td class="r">${dh(a.total)} DH</td><td>${com(a)}</td></tr>`;
+      t1 += `<tr class="stt"><td colspan="3">Sous-total ${esc(p)}</td><td class="r">${dh(g.reduce((s, a) => s + a.total, 0))} DH</td><td></td></tr>`;
     }
-  });
+    const tC = chiffre.reduce((s, a) => s + a.total, 0);
+    t1 += `<tr class="tot"><td colspan="3">TOTAL CHIFFRÉ</td><td class="r">${dh(tC)} DH</td><td></td></tr>`;
+    let t2 = "";
+    for (const p of PIECES) {
+      const g = reste.filter(a => a.piece === p);
+      for (const a of g) t2 += `<tr><td>${esc(p)}</td><td>${esc(a.court || a.des)}</td><td class="r">${a.estime ? `≈ ${dh(a.estime)} DH <i>estimé</i>` : "<i>non estimé</i>"}</td><td>${esc([a.modele, a.choix, a.alerte].filter(Boolean).join(" · "))}</td></tr>`;
+    }
+    const tE = reste.reduce((s, a) => s + est(a), 0);
+    t2 += `<tr class="tot"><td colspan="2">TOTAL ESTIMÉ</td><td class="r">≈ ${dh(tE)} DH</td><td>${reste.filter(a => !a.estime).length} poste(s) sans estimation, non comptés</td></tr>`;
+    $("#print-sheet").innerHTML = `<h1>Équipement appartement Rabat · ${esc(D.date)}</h1>
+      <h2>1. Chiffré (devis en magasin)</h2>
+      <table><thead><tr><th>Pièce</th><th>Fournisseur</th><th>Article</th><th class="r">Prix</th><th>Commentaire</th></tr></thead><tbody>${t1}</tbody></table>
+      <h2>2. Reste à chiffrer (estimations)</h2>
+      <table><thead><tr><th>Pièce</th><th>Article</th><th class="r">Estimation</th><th>Commentaire</th></tr></thead><tbody>${t2}</tbody></table>
+      <p class="gt">Chiffré + estimé : ≈ ${dh(tC + tE)} DH</p>`;
+  }
+  window.addEventListener("beforeprint", buildPrint);
 
   D = JSON.parse(document.getElementById("donnees").textContent);
   L = D.lieux;
@@ -901,7 +1133,7 @@ footer { color: var(--muted-foreground, #5b6b7d); font-size: 12.5px; padding-blo
   renderTop();
   renderFilterButtons();
   update();
-  $("#foot").textContent = `Prix vérifiés sur sites officiels (sinon « prix à voir en magasin »). Ligne verte = modèle retenu. Cases cochées mémorisées sur cet appareil.`;
+  $("#foot").textContent = `Chiffré = prix relevés en magasin le 19 décembre. Reste à chiffrer = estimations (non vérifiées).`;
 })();
 </script>
 </body>
