@@ -8,165 +8,85 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0;
-  background: var(--background, #f3f6f9);
-  color: var(--foreground, #172231);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-  font-size: 15px;
-  line-height: 1.5;
-}
+body { margin: 0; background: #f3f6f9; color: #172231; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; font-size: 15px; line-height: 1.5; }
 .wrap { max-width: 760px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
-h1, h2, h3 { margin: 0; letter-spacing: -0.01em; }
+h1, h2 { margin: 0; letter-spacing: -0.01em; }
 p { margin: 0; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
-:focus-visible { outline: 2px solid var(--primary, #0f7c8c); outline-offset: 2px; border-radius: 6px; }
-.muted { color: var(--muted-foreground, #5b6b7d); }
-a { color: var(--link, #0f7c8c); }
+:focus-visible { outline: 2px solid #0f7c8c; outline-offset: 2px; border-radius: 6px; }
+.muted { color: #5b6b7d; }
 
-/* Bandeau KPI */
-.hero { background: #12304f; color: #ffffff; padding: 20px 0; }
+.hero { background: #12304f; color: #fff; padding: 20px 0; }
 .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: 12px; font-weight: 600; opacity: .8; }
 .total { font-weight: 700; font-size: clamp(40px, 11vw, 58px); line-height: 1; margin-top: 8px; }
 .total small { font-size: .36em; font-weight: 500; opacity: .85; margin-left: 6px; }
-.sub { opacity: .88; margin-top: 8px; font-size: 14px; }
-.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+.sub { opacity: .9; margin-top: 8px; font-size: 14px; }
 
-.block-t { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted-foreground, #5b6b7d); margin: 18px 2px 8px; display: flex; justify-content: space-between; gap: 8px; }
+.block-t { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #5b6b7d; margin: 18px 2px 8px; display: flex; justify-content: space-between; gap: 8px; }
 .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 @media (min-width: 640px) { .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.tile { background: var(--card, #ffffff); border: 1px solid var(--border, #dbe3ec); border-radius: 14px; padding: 12px 14px; display: grid; gap: 4px; }
-.tile .nm { font-weight: 600; font-size: 14px; display: flex; justify-content: space-between; }
-.tile .nm span { color: var(--muted-foreground, #5b6b7d); font-weight: 500; font-size: 12.5px; }
+.tile { background: #fff; border: 1px solid #dbe3ec; border-radius: 14px; padding: 12px 14px; display: grid; gap: 4px; align-content: start; }
+.tile .nm { font-weight: 600; font-size: 14px; display: flex; justify-content: space-between; gap: 6px; }
+.tile .nm span { color: #5b6b7d; font-weight: 500; font-size: 12.5px; white-space: nowrap; }
 .tile .amt { font-weight: 700; font-size: 20px; }
 .tile[aria-pressed="true"] { border-color: #0f7c8c; box-shadow: 0 0 0 1px #0f7c8c inset; }
-.statut { background: var(--card, #ffffff); border: 1px solid var(--border, #dbe3ec); border-radius: 14px; padding: 12px 14px; display: grid; gap: 8px; }
-.stack { display: flex; height: 8px; border-radius: 99px; overflow: hidden; background: var(--secondary, #eef3f8); }
-.st-leg { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--muted-foreground, #5b6b7d); }
-.st-leg b { color: var(--foreground, #172231); }
+.statut { background: #fff; border: 1px solid #dbe3ec; border-radius: 14px; padding: 12px 14px; display: grid; gap: 8px; }
+.stack { display: flex; height: 8px; border-radius: 99px; overflow: hidden; background: #eef3f8; }
+.st-leg { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: #5b6b7d; }
+.st-leg b { color: #172231; }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
 
-/* Carte Rabat */
-.map-card { margin-top: 16px; background: var(--card, #ffffff); border: 1px solid var(--border, #dbe3ec); border-radius: 14px; overflow: hidden; }
-.map-box { position: relative; width: 100%; height: 290px; background: #e8f1f5; }
-@media (min-width: 640px) { .map-box { height: 330px; } }
-#map-svg { width: 100%; height: 100%; display: block; }
-.map-info { padding: 12px 14px; border-top: 1px solid var(--border, #dbe3ec); display: grid; gap: 8px; }
-.map-why { font-size: 13.5px; line-height: 1.45; }
-.map-why b { color: var(--foreground, #172231); }
-.map-why .meta { display: block; font-size: 12.5px; color: var(--muted-foreground, #5b6b7d); margin-top: 2px; }
-.map-why .prods { display: block; font-size: 12.5px; margin-top: 4px; color: var(--foreground, #172231); }
-.map-poles { display: flex; flex-wrap: wrap; gap: 6px; }
-.pole-btn { font-size: 12.5px; font-weight: 600; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border, #dbe3ec); background: var(--secondary, #eef3f8); color: var(--foreground, #172231); }
-.pole-btn[aria-pressed="true"] { background: #0f7c8c; border-color: #0f7c8c; color: #ffffff; }
-.map-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-.go { display: inline-flex; align-items: center; gap: 6px; background: #0f7c8c; color: #ffffff; text-decoration: none; font-weight: 600; font-size: 13.5px; padding: 8px 14px; border-radius: 999px; }
-.ghost-btn { font-size: 13px; font-weight: 600; color: var(--muted-foreground, #5b6b7d); padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border, #dbe3ec); background: var(--secondary, #eef3f8); }
-.ghost-btn[aria-pressed="true"] { background: #12304f; border-color: #12304f; color: #ffffff; }
-.list-bar { margin-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-.list-bar-btns { display: flex; gap: 6px; flex-wrap: wrap; }
-details.other-shops { margin-top: 6px; border-top: 1px dashed var(--border, #dbe3ec); padding-top: 6px; }
-details.other-shops > summary { cursor: pointer; font-size: 12.5px; font-weight: 600; color: var(--muted-foreground, #5b6b7d); padding: 4px 2px; list-style: none; }
-details.other-shops > summary::-webkit-details-marker { display: none; }
-details.other-shops > summary::before { content: "▸ "; }
-details.other-shops[open] > summary::before { content: "▾ "; }
-.print-bar { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--border, #dbe3ec); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-
-/* Filtres */
 .ctrl { margin-top: 20px; display: grid; gap: 10px; }
-.seg { display: flex; gap: 4px; padding: 4px; background: var(--secondary, #eef3f8); border-radius: 12px; }
-.seg button { flex: 1; padding: 8px 10px; border-radius: 9px; font-weight: 600; font-size: 14px; color: var(--muted-foreground, #5b6b7d); text-align: center; min-height: 40px; }
-.seg button[aria-pressed="true"] { background: var(--card, #ffffff); color: var(--foreground, #172231); box-shadow: 0 1px 3px rgba(0,0,0,.1); }
-.chip-group { display: grid; gap: 5px; }
-.chip-label { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted-foreground, #5b6b7d); padding-left: 2px; }
-.chips { display: flex; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 2px 1px 4px; scrollbar-width: none; }
-.chips::-webkit-scrollbar { display: none; }
-.chip { flex: 0 0 auto; white-space: nowrap; min-height: 36px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border, #dbe3ec); background: var(--card, #ffffff); color: var(--foreground, #172231); font-size: 13.5px; font-weight: 500; display: inline-flex; align-items: center; gap: 5px; }
-.chip .n { display: inline-grid; place-items: center; width: 19px; height: 19px; border-radius: 50%; background: var(--secondary, #eef3f8); color: var(--foreground, #12304f); font-size: 12px; font-weight: 700; }
-.chip[aria-pressed="true"] { background: #0f7c8c; border-color: #0f7c8c; color: #ffffff; font-weight: 600; }
-.chip[aria-pressed="true"] .n { background: rgba(255,255,255,.25); color: #ffffff; }
-.reset { justify-self: start; font-size: 13.5px; font-weight: 600; color: var(--link, #0f7c8c); padding: 4px 2px; }
+.seg { display: flex; gap: 4px; padding: 4px; background: #eef3f8; border-radius: 12px; }
+.seg button { flex: 1; padding: 8px 10px; border-radius: 9px; font-weight: 600; font-size: 14px; color: #5b6b7d; text-align: center; min-height: 40px; }
+.seg button[aria-pressed="true"] { background: #fff; color: #172231; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+.list-cnt { margin-top: 12px; font-size: 13px; font-weight: 600; }
 
-/* Liste */
 .group { margin-top: 22px; }
-.group-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 0 2px 8px; }
+.group-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 0 2px 8px; flex-wrap: wrap; }
 .group-h h2 { font-size: 19px; }
-.group-h span { color: var(--muted-foreground, #5b6b7d); font-size: 13.5px; font-weight: 600; }
-.group-sub { margin: -4px 2px 8px; font-size: 13px; color: var(--muted-foreground, #5b6b7d); }
-.zone-t { margin-top: 26px; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted-foreground, #5b6b7d); border-top: 1px solid var(--border, #dbe3ec); padding-top: 10px; }
+.group-h span { color: #5b6b7d; font-size: 13.5px; font-weight: 600; }
 .cards { display: grid; gap: 8px; }
-.art { background: var(--card, #ffffff); border: 1px solid var(--border, #dbe3ec); border-radius: 14px; overflow: hidden; transition: opacity .15s; }
+.art { background: #fff; border: 1px solid #dbe3ec; border-radius: 14px; overflow: hidden; }
 .art.open { border-color: #0f7c8c; }
-.art.done { opacity: .62; }
-.art.done .art-t { text-decoration: line-through; }
-.art-row { display: block; }
 .art-head { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 2px 10px; width: 100%; padding: 12px 14px; align-items: center; }
 .art-t { font-weight: 600; font-size: 15.5px; line-height: 1.3; }
 .art-p { font-weight: 700; font-size: 16px; }
 .art-p.na { font-size: 12.5px; font-weight: 600; color: #a86a00; }
-.chev { color: var(--muted-foreground, #5b6b7d); font-size: 18px; transition: transform .18s; }
+.chev { color: #5b6b7d; font-size: 18px; transition: transform .18s; }
 .art.open .chev { transform: rotate(90deg); }
-.art-s { grid-column: 1 / -1; color: var(--muted-foreground, #5b6b7d); font-size: 13px; }
+.art-s { grid-column: 1 / -1; color: #5b6b7d; font-size: 13px; }
 .art-l { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; align-items: center; }
-.tag { font-size: 12px; font-weight: 600; border-radius: 6px; padding: 1px 7px; background: var(--secondary, #eef3f8); color: var(--muted-foreground, #5b6b7d); }
+.tag { font-size: 12px; font-weight: 600; border-radius: 6px; padding: 1px 7px; background: #eef3f8; color: #5b6b7d; }
 .st-pill { font-size: 11.5px; font-weight: 700; border-radius: 6px; padding: 1px 7px; }
 .st-ok { background: rgba(46, 139, 87, 0.16); color: #1d6b3c; }
 .st-todo { background: rgba(181, 101, 29, 0.16); color: #9a5210; }
-.st-agent { background: rgba(42, 111, 219, 0.14); color: #1e56b3; }
+.detail { border-top: 1px solid #dbe3ec; padding: 12px 14px 14px; display: grid; gap: 8px; font-size: 13.5px; }
+.empty { padding: 40px 0; text-align: center; color: #5b6b7d; }
 
-/* Détail produit */
-.detail { border-top: 1px solid var(--border, #dbe3ec); padding: 12px 14px 14px; display: grid; gap: 10px; }
-.alerte { background: rgba(168, 106, 0, 0.13); color: var(--warning, #9a6000); border-radius: 10px; padding: 8px 12px; font-size: 13px; font-weight: 500; }
+.print-bar { margin-top: 24px; padding-top: 14px; border-top: 1px solid #dbe3ec; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+button.go { display: inline-flex; align-items: center; background: #0f7c8c; color: #fff; font-weight: 600; font-size: 13.5px; padding: 9px 16px; border-radius: 999px; }
+footer { color: #5b6b7d; font-size: 12.5px; padding-block: 24px 40px; }
 
-/* Arbre de critères surligné */
-.arbre-box { background: var(--secondary, #eef3f8); border-left: 3px solid #0f7c8c; border-radius: 8px; padding: 10px 12px; display: grid; gap: 6px; }
-.arbre { margin: 0; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 12px; line-height: 1.65; color: var(--muted-foreground, #5b6b7d); overflow-x: auto; white-space: pre; }
-.arbre .pick-node { background: rgba(15, 124, 140, 0.18); color: var(--foreground, #0d2238); font-weight: 700; padding: 1px 5px; border-radius: 4px; }
-.arbre-choix { font-size: 12.5px; font-weight: 600; color: #0f7c8c; border-top: 1px solid var(--border, #dbe3ec); padding-top: 6px; }
-
-/* Tableau fusionné par magasin */
-.tbl-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 290px; }
-th { text-align: left; font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted-foreground, #5b6b7d); padding: 6px; border-bottom: 1px solid var(--border, #dbe3ec); }
-td { padding: 7px 6px; border-bottom: 1px solid var(--border, #dbe3ec); vertical-align: top; }
-tr:last-child td { border-bottom: 0; }
-tr.shop-hdr td { background: var(--secondary, #eef3f8); padding: 7px 8px; font-size: 12.5px; border-top: 6px solid transparent; }
-tr.shop-hdr.active-shop td { background: rgba(15, 124, 140, 0.16); border-left: 3px solid #0f7c8c; }
-.sh-line { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-.sh-line b { color: var(--foreground, #172231); font-size: 13px; }
-.sh-meta { font-size: 12px; color: var(--muted-foreground, #5b6b7d); }
-.sh-links { font-size: 12px; font-weight: 600; white-space: nowrap; display: inline-flex; gap: 8px; }
-tr.dim-row td { opacity: .68; }
-tr.subsec td { background: transparent; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #0f7c8c; padding: 8px 6px 4px; }
-td.px, th.px { text-align: right; }
-td.px { font-weight: 600; }
-td.na { font-weight: 500; color: var(--muted-foreground, #5b6b7d); font-size: 12.5px; white-space: normal; }
-.gamme { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--muted-foreground, #5b6b7d); margin-right: 5px; }
-.mod-link { color: inherit; text-decoration: underline; text-decoration-color: rgba(15,124,140,.45); text-underline-offset: 2px; }
-.mod-note { display: block; color: var(--warning, #9a6000); font-size: 12px; margin-top: 1px; }
-tr.pick td { background: rgba(46, 139, 87, 0.14); }
-tr.pick td:first-child { font-weight: 700; }
-.badge { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #1d6b3c; margin-right: 4px; }
-.liv { font-size: 12.5px; color: var(--muted-foreground, #5b6b7d); }
-.empty, .loading { padding: 40px 0; text-align: center; color: var(--muted-foreground, #5b6b7d); }
-footer { color: var(--muted-foreground, #5b6b7d); font-size: 12.5px; padding-block: 24px 40px; }
-button.go { border: 0; font: inherit; font-weight: 600; font-size: 13.5px; cursor: pointer; }
 #print-sheet { display: none; }
-@page { size: A4 portrait; margin: 9mm; }
+@page { size: A4 portrait; margin: 8mm; }
 @media print {
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body > *:not(#print-sheet) { display: none !important; }
-  body { background: #fff; font-size: 9px; line-height: 1.3; }
+  body { background: #fff; font-size: 8px; line-height: 1.25; }
   #print-sheet { display: block !important; }
-  #print-sheet h1 { font-size: 14px; margin: 0 0 6px; }
-  #print-sheet h2 { font-size: 11px; margin: 10px 0 4px; }
-  #print-sheet table { width: 100%; min-width: 0; border-collapse: collapse; font-size: 9px; }
-  #print-sheet th { background: #333; color: #fff; padding: 3px 5px; font-size: 9px; letter-spacing: 0; text-transform: none; }
-  #print-sheet td { padding: 2.5px 5px; border: 1px solid #bbb; vertical-align: top; }
+  #print-sheet h1 { font-size: 13px; margin: 0 0 4px; }
+  #print-sheet h2 { font-size: 10px; margin: 8px 0 3px; }
+  #print-sheet table { width: 100%; border-collapse: collapse; font-size: 8px; }
+  #print-sheet th { background: #333; color: #fff; padding: 2px 4px; text-align: left; font-size: 8px; }
+  #print-sheet td { padding: 1.5px 4px; border: 1px solid #bbb; vertical-align: top; }
   #print-sheet .r { text-align: right; white-space: nowrap; }
-  #print-sheet tr.stt td { background: #eee; font-weight: 700; }
+  #print-sheet tr.stt td, #print-sheet tr.ph td { background: #eee; font-weight: 700; }
   #print-sheet tr.tot td { background: #ffe9a8; font-weight: 700; }
-  #print-sheet .gt { margin-top: 8px; font-size: 11px; font-weight: 700; }
+  #print-sheet .cols { display: flex; gap: 8px; align-items: flex-start; }
+  #print-sheet .cols > table { flex: 1; }
+  #print-sheet .gt { margin-top: 6px; font-size: 10px; font-weight: 700; }
 }
 </style>
 </head>
@@ -175,594 +95,1106 @@ button.go { border: 0; font: inherit; font-weight: 600; font-size: 13.5px; curso
   <div class="wrap">
     <div class="eyebrow">Appartement · Rabat · Samedi 19 décembre</div>
     <div class="total num" id="h-total">…</div>
-    <p class="sub" id="h-sub">Chargement…</p>
+    <p class="sub" id="h-sub"></p>
   </div>
 </header>
 
 <main class="wrap">
   <h2 class="block-t"><span>Par pièce</span><span>touchez pour filtrer</span></h2>
   <div class="tiles" id="tiles"></div>
-  <h2 class="block-t"><span>Devis et reste à chiffrer</span><span id="done-cnt"></span></h2>
+  <h2 class="block-t"><span>Chiffré et reste à chiffrer</span></h2>
   <div class="statut" id="statut"></div>
 
-  <section class="map-card" aria-label="Carte des magasins à Rabat">
-    <div class="map-box" id="map-box">
-      <svg id="map-svg" viewBox="0 0 420 290" role="img" aria-label="Carte de Rabat par pôles et magasins"></svg>
-    </div>
-    <div class="map-info">
-      <div class="map-poles" id="map-poles" role="group" aria-label="Zones de Rabat"></div>
-      <div class="map-why" id="map-why"></div>
-      <div class="map-actions">
-        <a class="go" id="map-route" href="#" target="_blank" rel="noopener">Itinéraire ↗</a>
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-          <span id="map-shop-plan"></span>
-          <button class="ghost-btn" id="toggle-map" aria-expanded="true">Replier la carte</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="ctrl" aria-label="Filtres">
-    <div class="seg" role="group" aria-label="Affichage">
-      <button data-vue="piece" aria-pressed="true">Par pièce</button>
-      <button data-vue="lieu" aria-pressed="false">Par endroit</button>
-    </div>
-    <div class="seg" role="group" aria-label="Zone">
-      <button data-zone="" aria-pressed="true">Partout</button>
-      <button data-zone="Rabat" aria-pressed="false">Rabat</button>
-      <button data-zone="Autre" aria-pressed="false">Autre</button>
-    </div>
-    <div class="seg" role="group" aria-label="Devis">
+  <section class="ctrl" aria-label="Affichage">
+    <div class="seg" role="group" aria-label="Chiffré ou à chiffrer">
       <button data-etat="" aria-pressed="true">Tous</button>
       <button data-etat="devis" aria-pressed="false">Chiffré</button>
       <button data-etat="reste" aria-pressed="false">À chiffrer</button>
     </div>
-    <div class="chip-group">
-      <span class="chip-label">Magasin</span>
-      <div class="chips" id="f-lieu" role="group" aria-label="Filtrer par magasin"></div>
-    </div>
-    <div class="chip-group">
-      <span class="chip-label">Produit</span>
-      <div class="chips" id="f-art" role="group" aria-label="Filtrer par produit"></div>
-    </div>
-    <button class="reset" id="reset" hidden>Effacer les filtres</button>
   </section>
+  <p class="list-cnt muted" id="list-cnt"></p>
 
-  <div class="list-bar">
-    <span class="muted" id="list-cnt" style="font-size:13px;font-weight:600"></span>
-    <div class="list-bar-btns">
-      <button class="ghost-btn" id="toggle-all" aria-pressed="false">Tout déplier</button>
-    </div>
-  </div>
-
-  <div id="list"><p class="loading">Chargement…</p></div>
+  <div id="list"></div>
   <div class="print-bar">
     <button class="go" id="print-pdf" type="button">Télécharger le PDF (1 page)</button>
     <span class="muted" style="font-size:12.5px">2 tableaux : chiffré et reste à chiffrer (estimé)</span>
   </div>
-  <footer id="foot"></footer>
+  <footer>Chiffré = prix relevés en magasin le 19 décembre. Reste à chiffrer = estimations non vérifiées ; « non estimé » = aucun prix encore.</footer>
 </main>
 <section id="print-sheet" aria-hidden="true"></section>
 
 <script type="application/json" id="donnees">
 {
-  "date": "19/12/2026",
-  "taux": 10.9533,
-  "poles": [
-    {
-      "id": "hay-riad",
-      "nom": "Pôle 1 · Hay Riad (1–5)",
-      "resume": "Ryad Square (IKEA + Flex + Bousfiha) puis Kitea Géant (840 m) et Electroplanet.",
-      "lieux": [
-        "ikea-ryad",
-        "flex-ryad",
-        "bousfiha-ryad",
-        "kitea-geant",
-        "electroplanet-riad"
-      ]
-    },
-    {
-      "id": "agdal",
-      "nom": "Pôle 2 · Agdal (6)",
-      "resume": "Biougnach (électro : TV, aspirateur, petit électroménager).",
-      "lieux": [
-        "biougnach-agdal"
-      ]
-    }
-  ],
-  "articles": [
-    {
-      "ref": "BU-1",
-      "piece": "Bureau",
-      "des": "Chaise Emperor (ma chaise)",
-      "court": "Chaise Emperor",
-      "modele": "Skillchair Emperor",
-      "qte": 1,
-      "prix": 1900,
-      "total": 1900,
-      "cat": "À acheter",
-      "statut": "Devis",
-      "lieux": [
-        "skillchair"
-      ]
-    },
-    {
-      "ref": "BU-2",
-      "piece": "Bureau",
-      "des": "Chaise Calibre (chaise de Rania)",
-      "court": "Chaise Calibre",
-      "modele": "Skillchair Calibre",
-      "qte": 1,
-      "prix": 1300,
-      "total": 1300,
-      "cat": "À acheter",
-      "statut": "Devis",
-      "lieux": [
-        "skillchair"
-      ]
-    },
-    {
-      "ref": "CH-1",
-      "piece": "Chambre",
-      "des": "Matelas 180 × 200",
-      "court": "Matelas",
-      "modele": "Therapedic Isotonic+ mousse mémoire de forme 180 × 200",
-      "qte": 1,
-      "prix": 9650,
-      "total": 9650,
-      "cat": "À acheter",
-      "statut": "Devis",
-      "choix": "Prix de l'étiquette Kitea.",
-      "lieux": [
-        "kitea-geant"
-      ]
-    },
-    {
-      "ref": "CH-2",
-      "piece": "Chambre",
-      "des": "Lit sommier 1,80 m",
-      "court": "Lit sommier",
-      "modele": "Lit sommier 1,80 m",
-      "qte": 1,
-      "prix": 5500,
-      "total": 5500,
-      "cat": "À acheter",
-      "statut": "Devis",
-      "choix": "C'est lui qu'on choisit.",
-      "lieux": [
-        "bouznika"
-      ]
-    },
-    {
-      "ref": "CH-3",
-      "piece": "Chambre",
-      "des": "2 tables de nuit (chevets)",
-      "court": "Chevets",
-      "modele": "Chevets assortis au lit",
-      "qte": 1,
-      "prix": null,
-      "total": null,
-      "cat": "À acheter",
-      "statut": "À chiffrer",
-      "lieux": [
-        "ikea-ryad",
-        "kitea-geant"
-      ]
-    },
-    {
-      "ref": "CH-7",
-      "piece": "Chambre",
-      "des": "Literie & linge 180 × 200",
-      "court": "Literie & linge",
-      "modele": "Couette 240×260 + 2 oreillers + 2 alèses 180×200 + 2 parures",
-      "qte": 1,
-      "prix": null,
-      "total": null,
-      "cat": "À acheter",
-      "statut": "À chiffrer",
-      "lieux": [
-        "ikea-ryad",
-        "flex-ryad"
-      ],
-      "alerte": "IKEA Maroc ne fait que du 240 × 220 cm en couette/housse : vérifier le 240 × 260 chez Flex.",
-      "estime": 2500
-    },
-    {
-      "ref": "CH-24",
-      "piece": "Chambre",
-      "des": "Linge de bain (serviettes & tapis)",
-      "court": "Linge de bain",
-      "modele": "4 draps de bain + 4 serviettes + 2 tapis de bain (coton)",
-      "qte": 1,
-      "prix": null,
-      "total": null,
-      "cat": "À acheter",
-      "statut": "À chiffrer",
-      "lieux": [
-        "ikea-ryad",
-        "kitea-geant"
-      ]
-    },
-    {
-      "ref": "SA-1",
-      "piece": "Salon",
-      "des": "Canapé d'angle Elza gris",
-      "court": "Canapé d'angle",
-      "modele": "Canapé d'angle ELZA gris, article d'exposition vendu tel quel",
-      "qte": 1,
-      "prix": 4897,
-      "total": 4897,
-      "cat": "À acheter",
-      "statut": "Devis",
-      "choix": "6 995 DH avant, -30 %.",
-      "lieux": [
-        "kitea-geant"
-      ]
-    },
-    {
-      "ref": "SA-2",
-      "piece": "Salon",
-      "des": "Table à manger extensible Cut Out",
-      "court": "Table",
-      "modele": "Cut Out extensible 160-200 × 90 × 76",
-      "qte": 1,
-      "prix": 2995,
-      "total": 2995,
-      "cat": "À acheter",
-      "statut": "Devis",
-      "choix": "3 595 DH avant.",
-      "lieux": [
-        "kitea-geant"
-      ]
-    },
-    {
-      "ref": "SA-3",
-      "piece": "Salon",
-      "des": "Chaises de salle à manger (× 6)",
-      "court": "Chaises salle à manger",
-      "modele": "Chaise",
-      "qte": 6,
-      "prix": 950,
-      "total": 5700,
-      "cat": "À acheter",
-      "statut": "Devis",
-      "lieux": [
-        "bouznika"
-      ]
-    },
-    {
-      "ref": "SA-11",
-      "piece": "Salon",
-      "des": "Télévision 55\" 4K",
-      "court": "Télévision 55\"",
-      "modele": "Télévision 55\" 4K",
-      "qte": 1,
-      "prix": null,
-      "total": null,
-      "cat": "À acheter",
-      "statut": "À chiffrer",
-      "lieux": [
-        "bousfiha-ryad",
-        "electroplanet-riad",
-        "biougnach-agdal"
-      ],
-      "estime": 3899
-    },
-    {
-      "ref": "SA-25",
-      "piece": "Salon",
-      "des": "Rideaux occultants + tringles",
-      "court": "Rideaux & tringles",
-      "modele": "Occultants chambre + voilages salon + tringles",
-      "qte": 1,
-      "prix": null,
-      "total": null,
-      "cat": "À acheter",
-      "statut": "À chiffrer",
-      "lieux": [
-        "ikea-ryad",
-        "kitea-geant"
-      ],
-      "alerte": "Mesurer largeur et hauteur des fenêtres avant d'acheter les tringles."
-    },
-    {
-      "ref": "SA-26",
-      "piece": "Salon",
-      "des": "Éclairage & multiprises parafoudre",
-      "court": "Lampes & multiprises",
-      "modele": "2 lampes de chevet + 3 multiprises parafoudre (bureaux + TV)",
-      "qte": 1,
-      "prix": null,
-      "total": null,
-      "cat": "À acheter",
-      "statut": "À chiffrer",
-      "lieux": [
-        "ikea-ryad",
-        "kitea-geant",
-        "electroplanet-riad"
-      ]
-    },
-    {
-      "ref": "CU-1",
-      "piece": "Cuisine + buanderie",
-      "des": "Réfrigérateur Haier multi-portes 402 L",
-      "court": "Réfrigérateur",
-      "modele": "Haier multi-portes 402 L (réf. HFR3718ENMM), TTC",
-      "qte": 1,
-      "prix": 8599,
-      "total": 8599,
-      "cat": "À acheter",
-      "statut": "Devis",
-      "choix": "9 299 DH avant.",
-      "lieux": [
-        "bousfiha-ryad"
-      ]
-    },
-    {
-      "ref": "CU-2",
-      "piece": "Cuisine + buanderie",
-      "des": "Lave-vaisselle Candy 13 couverts",
-      "court": "Lave-vaisselle",
-      "modele": "Candy 13 couverts, 4 programmes, silver, garantie 2 ans",
-      "qte": 1,
-      "prix": 2799,
-      "total": 2799,
-      "cat": "À acheter",
-      "statut": "Devis",
-      "choix": "3 599 DH avant. TTC.",
-      "lieux": [
-        "bousfiha-ryad"
-      ]
-    },
-    {
-      "ref": "CU-3",
-      "piece": "Cuisine + buanderie",
-      "des": "Lave-linge Haier 9 kg",
-      "court": "Lave-linge",
-      "modele": "Haier 9 kg A+++ 1400 tr, I-Pro S3, garantie 3 ans",
-      "qte": 1,
-      "prix": 4299,
-      "total": 4299,
-      "cat": "À acheter",
-      "statut": "Devis",
-      "choix": "5 599 DH avant. TTC.",
-      "lieux": [
-        "bousfiha-ryad"
-      ]
-    },
-    {
-      "ref": "CU-4",
-      "piece": "Cuisine + buanderie",
-      "des": "Sèche-linge Haier 8 kg pompe à chaleur",
-      "court": "Sèche-linge",
-      "modele": "Haier 8 kg pompe à chaleur, 15 programmes, garantie 3 ans",
-      "qte": 1,
-      "prix": 5799,
-      "total": 5799,
-      "cat": "À acheter",
-      "statut": "Devis",
-      "choix": "TTC.",
-      "lieux": [
-        "bousfiha-ryad"
-      ]
-    },
-    {
-      "ref": "CU-5",
-      "piece": "Cuisine + buanderie",
-      "des": "Chauffe-eau Ariston 100 L connecté",
-      "court": "Chauffe-eau",
-      "modele": "Ariston 100 L connecté, parallélépipède",
-      "qte": 1,
-      "prix": 4700,
-      "total": 4700,
-      "cat": "À acheter",
-      "statut": "Devis",
-      "lieux": [
-        "autre"
-      ]
-    },
-    {
-      "ref": "CU-16",
-      "piece": "Cuisine + buanderie",
-      "des": "Aspirateur balai sans fil",
-      "court": "Aspirateur balai",
-      "modele": "Aspirateur balai sans fil",
-      "qte": 1,
-      "prix": null,
-      "total": null,
-      "cat": "À acheter",
-      "statut": "À chiffrer",
-      "lieux": [
-        "bousfiha-ryad",
-        "electroplanet-riad",
-        "biougnach-agdal"
-      ],
-      "estime": 1199
-    },
-    {
-      "ref": "CU-27",
-      "piece": "Cuisine + buanderie",
-      "des": "Micro-ondes & petit électroménager",
-      "court": "Micro-ondes / PEM",
-      "modele": "Micro-ondes 20–25 L + bouilloire inox (+ grille-pain)",
-      "qte": 1,
-      "prix": null,
-      "total": null,
-      "cat": "À acheter",
-      "statut": "À chiffrer",
-      "lieux": [
-        "bousfiha-ryad",
-        "electroplanet-riad",
-        "biougnach-agdal"
-      ]
-    },
-    {
-      "ref": "CU-28",
-      "piece": "Cuisine + buanderie",
-      "des": "Batterie de cuisine & vaisselle",
-      "court": "Vaisselle & casseroles",
-      "modele": "Casseroles inox + poêles + assiettes + verres + couverts",
-      "qte": 1,
-      "prix": null,
-      "total": null,
-      "cat": "À acheter",
-      "statut": "À chiffrer",
-      "lieux": [
-        "ikea-ryad",
-        "kitea-geant"
-      ]
-    },
-    {
-      "ref": "CU-29",
-      "piece": "Cuisine + buanderie",
-      "des": "Ménage & rangement de base",
-      "court": "Ménage & rangement",
-      "modele": "Poubelles + panier linge + étendoir + serpillière + cintres",
-      "qte": 1,
-      "prix": null,
-      "total": null,
-      "cat": "À acheter",
-      "statut": "À chiffrer",
-      "lieux": [
-        "ikea-ryad",
-        "kitea-geant"
-      ]
-    },
-    {
-      "ref": "CU-18",
-      "piece": "Cuisine + buanderie",
-      "des": "Eau potable (filtre + 4 bidons 5 L)",
-      "court": "Eau potable",
-      "modele": "Osmose inverse (4 381 DH en ligne) + 4 bidons 5 L à robinet",
-      "qte": 1,
-      "prix": null,
-      "total": null,
-      "cat": "À acheter",
-      "statut": "À chiffrer",
-      "choix": "Prix en ligne fixé par Ali (osmose inverse + 4 bidons 5 L).",
-      "lieux": [
-        "ikea-ryad",
-        "en-ligne"
-      ],
-      "estime": 4781
-    }
-  ],
-  "blocs": {},
-  "lieux": {
-    "ikea-ryad": {
-      "nom": "IKEA pop-up",
-      "court": "IKEA",
-      "pole": "hay-riad",
-      "adresse": "Ryad Square, 1er étage, Hay Riad",
-      "horaires": "Sam. 10h–22h",
-      "zone": "Rabat",
-      "ordre": 1,
-      "lat": 33.9547,
-      "lng": -6.8491,
-      "maps": "https://www.google.com/maps/search/?api=1&query=IKEA+Ryad+Square+Rabat"
-    },
-    "flex-ryad": {
-      "nom": "Flex (Molaflex)",
-      "court": "Flex",
-      "pole": "hay-riad",
-      "adresse": "Ryad Square, Hay Riad",
-      "horaires": "Appeler (mall 10h–21h)",
-      "zone": "Rabat",
-      "ordre": 2,
-      "tel": "05 37 63 84 84",
-      "lat": 33.9554,
-      "lng": -6.8481,
-      "maps": "https://www.google.com/maps/search/?api=1&query=Molaflex+Ryad+Square+Rabat"
-    },
-    "bousfiha-ryad": {
-      "nom": "Electro Bousfiha",
-      "court": "Bousfiha",
-      "pole": "hay-riad",
-      "adresse": "Ryad Square, Hay Riad",
-      "horaires": "Sam. 9h–21h",
-      "zone": "Rabat",
-      "ordre": 3,
-      "tel": "05 37 75 04 62",
-      "lat": 33.954,
-      "lng": -6.8481,
-      "maps": "https://www.google.com/maps/search/?api=1&query=Electro+Bousfiha+Ryad+Square+Rabat"
-    },
-    "kitea-geant": {
-      "nom": "Kitea Géant",
-      "court": "Kitea Géant",
-      "pole": "hay-riad",
-      "adresse": "Route de Bir Kacem, Hay Nahda",
-      "horaires": "Sam. 9h–22h",
-      "zone": "Rabat",
-      "ordre": 4,
-      "tel": "08 02 00 80 02",
-      "lat": 33.9561,
-      "lng": -6.8402,
-      "maps": "https://www.google.com/maps/search/?api=1&query=Kitea+Geant+Rabat+Bir+Kacem"
-    },
-    "electroplanet-riad": {
-      "nom": "Electroplanet Hay Riad",
-      "court": "Electroplanet",
-      "pole": "hay-riad",
-      "adresse": "Marjane Hay Riad (Rocade)",
-      "horaires": "Sam. 9h–22h",
-      "zone": "Rabat",
-      "ordre": 5,
-      "tel": "05 38 00 17 60",
-      "lat": 33.9539,
-      "lng": -6.8534,
-      "maps": "https://www.google.com/maps/search/?api=1&query=Electroplanet+Marjane+Hay+Riad+Rabat"
-    },
-    "biougnach-agdal": {
-      "nom": "Biougnach Agdal",
-      "court": "Biougnach",
-      "pole": "agdal",
-      "adresse": "Av. Fal Ould Oumeïr, Agdal",
-      "horaires": "Sam. 9h–21h",
-      "zone": "Rabat",
-      "ordre": 6,
-      "tel": "05 37 77 75 13",
-      "lat": 33.9985,
-      "lng": -6.8491,
-      "maps": "https://www.google.com/maps/search/?api=1&query=Biougnach+Agdal+Rabat"
-    },
-    "en-ligne": {
-      "nom": "En ligne",
-      "court": "En ligne",
-      "adresse": "Commande sur site, livraison Rabat",
-      "horaires": "",
-      "zone": "Autre",
-      "ordre": 30,
-      "maps": ""
-    },
-    "bouznika": {
-      "nom": "Gars de Bouznika",
-      "court": "Bouznika",
-      "adresse": "Fournisseur de Bouznika",
-      "horaires": "",
-      "zone": "Autre",
-      "ordre": 31,
-      "maps": ""
-    },
-    "skillchair": {
-      "nom": "Skillchair",
-      "court": "Skillchair",
-      "adresse": "Fournisseur Skillchair",
-      "horaires": "",
-      "zone": "Autre",
-      "ordre": 32,
-      "maps": ""
-    },
-    "autre": {
-      "nom": "Fournisseur non précisé",
-      "court": "Non précisé",
-      "adresse": "Fournisseur à préciser",
-      "horaires": "",
-      "zone": "Autre",
-      "ordre": 33,
-      "maps": ""
-    }
+ "date": "19/12/2026",
+ "taux": 10.9533,
+ "pieces": [
+  "Bureau",
+  "Chambre à coucher",
+  "Salon",
+  "Cuisine + buanderie"
+ ],
+ "lieux": {
+  "ikea": "IKEA",
+  "flex": "Flex",
+  "bousfiha": "Electro Bousfiha",
+  "kitea": "Kitea Géant",
+  "electroplanet": "Electroplanet",
+  "biougnach": "Biougnach",
+  "bouznika": "Gars de Bouznika",
+  "skillchair": "Skillchair",
+  "autre": "Fournisseur non précisé",
+  "mt": "Maroc Telecom",
+  "quinc": "Quincaillerie / serrurier",
+  "en-ligne": "En ligne"
+ },
+ "articles": [
+  {
+   "ref": "BU-1",
+   "piece": "Bureau",
+   "des": "Chaise Emperor (ma chaise)",
+   "court": "Chaise",
+   "modele": "Skillchair Emperor",
+   "qte": 1,
+   "prix": 1900,
+   "total": 1900,
+   "statut": "Devis",
+   "lieux": [
+    "skillchair"
+   ]
+  },
+  {
+   "ref": "BU-2",
+   "piece": "Bureau",
+   "des": "Chaise Calibre (chaise de Rania)",
+   "court": "Chaise",
+   "modele": "Skillchair Calibre",
+   "qte": 1,
+   "prix": 1300,
+   "total": 1300,
+   "statut": "Devis",
+   "lieux": [
+    "skillchair"
+   ]
+  },
+  {
+   "ref": "BU-3",
+   "piece": "Bureau",
+   "des": "2 bureaux (tables de travail)",
+   "modele": "2 tables de travail",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "ikea",
+    "kitea"
+   ]
+  },
+  {
+   "ref": "BU-4",
+   "piece": "Bureau",
+   "des": "2 lampes de bureau",
+   "modele": "2 lampes de bureau",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "ikea",
+    "kitea",
+    "electroplanet"
+   ]
+  },
+  {
+   "ref": "BU-5",
+   "piece": "Bureau",
+   "des": "Multiprises parafoudre (× 3)",
+   "modele": "2 bureaux + TV",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "electroplanet",
+    "kitea",
+    "ikea"
+   ]
+  },
+  {
+   "ref": "BU-6",
+   "piece": "Bureau",
+   "des": "Tapis de souris",
+   "modele": "1 tapis de souris",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "electroplanet",
+    "biougnach"
+   ]
+  },
+  {
+   "ref": "BU-7",
+   "piece": "Bureau",
+   "des": "Box internet fibre Maroc Telecom",
+   "modele": "Abonnement fibre + box / routeur + installation",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "mt"
+   ],
+   "note": "Aucune connexion n'est installée : à prévoir avant d'emménager."
+  },
+  {
+   "ref": "BU-8",
+   "piece": "Bureau",
+   "des": "Voilages bureau + tringle",
+   "modele": "Voilages + tringle murale",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "ikea",
+    "kitea"
+   ],
+   "note": "Mesurer largeur et hauteur de la fenêtre avant d'acheter la tringle."
+  },
+  {
+   "ref": "BU-9",
+   "piece": "Bureau",
+   "des": "Tapis bureau",
+   "modele": "1 tapis",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "ikea",
+    "kitea"
+   ]
+  },
+  {
+   "ref": "CH-1",
+   "piece": "Chambre à coucher",
+   "des": "Matelas 180 × 200",
+   "court": "Matelas",
+   "modele": "Therapedic Isotonic+ mousse mémoire de forme 180 × 200",
+   "qte": 1,
+   "prix": 9650,
+   "total": 9650,
+   "statut": "Devis",
+   "lieux": [
+    "kitea"
+   ],
+   "note": "Prix de l'étiquette Kitea."
+  },
+  {
+   "ref": "CH-2",
+   "piece": "Chambre à coucher",
+   "des": "Lit sommier 1,80 m",
+   "court": "Lit sommier",
+   "modele": "Lit sommier 1,80 m",
+   "qte": 1,
+   "prix": 5500,
+   "total": 5500,
+   "statut": "Devis",
+   "lieux": [
+    "bouznika"
+   ],
+   "note": "C'est lui qu'on choisit."
+  },
+  {
+   "ref": "CH-3",
+   "piece": "Chambre à coucher",
+   "des": "2 tables de nuit (chevets)",
+   "modele": "Chevets assortis au lit",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "ikea",
+    "kitea"
+   ]
+  },
+  {
+   "ref": "CH-4",
+   "piece": "Chambre à coucher",
+   "des": "2 lampes de chevet",
+   "modele": "2 lampes de chevet LED chaudes",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "ikea",
+    "kitea"
+   ]
+  },
+  {
+   "ref": "CH-5",
+   "piece": "Chambre à coucher",
+   "des": "Literie & linge 180 × 200",
+   "modele": "Couette 240×260 + 2 oreillers + 2 alèses 180×200 + 2 parures",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "ikea",
+    "flex"
+   ],
+   "estime": 2500,
+   "note": "IKEA Maroc ne fait que du 240 × 220 cm en couette/housse : vérifier le 240 × 260 chez Flex."
+  },
+  {
+   "ref": "CH-6",
+   "piece": "Chambre à coucher",
+   "des": "2 plaids ou couvertures chaudes",
+   "modele": "2 plaids / couvertures d'hiver",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "ikea",
+    "kitea"
+   ]
+  },
+  {
+   "ref": "CH-7",
+   "piece": "Chambre à coucher",
+   "des": "Rideaux occultants chambre + tringle",
+   "modele": "Occultants noirs + tringle murale",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "ikea",
+    "kitea"
+   ],
+   "note": "Mesurer largeur et hauteur de la fenêtre avant d'acheter la tringle."
+  },
+  {
+   "ref": "CH-8",
+   "piece": "Chambre à coucher",
+   "des": "Tapis chambre",
+   "modele": "1 tapis",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "ikea",
+    "kitea"
+   ]
+  },
+  {
+   "ref": "CH-9",
+   "piece": "Chambre à coucher",
+   "des": "Cintres (× 30)",
+   "modele": "30 cintres",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "ikea",
+    "kitea"
+   ]
+  },
+  {
+   "ref": "CH-10",
+   "piece": "Chambre à coucher",
+   "des": "Panier à linge sale",
+   "modele": "1 panier à linge",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "ikea",
+    "kitea"
+   ]
+  },
+  {
+   "ref": "CH-11",
+   "piece": "Chambre à coucher",
+   "des": "Absorbeurs d'humidité",
+   "modele": "Sachets pour placards et chambre (hiver humide)",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "kitea",
+    "electroplanet"
+   ]
+  },
+  {
+   "ref": "CH-12",
+   "piece": "Chambre à coucher",
+   "des": "Salle de bain : linge de bain",
+   "modele": "4 draps de bain + 4 serviettes (coton, ≥ 500 g/m²)",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "ikea",
+    "kitea"
+   ]
+  },
+  {
+   "ref": "CH-13",
+   "piece": "Chambre à coucher",
+   "des": "Salle de bain : rideau de douche + tapis",
+   "modele": "Rideau de douche + anneaux + tapis de salle de bain",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "ikea",
+    "kitea"
+   ]
+  },
+  {
+   "ref": "CH-14",
+   "piece": "Chambre à coucher",
+   "des": "Salle de bain : poubelle, brosse WC, porte-savon",
+   "modele": "Poubelle + brosse WC + porte-savon",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "ikea",
+    "kitea"
+   ]
+  },
+  {
+   "ref": "CH-15",
+   "piece": "Chambre à coucher",
+   "des": "Salle de bain : papier toilette + mouchoirs",
+   "modele": "Réserve pour 2 mois",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "en-ligne"
+   ]
+  },
+  {
+   "ref": "CH-16",
+   "piece": "Chambre à coucher",
+   "des": "Salle de bain : savon, shampoing, dentifrice",
+   "modele": "Réserve de départ",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "en-ligne"
+   ]
+  },
+  {
+   "ref": "SA-1",
+   "piece": "Salon",
+   "des": "Canapé d'angle Elza gris",
+   "court": "Canapé",
+   "modele": "Canapé d'angle ELZA gris, article d'exposition vendu tel quel",
+   "qte": 1,
+   "prix": 4897,
+   "total": 4897,
+   "statut": "Devis",
+   "lieux": [
+    "kitea"
+   ],
+   "note": "6 995 DH avant, -30 %."
+  },
+  {
+   "ref": "SA-2",
+   "piece": "Salon",
+   "des": "Table à manger extensible Cut Out",
+   "court": "Table",
+   "modele": "Cut Out extensible 160-200 × 90 × 76",
+   "qte": 1,
+   "prix": 2995,
+   "total": 2995,
+   "statut": "Devis",
+   "lieux": [
+    "kitea"
+   ],
+   "note": "3 595 DH avant."
+  },
+  {
+   "ref": "SA-3",
+   "piece": "Salon",
+   "des": "Chaises de salle à manger (× 6)",
+   "court": "Chaise",
+   "modele": "Chaise",
+   "qte": 6,
+   "prix": 950,
+   "total": 5700,
+   "statut": "Devis",
+   "lieux": [
+    "bouznika"
+   ]
+  },
+  {
+   "ref": "SA-4",
+   "piece": "Salon",
+   "des": "Télévision 55\" 4K",
+   "modele": "Hisense LED 55A6Q (3 899 DH) ou QLED 55Q6N (4 399 DH)",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "bousfiha",
+    "electroplanet",
+    "biougnach"
+   ],
+   "estime": 3899
+  },
+  {
+   "ref": "SA-5",
+   "piece": "Salon",
+   "des": "Support mural TV",
+   "modele": "Support mural VESA",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "bousfiha",
+    "electroplanet"
+   ],
+   "estime": 100
+  },
+  {
+   "ref": "SA-6",
+   "piece": "Salon",
+   "des": "Table basse",
+   "modele": "1 table basse",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "ikea",
+    "kitea"
+   ]
+  },
+  {
+   "ref": "SA-7",
+   "piece": "Salon",
+   "des": "Tapis salon (grand + petit)",
+   "modele": "2 tapis : 1 grand, 1 petit",
+   "qte": 2,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "ikea",
+    "kitea"
+   ]
+  },
+  {
+   "ref": "SA-8",
+   "piece": "Salon",
+   "des": "Tapis entrée",
+   "modele": "1 tapis",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "ikea",
+    "kitea"
+   ]
+  },
+  {
+   "ref": "SA-9",
+   "piece": "Salon",
+   "des": "Voilages salon + tringle",
+   "modele": "Voilages + tringle murale",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "ikea",
+    "kitea"
+   ],
+   "note": "Mesurer largeur et hauteur de la fenêtre avant d'acheter la tringle."
+  },
+  {
+   "ref": "SA-10",
+   "piece": "Salon",
+   "des": "Lampe d'ambiance ou lampadaire",
+   "modele": "1 lampe d'ambiance ou lampadaire",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "ikea",
+    "kitea"
+   ]
+  },
+  {
+   "ref": "SA-11",
+   "piece": "Salon",
+   "des": "Décoration murale",
+   "modele": "Décoration murale",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "ikea",
+    "kitea"
+   ]
+  },
+  {
+   "ref": "SA-12",
+   "piece": "Salon",
+   "des": "Plante",
+   "modele": "1 plante (sans vase)",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "ikea",
+    "kitea"
+   ]
+  },
+  {
+   "ref": "SA-13",
+   "piece": "Salon",
+   "des": "Parfums d'ambiance (× 4)",
+   "modele": "1 par pièce, 4 dans la maison",
+   "qte": 4,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "ikea",
+    "kitea",
+    "electroplanet"
+   ]
+  },
+  {
+   "ref": "SA-14",
+   "piece": "Salon",
+   "des": "Nappe, sets et serviettes de table",
+   "modele": "Nappe + sets de table + serviettes de table",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "ikea",
+    "kitea"
+   ]
+  },
+  {
+   "ref": "SA-15",
+   "piece": "Salon",
+   "des": "Ampoules + rallonges",
+   "modele": "Ampoules de rechange + rallonges",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "ikea",
+    "kitea",
+    "electroplanet"
+   ]
+  },
+  {
+   "ref": "SA-16",
+   "piece": "Salon",
+   "des": "Détecteur de fumée",
+   "modele": "1 détecteur de fumée",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "kitea",
+    "electroplanet"
+   ]
+  },
+  {
+   "ref": "SA-17",
+   "piece": "Salon",
+   "des": "Serrure changée + doubles des clés",
+   "modele": "Changement de serrure + doubles des clés",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "quinc"
+   ]
+  },
+  {
+   "ref": "CU-1",
+   "piece": "Cuisine + buanderie",
+   "des": "Réfrigérateur Haier multi-portes 402 L",
+   "court": "Réfrigérateur",
+   "modele": "Haier multi-portes 402 L (réf. HFR3718ENMM), TTC",
+   "qte": 1,
+   "prix": 8599,
+   "total": 8599,
+   "statut": "Devis",
+   "lieux": [
+    "bousfiha"
+   ],
+   "note": "9 299 DH avant."
+  },
+  {
+   "ref": "CU-2",
+   "piece": "Cuisine + buanderie",
+   "des": "Lave-vaisselle Candy 13 couverts",
+   "court": "Lave-vaisselle",
+   "modele": "Candy 13 couverts, 4 programmes, silver, garantie 2 ans",
+   "qte": 1,
+   "prix": 2799,
+   "total": 2799,
+   "statut": "Devis",
+   "lieux": [
+    "bousfiha"
+   ],
+   "note": "3 599 DH avant. TTC."
+  },
+  {
+   "ref": "CU-3",
+   "piece": "Cuisine + buanderie",
+   "des": "Lave-linge Haier 9 kg",
+   "court": "Lave-linge",
+   "modele": "Haier 9 kg A+++ 1400 tr, I-Pro S3, garantie 3 ans",
+   "qte": 1,
+   "prix": 4299,
+   "total": 4299,
+   "statut": "Devis",
+   "lieux": [
+    "bousfiha"
+   ],
+   "note": "5 599 DH avant. TTC."
+  },
+  {
+   "ref": "CU-4",
+   "piece": "Cuisine + buanderie",
+   "des": "Sèche-linge Haier 8 kg pompe à chaleur",
+   "court": "Sèche-linge",
+   "modele": "Haier 8 kg pompe à chaleur, 15 programmes, garantie 3 ans",
+   "qte": 1,
+   "prix": 5799,
+   "total": 5799,
+   "statut": "Devis",
+   "lieux": [
+    "bousfiha"
+   ],
+   "note": "TTC."
+  },
+  {
+   "ref": "CU-5",
+   "piece": "Cuisine + buanderie",
+   "des": "Chauffe-eau Ariston 100 L connecté",
+   "court": "Chauffe-eau",
+   "modele": "Ariston 100 L connecté, parallélépipède",
+   "qte": 1,
+   "prix": 4700,
+   "total": 4700,
+   "statut": "Devis",
+   "lieux": [
+    "autre"
+   ]
+  },
+  {
+   "ref": "CU-6",
+   "piece": "Cuisine + buanderie",
+   "des": "Aspirateur balai sans fil",
+   "modele": "Rowenta X-Pert 5.80 (999–1 199 DH) / Solac HEPA (1 799 DH)",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "bousfiha",
+    "electroplanet",
+    "biougnach"
+   ],
+   "estime": 1199
+  },
+  {
+   "ref": "CU-7",
+   "piece": "Cuisine + buanderie",
+   "des": "Micro-ondes",
+   "modele": "Micro-ondes 20–25 L",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "bousfiha",
+    "electroplanet",
+    "biougnach"
+   ]
+  },
+  {
+   "ref": "CU-8",
+   "piece": "Cuisine + buanderie",
+   "des": "Bouilloire inox",
+   "modele": "Bouilloire inox sans plastique",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "bousfiha",
+    "electroplanet",
+    "biougnach"
+   ]
+  },
+  {
+   "ref": "CU-9",
+   "piece": "Cuisine + buanderie",
+   "des": "Mixeur / blender",
+   "modele": "1 mixeur ou blender",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "bousfiha",
+    "electroplanet",
+    "biougnach"
+   ]
+  },
+  {
+   "ref": "CU-10",
+   "piece": "Cuisine + buanderie",
+   "des": "Cocotte-minute + tajine",
+   "modele": "Cocotte-minute + tajine",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "kitea",
+    "ikea",
+    "electroplanet"
+   ]
+  },
+  {
+   "ref": "CU-11",
+   "piece": "Cuisine + buanderie",
+   "des": "Thermomix",
+   "modele": "Thermomix",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "electroplanet",
+    "en-ligne"
+   ]
+  },
+  {
+   "ref": "CU-12",
+   "piece": "Cuisine + buanderie",
+   "des": "Airfryer",
+   "modele": "Airfryer",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "bousfiha",
+    "electroplanet",
+    "biougnach"
+   ]
+  },
+  {
+   "ref": "CU-13",
+   "piece": "Cuisine + buanderie",
+   "des": "Casseroles, poêles, assiettes, verres, couverts",
+   "modele": "Casseroles inox + poêles + service assiettes / verres / couverts",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "ikea",
+    "kitea"
+   ],
+   "note": "Plaque au gaz : vérifier que les casseroles conviennent."
+  },
+  {
+   "ref": "CU-14",
+   "piece": "Cuisine + buanderie",
+   "des": "Couteaux + planches à découper",
+   "modele": "Couteaux + planches",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "ikea",
+    "kitea"
+   ]
+  },
+  {
+   "ref": "CU-15",
+   "piece": "Cuisine + buanderie",
+   "des": "Ustensiles de cuisine",
+   "modele": "Spatules, louche, passoire, éplucheur, ouvre-boîte",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "ikea",
+    "kitea"
+   ]
+  },
+  {
+   "ref": "CU-16",
+   "piece": "Cuisine + buanderie",
+   "des": "Boîtes de conservation",
+   "modele": "Boîtes de conservation",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "ikea",
+    "kitea"
+   ]
+  },
+  {
+   "ref": "CU-17",
+   "piece": "Cuisine + buanderie",
+   "des": "Tasses, mugs, théière + plateau",
+   "modele": "Tasses + mugs + théière + plateau",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "ikea",
+    "kitea"
+   ]
+  },
+  {
+   "ref": "CU-18",
+   "piece": "Cuisine + buanderie",
+   "des": "Torchons + gants de four",
+   "modele": "Torchons + gants de four",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "ikea",
+    "kitea"
+   ]
+  },
+  {
+   "ref": "CU-19",
+   "piece": "Cuisine + buanderie",
+   "des": "Épicerie de départ",
+   "modele": "Huile, sel, thé, café, sucre, épices, produits de base",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "en-ligne"
+   ]
+  },
+  {
+   "ref": "CU-20",
+   "piece": "Cuisine + buanderie",
+   "des": "Poubelle cuisine, étendoir, serpillière",
+   "modele": "Poubelle + étendoir + serpillière",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "ikea",
+    "kitea"
+   ]
+  },
+  {
+   "ref": "CU-21",
+   "piece": "Cuisine + buanderie",
+   "des": "Balai + pelle + brosse",
+   "modele": "Balai + pelle + brosse",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "ikea",
+    "kitea"
+   ]
+  },
+  {
+   "ref": "CU-22",
+   "piece": "Cuisine + buanderie",
+   "des": "Lessive, adoucissant, détachant",
+   "modele": "Lessive + adoucissant + détachant",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "en-ligne"
+   ]
+  },
+  {
+   "ref": "CU-23",
+   "piece": "Cuisine + buanderie",
+   "des": "Vaisselle : liquide, tablettes, sel, rinçage",
+   "modele": "Liquide vaisselle + tablettes lave-vaisselle + sel + rinçage",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "en-ligne"
+   ]
+  },
+  {
+   "ref": "CU-24",
+   "piece": "Cuisine + buanderie",
+   "des": "Sacs poubelle + éponges",
+   "modele": "Sacs poubelle + éponges",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "en-ligne"
+   ]
+  },
+  {
+   "ref": "CU-25",
+   "piece": "Cuisine + buanderie",
+   "des": "Fer + planche à repasser",
+   "modele": "Fer à repasser + planche",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "bousfiha",
+    "electroplanet",
+    "ikea"
+   ]
+  },
+  {
+   "ref": "CU-26",
+   "piece": "Cuisine + buanderie",
+   "des": "Eau potable (osmose inverse + 4 bidons 5 L)",
+   "modele": "Osmose inverse (4 381 DH en ligne) + 4 bidons 5 L à robinet",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "en-ligne"
+   ],
+   "estime": 4781,
+   "note": "Prix en ligne fixé par Ali."
+  },
+  {
+   "ref": "CU-27",
+   "piece": "Cuisine + buanderie",
+   "des": "Bonbonne de gaz + détecteur de gaz",
+   "modele": "Bonbonne butane + détendeur + détecteur de gaz",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "bousfiha",
+    "kitea"
+   ],
+   "note": "Plaque de cuisson au gaz butane."
+  },
+  {
+   "ref": "CU-28",
+   "piece": "Cuisine + buanderie",
+   "des": "Trousse de secours",
+   "modele": "Trousse de secours",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "en-ligne"
+   ]
+  },
+  {
+   "ref": "CU-29",
+   "piece": "Cuisine + buanderie",
+   "des": "Étagère pour le placard",
+   "modele": "Étagère pour 1 placard (cuisine + buanderie)",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "ikea",
+    "kitea"
+   ]
+  },
+  {
+   "ref": "CU-30",
+   "piece": "Cuisine + buanderie",
+   "des": "Voilages cuisine + tringle",
+   "modele": "Voilages + tringle murale",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "ikea",
+    "kitea"
+   ],
+   "note": "Mesurer largeur et hauteur de la fenêtre avant d'acheter la tringle."
+  },
+  {
+   "ref": "CU-31",
+   "piece": "Cuisine + buanderie",
+   "des": "Tapis cuisine",
+   "modele": "1 tapis",
+   "qte": 1,
+   "prix": null,
+   "total": null,
+   "statut": "À chiffrer",
+   "lieux": [
+    "ikea",
+    "kitea"
+   ]
   }
+ ]
 }
 </script>
 <script>
@@ -772,247 +1204,53 @@ button.go { border: 0; font: inherit; font-weight: 600; font-size: 13.5px; curso
   const nf = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 });
   const dh = v => nf.format(Math.round(v));
   const has = v => v !== null && v !== undefined && v !== "";
-  const PIECES = ["Bureau", "Chambre", "Salon", "Cuisine + buanderie"];
-  const achat = a => a.cat === "À acheter";
-
-  let D, L, ALL_OPEN = false;
-  const F = { vue: "piece", zone: "", pole: "", art: "", lieu: "", piece: null, etat: "" };
-
-  function rabatIds() {
-    return Object.keys(L).filter(id => L[id].zone === "Rabat").sort((a, b) => L[a].ordre - L[b].ordre);
-  }
-
-  function buildGoogleMapsRoute() {
-    const stops = [
-      "Ryad Square, Hay Riad, Rabat, Morocco",
-      "Kitea Geant, Route de Bir Kacem, Rabat, Morocco",
-      "Electroplanet Marjane Hay Riad, Rabat, Morocco",
-      "Biougnach Avenue Fal Ould Oumeir, Agdal, Rabat, Morocco"
-    ];
-    return `https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=${encodeURIComponent(stops[stops.length - 1])}&waypoints=${stops.slice(0, -1).map(encodeURIComponent).join("|")}`;
-  }
-
   const est = a => a.estime || 0;
+  const D = JSON.parse(document.getElementById("donnees").textContent);
+  const L = D.lieux, PIECES = D.pieces;
+  const F = { piece: null, etat: "" };
+  const sum = (arr, f) => arr.reduce((t, a) => t + f(a), 0);
+
   function renderTop() {
-    const A = D.articles.filter(achat);
-    const chiffre = A.filter(a => has(a.total)), reste = A.filter(a => !has(a.total));
-    const tChiffre = chiffre.reduce((t, a) => t + a.total, 0);
-    const tEst = reste.reduce((t, a) => t + est(a), 0);
-    const nEst = reste.filter(a => a.estime).length;
-    $("#h-total").innerHTML = `${dh(tChiffre)}<small>DH chiffrés</small>`;
-    $("#h-sub").textContent = `${chiffre.length} postes chiffrés en magasin (≈ ${nf.format(Math.round(tChiffre / D.taux))} €). Reste ${reste.length} postes à chiffrer : ${dh(tEst)} DH estimés sur ${nEst}, ${reste.length - nEst} sans estimation.`;
-    $("#done-cnt").textContent = "";
+    const A = D.articles, chiffre = A.filter(a => has(a.total)), reste = A.filter(a => !has(a.total));
+    const tC = sum(chiffre, a => a.total), tE = sum(reste, est), nE = reste.filter(a => a.estime).length;
+    $("#h-total").innerHTML = `${dh(tC)}<small>DH chiffrés</small>`;
+    $("#h-sub").textContent = `${chiffre.length} postes chiffrés en magasin (≈ ${nf.format(Math.round(tC / D.taux))} €). Reste ${reste.length} postes à chiffrer : ${dh(tE)} DH estimés sur ${nE}, ${reste.length - nE} sans estimation.`;
     $("#tiles").innerHTML = PIECES.map(p => {
-      const a = A.filter(x => x.piece === p);
-      const t = a.reduce((s, x) => s + (x.total || 0), 0), e = a.reduce((s, x) => s + est(x), 0);
-      return `<button class="tile" data-piece="${p}" aria-pressed="false"><span class="nm">${p}<span>${a.length} art.</span></span>
+      const a = A.filter(x => x.piece === p), t = sum(a, x => x.total || 0), e = sum(a, est);
+      return `<button class="tile" data-piece="${esc(p)}" aria-pressed="${F.piece === p}"><span class="nm">${esc(p)}<span>${a.length} art.</span></span>
         <span class="amt num">${dh(t)} <small class="muted" style="font-size:12px;font-weight:500">DH</small></span>
         ${e ? `<span class="muted num" style="font-size:12px">+ ${dh(e)} DH estimés</span>` : ""}</button>`;
     }).join("");
     const g = [
-      { n: chiffre.length, m: tChiffre, c: "#2e8b57", l: "chiffrés (devis)", x: `${dh(tChiffre)} DH` },
-      { n: reste.length, m: tEst, c: "#b5651d", l: "à chiffrer", x: tEst ? `≈ ${dh(tEst)} DH estimés` : "" }
-    ].filter(x => x.n > 0);
-    const tot = tChiffre + tEst;
-    $("#statut").innerHTML = `<div class="stack">${g.filter(x => x.m).map(x => `<div style="width:${tot ? (x.m / tot * 100) : 0}%;background:${x.c}"></div>`).join("")}</div>
+      { n: chiffre.length, m: tC, c: "#2e8b57", l: "chiffrés (devis)", x: `${dh(tC)} DH` },
+      { n: reste.length, m: tE, c: "#b5651d", l: "à chiffrer", x: tE ? `≈ ${dh(tE)} DH estimés` : "" }
+    ];
+    const tot = tC + tE;
+    $("#statut").innerHTML = `<div class="stack">${g.filter(x => x.m).map(x => `<div style="width:${tot ? x.m / tot * 100 : 0}%;background:${x.c}"></div>`).join("")}</div>
       <div class="st-leg">${g.map(x => `<span><i class="dot" style="background:${x.c}"></i><b>${x.n}</b> ${x.l}${x.x ? ` · ${x.x}` : ""}</span>`).join("")}</div>`;
     const bt = { "": "Tous", devis: `Chiffré (${chiffre.length})`, reste: `À chiffrer (${reste.length})` };
-    document.querySelectorAll("[data-etat]").forEach(b => { b.textContent = bt[b.dataset.etat]; });
-  }
-
-  function renderFilterButtons() {
-    const arts = D.articles.filter(achat);
-    $("#f-art").innerHTML = `<button class="chip" data-art="" aria-pressed="true">Tous</button>` +
-      arts.map(a => `<button class="chip" data-art="${a.ref}" aria-pressed="false">${esc(a.court || a.des)}</button>`).join("");
-    const ids = Object.keys(L).sort((a, b) => L[a].ordre - L[b].ordre);
-    $("#f-lieu").innerHTML = `<button class="chip" data-lieu="" aria-pressed="true">Tous</button>` +
-      ids.map(id => {
-        const l = L[id];
-        const num = l.zone === "Rabat" ? `<span class="n">${l.ordre}</span>` : "";
-        return `<button class="chip" data-lieu="${id}" aria-pressed="false">${num}${esc(l.court || l.nom)}</button>`;
-      }).join("");
-    $("#map-poles").innerHTML = D.poles.map(p => `<button class="pole-btn" data-pole="${p.id}" aria-pressed="false">${esc(p.nom)}</button>`).join("");
-  }
-
-  function renderMap() {
-    const svg = $("#map-svg");
-    // Coordonnées visuelles lisibles de Rabat (Océan NO, Bouregreg NE, Rocade Sud, 3 pôles clairs)
-    const pos = {
-      "ikea-ryad": [224, 224], "flex-ryad": [244, 204], "bousfiha-ryad": [264, 224],
-      "kitea-geant": [340, 222], "electroplanet-riad": [162, 232],
-      "biougnach-agdal": [254, 100]
-    };
-    const ids = rabatIds();
-    const poly = ids.map(id => pos[id].join(",")).join(" ");
-    const activePole = F.pole || (F.lieu && L[F.lieu] ? L[F.lieu].pole : "");
-    svg.innerHTML = `
-      <rect width="420" height="290" fill="#eef4f7"/>
-      <!-- Océan Atlantique (Nord-Ouest) -->
-      <path d="M0,0 L165,0 Q118,56 64,96 L0,140 Z" fill="#cde3f0"/>
-      <text x="12" y="24" font-size="11" font-weight="700" fill="#4f7c9b" letter-spacing="1">OCÉAN ATLANTIQUE</text>
-      <!-- Fleuve Bouregreg (Nord-Est) -->
-      <path d="M292,0 Q332,36 376,42 L420,46 L420,0 Z" fill="#cde3f0"/>
-      <text x="330" y="22" font-size="11" font-weight="700" fill="#4f7c9b">BOUREGREG</text>
-      <!-- Grands axes routiers schématiques -->
-      <path d="M18,248 Q160,242 256,232 T410,214" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
-      <path d="M18,248 Q160,242 256,232 T410,214" fill="none" stroke="#c8d5df" stroke-width="1.5" stroke-dasharray="6 4"/>
-      <path d="M126,214 L112,128 Q170,118 250,100 L276,72" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
-      <text x="278" y="256" font-size="10.5" font-weight="600" fill="#708294">Rocade Sud</text>
-
-      <!-- Zones / Pôles cliquables -->
-      <g data-pole="hay-riad" style="cursor:pointer">
-        <rect x="122" y="182" width="252" height="82" rx="14" fill="${activePole === "hay-riad" ? "rgba(15,124,140,.14)" : "rgba(18,48,79,.05)"}" stroke="${activePole === "hay-riad" ? "#0f7c8c" : "#b8c7d4"}" stroke-width="${activePole === "hay-riad" ? 2 : 1}"/>
-        <text x="134" y="198" font-size="11.5" font-weight="700" fill="#12304f">PÔLE 1 · HAY RIAD (1-3 Ryad Sq · 4 Kitea · 5 Marjane)</text>
-      </g>
-      <g data-pole="agdal" style="cursor:pointer">
-        <rect x="184" y="48" width="184" height="102" rx="14" fill="${activePole === "agdal" ? "rgba(15,124,140,.14)" : "rgba(18,48,79,.05)"}" stroke="${activePole === "agdal" ? "#0f7c8c" : "#b8c7d4"}" stroke-width="${activePole === "agdal" ? 2 : 1}"/>
-        <text x="196" y="64" font-size="11.5" font-weight="700" fill="#12304f">PÔLE 2 · AGDAL (6)</text>
-        <text x="274" y="114" font-size="10.5" fill="#4f6478">Biougnach</text>
-      </g>
-
-      <!-- Tracé du trajet le plus court -->
-      <polyline points="${poly}" fill="none" stroke="#0f7c8c" stroke-width="2.5" stroke-dasharray="5 4" opacity=".9"/>
-
-      <!-- Marqueurs 1 -> 11 -->
-      ${ids.map(id => {
-        const l = L[id], [x, y] = pos[id];
-        const act = F.lieu === id;
-        return `<g data-map-id="${id}" style="cursor:pointer">
-          <title>${l.ordre}. ${esc(l.nom)} (${esc(l.horaires)})</title>
-          <circle cx="${x}" cy="${y}" r="${act ? 15 : 12.5}" fill="${act ? "#0f7c8c" : "#12304f"}" stroke="#ffffff" stroke-width="2"/>
-          <text x="${x}" y="${y + 4.5}" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">${l.ordre}</text>
-        </g>`;
-      }).join("")}`;
-
-    svg.querySelectorAll("[data-map-id]").forEach(g => g.addEventListener("click", e => {
-      e.stopPropagation();
-      const id = g.dataset.mapId;
-      F.lieu = F.lieu === id ? "" : id;
-      F.pole = "";
-      if (F.lieu) { F.zone = "Rabat"; F.vue = "lieu"; F.piece = null; F.art = ""; }
-      update();
-    }));
-    svg.querySelectorAll("[data-pole]").forEach(g => g.addEventListener("click", () => {
-      const pid = g.dataset.pole;
-      F.pole = F.pole === pid ? "" : pid;
-      F.lieu = "";
-      if (F.pole) { F.zone = "Rabat"; F.vue = "lieu"; F.piece = null; F.art = ""; }
-      update();
-    }));
-
-    // Mini-fiche "Où et pourquoi on y va"
-    const why = $("#map-why"), planEl = $("#map-shop-plan");
-    if (F.lieu && L[F.lieu]) {
-      const l = L[F.lieu];
-      const prods = D.articles.filter(a => (a.lieux || []).includes(F.lieu)).map(a => a.court || a.des);
-      why.innerHTML = `<b>${l.zone === "Rabat" ? l.ordre + ". " : ""}${esc(l.nom)}</b> — ${esc(l.adresse)}
-        <span class="meta">${esc(l.horaires)}${l.tel ? ` · <a href="tel:${l.tel.replace(/\s/g, "")}">${esc(l.tel)}</a>` : ""}</span>
-        <span class="prods"><b>À y voir (${prods.length}) :</b> ${esc(prods.join(" · "))}</span>`;
-      planEl.innerHTML = l.maps ? `<a href="${esc(l.maps)}" target="_blank" rel="noopener" style="font-size:13.5px;font-weight:600">Plan ${esc(l.court)} ↗</a>` : "";
-    } else if (F.pole) {
-      const p = D.poles.find(x => x.id === F.pole);
-      const prods = D.articles.filter(a => (a.lieux || []).some(id => p.lieux.includes(id))).map(a => a.court || a.des);
-      why.innerHTML = `<b>${esc(p.nom)}</b> — ${esc(p.resume)}
-        <span class="prods"><b>À y voir (${prods.length}) :</b> ${esc(prods.join(" · "))}</span>`;
-      planEl.innerHTML = "";
-    } else {
-      why.innerHTML = `<b>Trajet optimisé (2 pôles · 4 arrêts voiture)</b> : touchez un <b>pôle</b> ou un <b>numéro (1 → 6)</b>.`;
-      planEl.innerHTML = "";
-    }
+    document.querySelectorAll("[data-etat]").forEach(b => { b.textContent = bt[b.dataset.etat]; b.setAttribute("aria-pressed", b.dataset.etat === F.etat); });
   }
 
   function keep(a) {
+    if (F.piece && a.piece !== F.piece) return false;
     if (F.etat === "devis" && !has(a.total)) return false;
     if (F.etat === "reste" && has(a.total)) return false;
-    if (F.art && a.ref !== F.art) return false;
-    if (F.piece && a.piece !== F.piece) return false;
-    const ls = a.lieux || [];
-    if (F.lieu && !ls.includes(F.lieu)) return false;
-    if (F.pole) {
-      const p = D.poles.find(x => x.id === F.pole);
-      if (p && !ls.some(l => p.lieux.includes(l))) return false;
-    }
-    if (F.zone && !ls.some(l => L[l] && L[l].zone === F.zone)) return false;
     return true;
   }
 
-  function arbreHtml(a) {
-    if (!a.arbre) return "";
-    const formatted = esc(a.arbre).replace(/\[([^\]]+)\]\s*◄/g, '<span class="pick-node">✓ $1</span>');
-    return `<div class="arbre-box"><pre class="arbre">${formatted}</pre>${a.choix ? `<div class="arbre-choix">Choix : ${esc(a.choix)}</div>` : ""}</div>`;
-  }
-
-  function renderShopRows(shopIds, byShop, highlightActive) {
-    let tbody = "";
-    for (const sid of shopIds) {
-      const l = L[sid] || { nom: sid, zone: "Autre" };
-      const isActive = highlightActive && F.lieu && F.lieu === sid;
-      const num = l.zone === "Rabat" ? `${l.ordre}. ` : "";
-      const links = [
-        l.tel ? `<a href="tel:${l.tel.replace(/\s/g, "")}">${esc(l.tel)}</a>` : "",
-        l.maps ? `<a href="${esc(l.maps)}" target="_blank" rel="noopener">Plan ↗</a>` : ""
-      ].filter(Boolean).join("");
-      tbody += `<tr class="shop-hdr ${isActive ? "active-shop" : ""}"><td colspan="2">
-        <div class="sh-line">
-          <span><b>${num}${esc(l.nom)}</b> <span class="sh-meta">${esc(l.horaires || l.adresse)}</span></span>
-          ${links ? `<span class="sh-links">${links}</span>` : ""}
-        </div>
-      </td></tr>`;
-      for (const m of byShop.get(sid)) {
-        const nameHtml = m.url
-          ? `<a class="mod-link" href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.modele)} ↗</a>`
-          : esc(m.modele);
-        const px = has(m.prix) ? `<td class="px num">${dh(m.prix)} DH</td>` : `<td class="px na">prix à voir en magasin</td>`;
-        tbody += `<tr class="${m.retenu ? "pick" : ""}">
-          <td>${m.retenu ? `<span class="badge">✓ Retenu</span>` : ""}${m.gamme ? `<span class="gamme">${esc(m.gamme)}</span>` : ""}${nameHtml}${m.dispo ? `<span class="mod-note">${esc(m.dispo)}</span>` : ""}</td>
-          ${px}
-        </tr>`;
-      }
-    }
-    return `<div class="tbl-wrap"><table><thead><tr><th>Modèle</th><th class="px">Prix</th></tr></thead><tbody>${tbody}</tbody></table></div>`;
-  }
-
-  function mergedTableHtml(a) {
-    const rows = D.blocs[a.ref] || [];
-    if (!rows.length) return "";
-    const byShop = new Map();
-    for (const r of rows) {
-      if (!byShop.has(r.lieu)) byShop.set(r.lieu, []);
-      byShop.get(r.lieu).push(r);
-    }
-    const shopIds = Array.from(byShop.keys()).sort((x, y) => (L[x]?.ordre || 99) - (L[y]?.ordre || 99));
-    if (F.lieu && byShop.has(F.lieu) && shopIds.length > 1) {
-      const others = shopIds.filter(id => id !== F.lieu);
-      return renderShopRows([F.lieu], byShop, true) +
-        `<details class="other-shops"><summary>Comparer avec les autres magasins (${others.length})</summary>${renderShopRows(others, byShop, false)}</details>`;
-    }
-    return renderShopRows(shopIds, byShop, true);
-  }
-
-  function detailHtml(a) {
-    let html = "";
-    if (a.arbre) html += arbreHtml(a);
-    if (a.alerte) html += `<p class="alerte">${esc(a.alerte)}</p>`;
-    html += mergedTableHtml(a);
-    if (a.choix) html += `<p class="liv">${esc(a.choix)}</p>`;
-    if (a.livraison) html += `<p class="liv">Livraison : ${esc(a.livraison)}</p>`;
-    return html;
-  }
-
   function cardHtml(a) {
-    const sous = (a.modele || "À chiffrer") + (a.qte > 1 && has(a.prix) ? ` · ${a.qte} × ${dh(a.prix)} DH` : "");
-    const prix = has(a.total) ? `<span class="art-p num">${dh(a.total)} DH</span>` : a.estime ? `<span class="art-p na num">estimé ${dh(a.estime)} DH</span>` : `<span class="art-p na">à chiffrer</span>`;
-    const stClass = a.statut === "À chiffrer" ? "st-todo" : "st-ok";
-    const stTxt = a.statut === "Devis" ? "✓ Devis" : a.estime ? "Estimé" : "À chiffrer";
-    const tags = (a.lieux || []).map(id => `<span class="tag">${L[id].zone === "Rabat" ? L[id].ordre + ". " : ""}${esc(L[id].court || L[id].nom)}</span>`).join("");
+    const sous = (a.modele || "") + (a.qte > 1 && has(a.prix) ? ` · ${a.qte} × ${dh(a.prix)} DH` : "");
+    const prix = has(a.total) ? `<span class="art-p num">${dh(a.total)} DH</span>`
+      : a.estime ? `<span class="art-p na num">estimé ${dh(a.estime)} DH</span>` : `<span class="art-p na">non estimé</span>`;
+    const pill = a.statut === "Devis" ? `<span class="st-pill st-ok">✓ Devis</span>` : a.estime ? `<span class="st-pill st-todo">Estimé</span>` : `<span class="st-pill st-todo">À chiffrer</span>`;
+    const tags = (a.lieux || []).map(id => `<span class="tag">${esc(L[id])}</span>`).join("");
     return `<article class="art" data-ref="${a.ref}">
-      <div class="art-row">
-        <button class="art-head" aria-expanded="false">
-          <span class="art-t">${esc(a.des)}</span>${prix}<span class="chev" aria-hidden="true">›</span>
-          <span class="art-s">${esc(sous)}</span>
-          <span class="art-l"><span class="st-pill ${stClass}">${stTxt}</span>${tags}</span>
-        </button>
-      </div>
+      <button class="art-head" aria-expanded="false">
+        <span class="art-t">${esc(a.des)}</span>${prix}<span class="chev" aria-hidden="true">›</span>
+        <span class="art-s">${esc(sous)}</span>
+        <span class="art-l">${pill}${tags}</span>
+      </button>
       <div class="detail" hidden></div>
     </article>`;
   }
@@ -1020,120 +1258,74 @@ button.go { border: 0; font: inherit; font-weight: 600; font-size: 13.5px; curso
   function renderList() {
     const arts = D.articles.filter(keep).sort((a, b) => Number(has(b.total)) - Number(has(a.total)));
     let html = "";
-    if (F.vue === "piece") {
-      for (const p of PIECES) {
-        const g = arts.filter(a => a.piece === p);
-        if (!g.length) continue;
-        const tot = g.reduce((s, a) => s + (a.total || 0), 0), te = g.reduce((s, a) => s + est(a), 0);
-        html += `<section class="group"><div class="group-h"><h2>${p}</h2><span class="num">${dh(tot)} DH${te ? ` + ${dh(te)} estimés` : ""}</span></div><div class="cards">${g.map(cardHtml).join("")}</div></section>`;
-      }
-    } else {
-      const ids = Object.keys(L).sort((a, b) => (L[a].zone === "Rabat" ? 0 : 1) - (L[b].zone === "Rabat" ? 0 : 1) || L[a].ordre - L[b].ordre);
-      let zone = "";
-      for (const id of ids) {
-        if (F.lieu && id !== F.lieu) continue;
-        if (F.pole) {
-          const p = D.poles.find(x => x.id === F.pole);
-          if (p && !p.lieux.includes(id)) continue;
-        }
-        if (F.zone && L[id].zone !== F.zone) continue;
-        const g = arts.filter(a => (a.lieux || []).includes(id));
-        if (!g.length) continue;
-        if (L[id].zone !== zone) { zone = L[id].zone; html += `<div class="zone-t">${zone === "Rabat" ? "À Rabat (ordre du trajet)" : "Ailleurs ou en ligne"}</div>`; }
-        const l = L[id];
-        const num = l.zone === "Rabat" ? `${l.ordre}. ` : "";
-        html += `<section class="group"><div class="group-h"><h2>${num}${esc(l.nom)}</h2><span>${g.length} art.</span></div><p class="group-sub">${esc(l.adresse)}${l.horaires ? ` · ${esc(l.horaires)}` : ""}${l.tel ? ` · <a href="tel:${l.tel.replace(/\s/g, "")}">${esc(l.tel)}</a>` : ""}${l.maps ? ` · <a href="${esc(l.maps)}" target="_blank" rel="noopener">Plan ↗</a>` : ""}</p><div class="cards">${g.map(cardHtml).join("")}</div></section>`;
-      }
+    for (const p of PIECES) {
+      const g = arts.filter(a => a.piece === p);
+      if (!g.length) continue;
+      const t = sum(g, a => a.total || 0), e = sum(g, est);
+      html += `<section class="group"><div class="group-h"><h2>${esc(p)}</h2><span class="num">${dh(t)} DH${e ? ` + ${dh(e)} estimés` : ""}</span></div><div class="cards">${g.map(cardHtml).join("")}</div></section>`;
     }
-    $("#list").innerHTML = html || `<p class="empty">Aucun article pour ces filtres.</p>`;
+    $("#list").innerHTML = html || `<p class="empty">Aucun article.</p>`;
     $("#list-cnt").textContent = `${arts.length} poste${arts.length > 1 ? "s" : ""} affiché${arts.length > 1 ? "s" : ""}`;
-    $("#reset").hidden = !(F.zone || F.pole || F.art || F.lieu || F.piece || F.etat);
-    if (ALL_OPEN) document.querySelectorAll(".art").forEach(a => openArt(a, true));
   }
 
-  function syncButtons() {
-    document.querySelectorAll("[data-vue]").forEach(b => b.setAttribute("aria-pressed", b.dataset.vue === F.vue));
-    document.querySelectorAll("[data-zone]").forEach(b => b.setAttribute("aria-pressed", b.dataset.zone === F.zone));
-    document.querySelectorAll("[data-art]").forEach(b => b.setAttribute("aria-pressed", b.dataset.art === F.art));
-    document.querySelectorAll("[data-lieu]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lieu === F.lieu));
-    document.querySelectorAll("[data-pole]").forEach(b => b.setAttribute("aria-pressed", b.dataset.pole === F.pole));
-    document.querySelectorAll(".tile").forEach(t => t.setAttribute("aria-pressed", t.dataset.piece === F.piece));
-    document.querySelectorAll("[data-etat]").forEach(b => b.setAttribute("aria-pressed", b.dataset.etat === F.etat));
-    $("#toggle-all").setAttribute("aria-pressed", String(ALL_OPEN));
-    $("#toggle-all").textContent = ALL_OPEN ? "Tout replier" : "Tout déplier";
-  }
-
-  const update = () => { syncButtons(); renderMap(); renderList(); };
-
-  function openArt(art, force) {
-    const d = art.querySelector(".detail"), head = art.querySelector(".art-head"), open = force ?? d.hidden;
-    if (open) { d.innerHTML = detailHtml(D.articles.find(a => a.ref === art.dataset.ref)); }
-    d.hidden = !open; art.classList.toggle("open", open); head.setAttribute("aria-expanded", open);
-  }
-
-  document.addEventListener("click", e => {
-    if (e.target.closest("a")) return;
-    let el;
-    if ((el = e.target.closest("[data-vue]"))) { F.vue = el.dataset.vue; return update(); }
-    if ((el = e.target.closest("[data-etat]"))) { F.etat = el.dataset.etat; return update(); }
-    if ((el = e.target.closest("[data-zone]"))) { F.zone = el.dataset.zone; F.pole = ""; if (F.zone && F.lieu && L[F.lieu].zone !== F.zone) F.lieu = ""; return update(); }
-    if ((el = e.target.closest("[data-art]"))) { F.art = F.art === el.dataset.art ? "" : el.dataset.art; return update(); }
-    if ((el = e.target.closest("[data-lieu]"))) { F.lieu = F.lieu === el.dataset.lieu ? "" : el.dataset.lieu; F.pole = ""; if (F.lieu) { F.vue = "lieu"; if (F.zone && L[F.lieu].zone !== F.zone) F.zone = ""; } return update(); }
-    if ((el = e.target.closest("[data-pole]"))) { F.pole = F.pole === el.dataset.pole ? "" : el.dataset.pole; F.lieu = ""; if (F.pole) { F.zone = "Rabat"; F.vue = "lieu"; } return update(); }
-    if ((el = e.target.closest(".tile"))) { F.piece = F.piece === el.dataset.piece ? null : el.dataset.piece; update(); return $(".ctrl").scrollIntoView({ behavior: "smooth", block: "start" }); }
-    if ((el = e.target.closest("#reset"))) { Object.assign(F, { zone: "", pole: "", art: "", lieu: "", piece: null, etat: "" }); return update(); }
-    if ((el = e.target.closest("#toggle-map"))) {
-      const box = $("#map-box"); box.hidden = !box.hidden;
-      el.setAttribute("aria-expanded", String(!box.hidden));
-      el.textContent = box.hidden ? "Afficher la carte" : "Replier la carte";
-      return;
-    }
-    if ((el = e.target.closest("#toggle-all"))) {
-      ALL_OPEN = !ALL_OPEN;
-      document.querySelectorAll(".art").forEach(a => openArt(a, ALL_OPEN));
-      return syncButtons();
-    }
-    if ((el = e.target.closest("#print-pdf"))) { buildPrint(); return window.print(); }
-    if ((el = e.target.closest(".art-head"))) openArt(el.closest(".art"));
-  });
-
+  const update = () => { renderTop(); renderList(); };
 
   function buildPrint() {
-    const A = D.articles.filter(achat);
-    const chiffre = A.filter(a => has(a.total)), reste = A.filter(a => !has(a.total));
-    const com = a => esc([a.modele, a.qte > 1 && has(a.prix) ? `${a.qte} × ${dh(a.prix)} DH` : "", a.choix].filter(Boolean).join(" · "));
+    const A = D.articles, chiffre = A.filter(a => has(a.total)), reste = A.filter(a => !has(a.total));
+    const com = a => esc([a.modele, a.qte > 1 && has(a.prix) ? `${a.qte} × ${dh(a.prix)} DH` : "", a.note].filter(Boolean).join(" · "));
     let t1 = "";
     for (const p of PIECES) {
       const g = chiffre.filter(a => a.piece === p);
       if (!g.length) continue;
-      for (const a of g) t1 += `<tr><td>${esc(p)}</td><td>${esc((L[a.lieux[0]] || {}).nom || "")}</td><td>${esc(a.court || a.des)}</td><td class="r">${dh(a.total)} DH</td><td>${com(a)}</td></tr>`;
-      t1 += `<tr class="stt"><td colspan="3">Sous-total ${esc(p)}</td><td class="r">${dh(g.reduce((s, a) => s + a.total, 0))} DH</td><td></td></tr>`;
+      for (const a of g) t1 += `<tr><td>${esc(p)}</td><td>${esc(L[a.lieux[0]])}</td><td>${esc(a.court || a.des)}</td><td class="r">${dh(a.total)} DH</td><td>${com(a)}</td></tr>`;
+      t1 += `<tr class="stt"><td colspan="3">Sous-total ${esc(p)}</td><td class="r">${dh(sum(g, a => a.total))} DH</td><td></td></tr>`;
     }
-    const tC = chiffre.reduce((s, a) => s + a.total, 0);
+    const tC = sum(chiffre, a => a.total);
     t1 += `<tr class="tot"><td colspan="3">TOTAL CHIFFRÉ</td><td class="r">${dh(tC)} DH</td><td></td></tr>`;
-    let t2 = "";
+    // reste : lignes à plat, coupées en 2 colonnes
+    const rows = [];
     for (const p of PIECES) {
       const g = reste.filter(a => a.piece === p);
-      for (const a of g) t2 += `<tr><td>${esc(p)}</td><td>${esc(a.court || a.des)}</td><td class="r">${a.estime ? `≈ ${dh(a.estime)} DH <i>estimé</i>` : "<i>non estimé</i>"}</td><td>${esc([a.modele, a.choix, a.alerte].filter(Boolean).join(" · "))}</td></tr>`;
+      if (!g.length) continue;
+      rows.push({ h: p });
+      g.forEach(a => rows.push({ a }));
     }
-    const tE = reste.reduce((s, a) => s + est(a), 0);
-    t2 += `<tr class="tot"><td colspan="2">TOTAL ESTIMÉ</td><td class="r">≈ ${dh(tE)} DH</td><td>${reste.filter(a => !a.estime).length} poste(s) sans estimation, non comptés</td></tr>`;
+    const cut = Math.ceil(rows.length / 2);
+    const left = rows.slice(0, cut), right = rows.slice(cut);
+    if (right.length && !right[0].h) {
+      let p = null; for (let i = cut - 1; i >= 0; i--) if (rows[i].h) { p = rows[i].h; break; }
+      right.unshift({ h: `${p} (suite)` });
+    }
+    const tbl = rs => `<table><thead><tr><th>Article</th><th class="r">Estimation</th></tr></thead><tbody>${rs.map(r => r.h
+      ? `<tr class="ph"><td colspan="2">${esc(r.h)}</td></tr>`
+      : `<tr><td>${esc(r.a.des)}</td><td class="r">${r.a.estime ? `≈ ${dh(r.a.estime)} DH <i>estimé</i>` : "<i>non estimé</i>"}</td></tr>`).join("")}</tbody></table>`;
+    const tE = sum(reste, est), nNo = reste.filter(a => !a.estime).length;
     $("#print-sheet").innerHTML = `<h1>Équipement appartement Rabat · ${esc(D.date)}</h1>
       <h2>1. Chiffré (devis en magasin)</h2>
       <table><thead><tr><th>Pièce</th><th>Fournisseur</th><th>Article</th><th class="r">Prix</th><th>Commentaire</th></tr></thead><tbody>${t1}</tbody></table>
-      <h2>2. Reste à chiffrer (estimations)</h2>
-      <table><thead><tr><th>Pièce</th><th>Article</th><th class="r">Estimation</th><th>Commentaire</th></tr></thead><tbody>${t2}</tbody></table>
-      <p class="gt">Chiffré + estimé : ≈ ${dh(tC + tE)} DH</p>`;
+      <h2>2. Reste à chiffrer (${reste.length} postes, estimations)</h2>
+      <div class="cols">${tbl(left)}${right.length ? tbl(right) : ""}</div>
+      <p class="gt">Total estimé : ≈ ${dh(tE)} DH (${nNo} postes sans estimation, non comptés) · Chiffré + estimé : ≈ ${dh(tC + tE)} DH</p>`;
   }
   window.addEventListener("beforeprint", buildPrint);
 
-  D = JSON.parse(document.getElementById("donnees").textContent);
-  L = D.lieux;
-  $("#map-route").href = buildGoogleMapsRoute();
-  renderTop();
-  renderFilterButtons();
+  document.addEventListener("click", e => {
+    let el;
+    if ((el = e.target.closest("[data-etat]"))) { F.etat = el.dataset.etat; return update(); }
+    if ((el = e.target.closest(".tile"))) { F.piece = F.piece === el.dataset.piece ? null : el.dataset.piece; update(); return $(".ctrl").scrollIntoView({ behavior: "smooth", block: "start" }); }
+    if (e.target.closest("#print-pdf")) { buildPrint(); return window.print(); }
+    if ((el = e.target.closest(".art-head"))) {
+      const art = el.closest(".art"), d = art.querySelector(".detail"), open = d.hidden;
+      if (open) {
+        const a = D.articles.find(x => x.ref === art.dataset.ref);
+        d.innerHTML = [a.modele && `<p>${esc(a.modele)}</p>`, a.note && `<p class="muted">${esc(a.note)}</p>`,
+          a.statut !== "Devis" && (a.lieux || []).length ? `<p class="muted">À voir chez : ${esc(a.lieux.map(id => L[id]).join(", "))}</p>` : ""].filter(Boolean).join("") || `<p class="muted">Pas de détail.</p>`;
+      }
+      d.hidden = !open; art.classList.toggle("open", open); el.setAttribute("aria-expanded", open);
+    }
+  });
+
   update();
-  $("#foot").textContent = `Chiffré = prix relevés en magasin le 19 décembre. Reste à chiffrer = estimations (non vérifiées).`;
 })();
 </script>
 </body>
